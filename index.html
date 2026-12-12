@@ -62,7 +62,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
 <meta name="apple-mobile-web-app-title" content="Tide & Tackle">
 <meta name="theme-color" content="#10212e">
 <meta name="format-detection" content="telephone=no">
-<title>Tide &amp; Tackle: Salt &amp; Freshwater Fishing Simulator V 0.9.9.9.8.4</title>
+<title>Tide &amp; Tackle: Salt &amp; Freshwater Fishing Simulator V 0.9.9.9.8.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -536,6 +536,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
   .mini-ov .mo-head .mo-t{flex:1;text-align:center;}
   .mini-ov canvas{border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5);touch-action:none;}
   .mini-ov .mo-foot{color:#d8cdb8;font-size:12px;font-weight:700;margin-top:8px;text-align:center;min-height:16px;}
+  .strong-ic{flex:none;width:34px;height:40px;border-radius:8px 8px 50% 50%/8px 8px 60% 60%;background:linear-gradient(135deg,#e8ecf3,#8a98b3 45%,#3a4660);box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),inset 0 0 0 3px #c9a23a,0 2px 0 #26304a;}
   .scale-ic{flex:none;width:34px;height:40px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#bff5d6,#2bb673 45%,#14663c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 2px 0 #0c4a2a;}
   .briefcase-ic{display:inline-block;width:18px;height:14px;border-radius:3px;background:linear-gradient(#5a3a1e,#3a2410);box-shadow:inset 0 3px 0 rgba(255,255,255,.18);position:relative;margin-top:3px;}
   .briefcase-ic:before{content:'';position:absolute;left:5px;top:-4px;width:6px;height:4px;border:2px solid #3a2410;border-bottom:none;border-radius:2px 2px 0 0;}
@@ -1533,7 +1534,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box">
     <div class="auth-logo">Tide & Tackle</div>
-    <div class="auth-sub">Salt &amp; Freshwater Fishing Simulator &nbsp;·&nbsp; V 0.9.9.9.8.4</div>
+    <div class="auth-sub">Salt &amp; Freshwater Fishing Simulator &nbsp;·&nbsp; V 0.9.9.9.8.5</div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tab-login" onclick="showAuthTab('login')">Log In</button>
       <button class="auth-tab" id="tab-signup" onclick="showAuthTab('signup')">Create Account</button>
@@ -2967,7 +2968,7 @@ const GUIDE_SECTIONS=[
       'At <b>half health</b> a boss becomes <b>enraged</b>: it glows red, moves 20% faster and hits 30% harder.',
       'Lose and the boss leaves, then comes back about <b>'+BOSS_RETRY_DAYS+' in-game days</b> later. Green Ice won’t rush them.',
       'Your <b>set ability</b> works on bosses too: stun, freeze, net, punch, shield or bounce their hits back.',
-      'Crafted <b>Scale Armor</b> adds '+SERPENT_ARMOR_HP+' health for one fight.',
+      'Crafted <b>Scale Armor</b> adds '+SERPENT_ARMOR_HP+' health each, up to '+SERPENT_ARMOR_MAX+' suits per fight. <b>Strong Armor</b> adds '+STRONG_ARMOR_HP+' more.',
       'Each boss pays rubies, a <b>trophy</b> for your home, and a <b>drop</b> of its own.']);
     h+='<h4>Caldwell’s crew</h4>';
     BOSS_ORDER.forEach(function(id,i){
@@ -6285,14 +6286,14 @@ const PETS=[
   {id:'yangkoi', name:'Yang Koi', prestige:99, reward:'bigfoot50', art:'yang koi.png',
    buff:'Keeps it day time. Days still pass'},
   // V0.9.9.9.8.4
-  {id:'bat',     name:'Bat',      prestige:99, reward:'mothman50', buff:'+100% night fish spawn rate'},
+  {id:'bat',     name:'Bat',      prestige:99, reward:'mothman30', buff:'+100% night fish spawn rate'},
   {id:'snuffle', name:'Snuffle',  prestige:99, reward:'alien', buff:'+100% shimmer fish odds'},
   {id:'bee',     name:'Bee',      prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the spring'},
   {id:'lizard',  name:'Lizard',   prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the summer'},
   {id:'fox',     name:'Fox',      prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the fall'},
   {id:'wolf',    name:'Wolf',     prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the winter (stacks with the Snow Owl)'},
 ];
-const PET_BOSS_WINS=50;
+const PET_BOSS_WINS=50, PET_BAT_WINS=30;
 function sideWins(id){const x=S.boss&&S.boss.side&&S.boss.side[id];return (x&&x.wins)||0;}
 const KOI_SERPENT_WINS=50;
 // Sea Serpent wins by time of day. "Night" is the night phase; dawn, day and
@@ -6539,7 +6540,7 @@ function petRewardHeld(def){
   if(def.reward==='bigfoot50')return sideWins('bigfoot')>=PET_BOSS_WINS||serpentWinsAt('day')>=KOI_SERPENT_WINS;
   // The Bat used to come with saltwater prestige 4: anyone who got there before
   // the Butterfly took that slot keeps it.
-  if(def.reward==='mothman50')return sideWins('mothman')>=PET_BOSS_WINS||((S.prestige||0)>=4&&!S.p4Butterfly);
+  if(def.reward==='mothman30')return sideWins('mothman')>=PET_BAT_WINS||((S.prestige||0)>=4&&!S.p4Butterfly);
   if(def.reward==='alien')return !!(S.bossDrops&&S.bossDrops.alien);
   if(def.reward==='buy')return (S.boughtPets||[]).indexOf(def.id)>=0;
   return false;
@@ -6548,7 +6549,7 @@ function petRewardHeld(def){
 function petCriteria(p){
   if(p.reward==='serpent50')return 'Beat the Sea Serpent '+Math.min(PET_BOSS_WINS,sideWins('serpent'))+'/'+PET_BOSS_WINS;
   if(p.reward==='bigfoot50')return 'Beat Bigfoot '+Math.min(PET_BOSS_WINS,sideWins('bigfoot'))+'/'+PET_BOSS_WINS;
-  if(p.reward==='mothman50')return 'Beat the Mothman '+Math.min(PET_BOSS_WINS,sideWins('mothman'))+'/'+PET_BOSS_WINS;
+  if(p.reward==='mothman30')return 'Beat the Mothman '+Math.min(PET_BAT_WINS,sideWins('mothman'))+'/'+PET_BAT_WINS;
   if(p.reward==='alien')return 'Beat the Alien';
   if(p.reward==='buy')return (p.cost||0).toLocaleString()+' rubies';
   if(p.reward){const f=FISH.find(function(x){return x.id===p.reward;});return 'Catch the '+((f&&f.name)||'reward fish');}
@@ -14137,16 +14138,16 @@ const HOME_ITEMS=[
 
   // V0.9.9.9.7/8: one trophy per boss, won by beating them. Never sold.
   // Gilded wall plaques with the boss's own portrait, each with its own crest.
-  ,{id:'boss_kenneth', npc:'boss', name:'Bodyguard Trophy', cat:'deco', on:'wall', w:86, h:104, draw:function(c,w,h){_bossPlaque(c,w,h,'kenneth','#3a3f48','KENNETH');}}
-  ,{id:'boss_carmen', npc:'boss', name:'Realtor Trophy', cat:'deco', on:'wall', w:86, h:104, draw:function(c,w,h){_bossPlaque(c,w,h,'carmen','#c98a3a','CARMEN');}}
-  ,{id:'boss_aaron', npc:'boss', name:'Lawyer Trophy', cat:'deco', on:'wall', w:86, h:104, draw:function(c,w,h){_bossPlaque(c,w,h,'aaron','#2a3f8a','AARON');}}
-  ,{id:'boss_caldwell', npc:'boss', name:'CEO Trophy', cat:'deco', on:'wall', w:98, h:118, draw:function(c,w,h){_bossPlaque(c,w,h,'caldwell','#b8860b','CALDWELL',true);}}
-  ,{id:'boss_serpent', npc:'boss', name:'Sea Serpent Trophy', cat:'deco', on:'wall', w:92, h:110, draw:function(c,w,h){_bossPlaque(c,w,h,'serpent','#2bb673','SEA SERPENT');}}
-  ,{id:'boss_kraken', npc:'boss', name:'Kraken Trophy', cat:'deco', on:'wall', w:96, h:112, draw:function(c,w,h){_bossPlaque(c,w,h,'kraken','#7a3a6a','KRAKEN');}}
-  ,{id:'boss_dutchman', npc:'boss', name:'Flying Dutchman Trophy', cat:'deco', on:'wall', w:98, h:116, draw:function(c,w,h){_bossPlaque(c,w,h,'dutchman','#2f8a3a','DUTCHMAN',true);}}
-  ,{id:'boss_bigfoot', npc:'boss', name:'Bigfoot Trophy', cat:'deco', on:'wall', w:92, h:110, draw:function(c,w,h){_bossPlaque(c,w,h,'bigfoot','#8a5a2e','BIGFOOT');}}
-  ,{id:'boss_mothman', npc:'boss', name:'Mothman Trophy', cat:'deco', on:'wall', w:92, h:110, draw:function(c,w,h){_bossPlaque(c,w,h,'mothman','#c43a32','MOTHMAN');}}
-  ,{id:'boss_alien', npc:'boss', name:'Alien Trophy', cat:'deco', on:'wall', w:98, h:116, draw:function(c,w,h){_bossPlaque(c,w,h,'alien','#4aa83a','ALIEN',true);}}
+  ,{id:'boss_kenneth', npc:'boss', name:'Bodyguard Trophy', cat:'deco', on:'wall', w:43, h:52, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'kenneth','#3a3f48','KENNETH');c.restore();}}
+  ,{id:'boss_carmen', npc:'boss', name:'Realtor Trophy', cat:'deco', on:'wall', w:43, h:52, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'carmen','#c98a3a','CARMEN');c.restore();}}
+  ,{id:'boss_aaron', npc:'boss', name:'Lawyer Trophy', cat:'deco', on:'wall', w:43, h:52, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'aaron','#2a3f8a','AARON');c.restore();}}
+  ,{id:'boss_caldwell', npc:'boss', name:'CEO Trophy', cat:'deco', on:'wall', w:49, h:59, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'caldwell','#b8860b','CALDWELL',true);c.restore();}}
+  ,{id:'boss_serpent', npc:'boss', name:'Sea Serpent Trophy', cat:'deco', on:'wall', w:46, h:55, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'serpent','#2bb673','SEA SERPENT');c.restore();}}
+  ,{id:'boss_kraken', npc:'boss', name:'Kraken Trophy', cat:'deco', on:'wall', w:48, h:56, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'kraken','#7a3a6a','KRAKEN');c.restore();}}
+  ,{id:'boss_dutchman', npc:'boss', name:'Flying Dutchman Trophy', cat:'deco', on:'wall', w:49, h:58, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'dutchman','#2f8a3a','DUTCHMAN',true);c.restore();}}
+  ,{id:'boss_bigfoot', npc:'boss', name:'Bigfoot Trophy', cat:'deco', on:'wall', w:46, h:55, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'bigfoot','#8a5a2e','BIGFOOT');c.restore();}}
+  ,{id:'boss_mothman', npc:'boss', name:'Mothman Trophy', cat:'deco', on:'wall', w:46, h:55, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'mothman','#c43a32','MOTHMAN');c.restore();}}
+  ,{id:'boss_alien', npc:'boss', name:'Alien Trophy', cat:'deco', on:'wall', w:49, h:58, draw:function(c,w,h){c.save();c.scale(.5,.5);_bossPlaque(c,w*2,h*2,'alien','#4aa83a','ALIEN',true);c.restore();}}
   // V0.9.9.9.7: a pet bed lets you give one of your pets a room of its own.
   ,{id:'petbed', name:'Pet Bed', cat:'pets', on:'floor', w:86, h:46, ruby:25, flat:true, tint:true, draw:function(c,w,h,o){
       const t=_hT(o);
@@ -16057,8 +16058,11 @@ const BENCH_MATS={
 };
 const BENCH_RECIPES=[
   {id:'armor', name:'Sea Serpent Scale Armor', col:'#2bb673', bg:'#e6f6ee', ic:'scale-ic', need:{scale:5},
-   desc:function(){return '+'+SERPENT_ARMOR_HP+' health in your next boss fight. One suit per fight; it is used up when the fight starts.';},
+   desc:function(){return '+'+SERPENT_ARMOR_HP+' health in a boss fight. Up to '+SERPENT_ARMOR_MAX+' suits go on per fight; they are used up when the fight starts.';},
    have:function(){return 'Suits ready: '+(S.serpentArmor||0);}, make:function(){S.serpentArmor=(S.serpentArmor||0)+1;return 'Scale Armor crafted! It goes on automatically in your next boss fight.';}},
+  {id:'strongarmor', name:'Strong Armor', col:'#5a6a8a', bg:'#eceff5', ic:'strong-ic', need:{scale:10,hair:5,feather:3},
+   desc:function(){return STRONG_ARMOR_HP+' defense: +'+STRONG_ARMOR_HP+' health in a boss fight. One per fight, worn on top of your Scale Armor; it is used up when the fight starts.';},
+   have:function(){return 'Ready: '+(S.strongArmor||0);}, make:function(){S.strongArmor=(S.strongArmor||0)+1;return 'Strong Armor crafted! It goes on automatically in your next boss fight.';}},
   {id:'shscent', name:'Shimmer Scent', col:'#5aa9d8', bg:'#e8f6fc', ic:'shscent-ic', need:{hair:10},
    desc:function(){return '+150% shimmer fish odds for your next 10 casts. Use it from Items, in saltwater or freshwater.';},
    have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.shscent)||0);}, make:function(){S.itemInv.shscent=(S.itemInv.shscent||0)+1;return 'Shimmer Scent crafted! Use it from the Items button.';}},
@@ -26404,7 +26408,7 @@ const BOSSES={
            {who:'mothman',say:"I am the <b>Mothman</b>. I only show up when something strange is about to happen. Tonight, that's you losing.",btn:'Fight!'}],
     taunt:["SKREEEE!","Feathers incoming!","I see you.","Lights... so pretty...","Bad omen!"],
     ouch:["My wings!","SKRK!","That ruffled me."],
-    lose:[{who:'mothman',say:"Skree... you're no ordinary angler. Take a feather. It flies true."}],
+    lose:[{who:'mothman',say:"Skree... you're no ordinary angler. Take these feathers. They fly true."}],
     win:[{who:'mothman',say:"Back into the dark. Beat that captain again and I'll be watching."}]
   },
   alien:{
@@ -26459,13 +26463,14 @@ const BOSS_DROPS={
   kraken:{name:'Kraken Eye', desc:'Works on its own: you can now equip one more pet at the same time. Open Menu → Goodies → Pets and tap a second pet.'},
   dutchman:{name:'Flying Dutchman Set + Ghost Ship', desc:'A secret outfit set, and the Ghost Ship skin for the Sportfisher and the Powerboat.'},
   bigfoot:{name:'Bigfoot Hair', desc:'Ten craft a Shimmer Scent at the Tackle Bench at home: +150% shimmer odds for 10 casts.'},
-  mothman:{name:'Mothman Feather', desc:'Twenty craft a Dart at the Tackle Bench: a fast, long-range boss weapon that hits for 150.'},
+  mothman:{name:'Mothman Feathers', desc:'3 to 6 per win. Twenty craft a Dart at the Tackle Bench: a fast, long-range boss weapon that hits for 150.'},
   alien:{name:'Snuffle', desc:'A pet that doubles your shimmer fish odds (+100%). Equip it in Goodies → Pets.'}
 };
+let _mothDropN=0;
 function bossGrantDrop(id){
   if(id==='serpent'){S.serpentScales=(S.serpentScales||0)+1;return;}
   if(id==='bigfoot'){S.bigfootHair=(S.bigfootHair||0)+1;return;}
-  if(id==='mothman'){S.mothFeathers=(S.mothFeathers||0)+1;return;}
+  if(id==='mothman'){_mothDropN=3+Math.floor(Math.random()*4);S.mothFeathers=(S.mothFeathers||0)+_mothDropN;return;}
   if(!S.bossDrops||typeof S.bossDrops!=='object')S.bossDrops={};
   if(S.bossDrops[id])return;
   S.bossDrops[id]=1;
@@ -26635,7 +26640,7 @@ function askSideBoss(id){
     +'<div style="font-size:12.5px;line-height:1.5;margin-bottom:12px;">Something huge and hairy is wading out from the bank. Call out <b>Bigfoot</b>? Beat him for <span class="coin-s"></span> '+B.reward.coins.toLocaleString()+' cash and a tuft of <b>Bigfoot Hair</b>.</div>'
     +'<div style="display:flex;gap:8px;"><button class="catch-ok" style="flex:1;margin:0;" onclick="closeModal();startBossFight(\''+id+'\')">Call him out</button>'
     +'<button class="catch-ok" style="flex:1;margin:0;background:#8a8f98;box-shadow:0 3px 0 #5a5f68;" onclick="closeModal()">Not now</button></div>';
-  bg.classList.add('show');
+  bg.classList.add('show');_modalLocked=true;
 }
 function _askSerpent(){
   const sp=bossState().side.serpent;sp.askAt=(S.bossMin||0)+360;queueSave();
@@ -26646,7 +26651,7 @@ function _askSerpent(){
     +'<div style="font-size:12.5px;line-height:1.5;margin-bottom:12px;">Ten more legends landed, and something huge is circling under your boat. Summon the <b>Sea Serpent</b>? Beat it for <span class="coin-s"></span> '+BOSSES.serpent.reward.coins.toLocaleString()+' gold and a <b>Sea Serpent Scale</b>.</div>'
     +'<div style="display:flex;gap:8px;"><button class="catch-ok" style="flex:1;margin:0;" onclick="closeModal();startBossFight(\'serpent\')">Summon it</button>'
     +'<button class="catch-ok" style="flex:1;margin:0;background:#8a8f98;box-shadow:0 3px 0 #5a5f68;" onclick="closeModal()">Not now</button></div>';
-  bg.classList.add('show');
+  bg.classList.add('show');_modalLocked=true;
 }
 function bossSpawnPoint(dist){
   // A spot on open water `dist` from the boat. Freshwater has banks, so try
@@ -26679,13 +26684,17 @@ function startBossFight(id){
     enemies.push(makeBossEnemy(id,B.hp,B.kit,{dist:600,orbitR:400,shielded:true,firstAtk:6}));
   }else enemies.push(makeBossEnemy(id,B.hp,B.kit,{orbitR:(B.kit==='serpent'||B.kit==='bigfoot')?240:(B.kit==='kraken'?280:320)}));
   // Sea Serpent Scale Armor: worn into one fight, then it is gone.
-  let maxHp=BOSS_PLAYER_HP, armor=false;
-  if((S.serpentArmor||0)>0){S.serpentArmor--;maxHp+=SERPENT_ARMOR_HP;armor=true;queueSave();}
+  // V0.9.9.9.8.5: up to three suits of Scale Armor, plus one Strong Armor, per fight.
+  let maxHp=BOSS_PLAYER_HP, armor=false, _suits=Math.min(SERPENT_ARMOR_MAX,S.serpentArmor||0), _strong=(S.strongArmor||0)>0;
+  if(_suits){S.serpentArmor-=_suits;maxHp+=SERPENT_ARMOR_HP*_suits;}
+  if(_strong){S.strongArmor--;maxHp+=STRONG_ARMOR_HP;}
+  const _armorHp=maxHp-BOSS_PLAYER_HP;
+  if(_armorHp){armor=true;queueSave();}
   bossFight={id:id, enemies:enemies, hp:maxHp, maxHp:maxHp, cannons:[], proj:[], fx:[], armor:armor,
     started:false, over:false, iframes:0, hurtFlash:0, abilityReadyAt:0, snow:5, inkUntil:0};
   _cannonArmed=false;
   try{AUDIO.setMood&&AUDIO.setMood('tourn');}catch(e){}
-  toast(BOSS_ART[id].name+' is here!'+(armor?' Scale Armor on: +'+SERPENT_ARMOR_HP+' health.':''),'#c43a32');
+  toast(BOSS_ART[id].name+' is here!'+(armor?' Armor on: +'+_armorHp+' health.':''),'#c43a32');
   bossHud();
   // The intro plays while their boat sails in; the fight starts when it closes.
   clancyTalk(B.intro,function(){
@@ -26697,7 +26706,7 @@ function startBossFight(id){
   });
 }
 function bossLive(){return bossFight&&bossFight.started&&!bossFight.over;}
-const SERPENT_ARMOR_HP=50, SERPENT_ARMOR_SCALES=5;
+const SERPENT_ARMOR_HP=50, SERPENT_ARMOR_SCALES=5, SERPENT_ARMOR_MAX=3, STRONG_ARMOR_HP=75;
 const BOSS_RAGE_SPEED=1.2, BOSS_RAGE_DMG=1.3;
 // A hit counts as enraged if it came from an enraged enemy, or (for shots and
 // lobs, which don't carry their thrower) while the boss itself is enraged.
@@ -26909,7 +26918,7 @@ function sideBossOver(f,won){
     b.beaten[id]=true;x.wins=(x.wins||0)+1;x.retryAt=0;
     // V0.9.9.9.8.4: 50 wins earn a pet: Serpent the Yin Koi, Bigfoot the Yang Koi, Mothman the Bat.
     {const _pet={serpent:'yinkoi',bigfoot:'yangkoi',mothman:'bat'}[id];
-     if(_pet&&x.wins===PET_BOSS_WINS)setTimeout(function(){toast('The '+petNameOf(_pet)+' joins you! Equip it in Goodies → Pets.','#2bb673');},2600);}
+     if(_pet&&x.wins===(id==='mothman'?PET_BAT_WINS:PET_BOSS_WINS))setTimeout(function(){toast('The '+petNameOf(_pet)+' joins you! Equip it in Goodies → Pets.','#2bb673');},2600);}
     if(id==='alien'&&first)setTimeout(function(){toast('Snuffle joins you! +100% shimmer odds. Equip it in Goodies → Pets.','#6ad84a');},2600);
     // The Mothman pays his big purse once; after that, cash and a feather.
     const R=(!first&&B.repeat)?B.repeat:B.reward, _cw=(R.world==='fresh')?'cash':'gold';
@@ -26935,7 +26944,7 @@ function sideBossOver(f,won){
         +'<div style="background:#f7efdc;border:2px solid #d8b46a;border-radius:11px;padding:9px;font-size:12px;line-height:1.45;margin-bottom:12px;"><b>Drop: '+D.name+'</b><br>'+D.desc
         +(id==='serpent'?'<br><b>Scales: '+(S.serpentScales||0)+'</b> ('+SERPENT_ARMOR_SCALES+' make a suit of armor, 10 go into a Super Shimmer Scent)':'')
         +(id==='bigfoot'?'<br><b>Bigfoot Hair: '+(S.bigfootHair||0)+'</b> (10 make a Shimmer Scent)':'')
-        +(id==='mothman'?'<br><b>Mothman Feathers: '+(S.mothFeathers||0)+'</b> (20 make a Dart)':'')+'</div>'
+        +(id==='mothman'?'<br><b>+'+_mothDropN+' feathers</b> · you have <b>'+(S.mothFeathers||0)+'</b> (20 make a Dart)':'')+'</div>'
         +'<button class="catch-ok" style="width:100%;margin:0;" onclick="closeModal()">Onward</button>';
       bg.classList.add('show');
     });
@@ -27680,8 +27689,9 @@ async function purgeUserData(uid){
   }
   await Promise.all(jobs.map(function(p){return p.catch(function(){});}));
 }
-function closeModal(){document.getElementById('modal-bg').classList.remove('show');_pendingInvite=null;if(typeof tutPlaceBar==='function')tutPlaceBar();}
-document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target.id==='modal-bg')closeModal();});
+let _modalLocked=false;
+function closeModal(){_modalLocked=false;document.getElementById('modal-bg').classList.remove('show');_pendingInvite=null;if(typeof tutPlaceBar==='function')tutPlaceBar();}
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target.id==='modal-bg'&&!_modalLocked)closeModal();});
 document.getElementById('catch-bg').addEventListener('click',e=>{if(e.target.id==='catch-bg')closeCatch();});
 document.getElementById('logbook-zones').addEventListener('click',e=>{const c=e.target.closest('.fish-card');if(c)openFish(c.dataset.fish);});
 
