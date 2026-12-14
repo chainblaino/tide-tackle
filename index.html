@@ -62,7 +62,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
 <meta name="apple-mobile-web-app-title" content="Tide & Tackle">
 <meta name="theme-color" content="#10212e">
 <meta name="format-detection" content="telephone=no">
-<title>Tide &amp; Tackle: Salt &amp; Freshwater Fishing Simulator V 0.9.9.9.8.5</title>
+<title>Tide &amp; Tackle: Salt &amp; Freshwater Fishing Simulator V 0.9.9.9.8.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -584,6 +584,14 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
   @media (max-width:600px){.bolt-btn{bottom:322px;}}
   .dart-btn{bottom:366px;border-color:#e88a8a;background:linear-gradient(135deg,#5a2a2e,#2a1216);box-shadow:0 4px 0 #160a0c;}
   @media (max-width:600px){.dart-btn{bottom:374px;}}
+  .sling-btn{bottom:414px;border-color:#e8c08a;background:linear-gradient(135deg,#6a4a22,#2e1e0c);box-shadow:0 4px 0 #1a1008;}
+  @media (max-width:600px){.sling-btn{bottom:426px;}}
+  .sling-ic{display:inline-block;width:14px;height:16px;border:3px solid #c49058;border-top:none;border-radius:0 0 8px 8px;position:relative;}
+  .sword-ic{flex:none;width:34px;height:40px;background:linear-gradient(90deg,transparent 14px,#dfe6ec 14px,#9aa6b2 20px,transparent 20px),radial-gradient(circle at 50% 78%,#8a5a32 5px,transparent 6px);position:relative;}
+  .sword-ic:after{content:'';position:absolute;left:7px;top:26px;width:20px;height:4px;border-radius:2px;background:#c9a23a;}
+  .sling-ic.big,.sword-ic{transform:none;}
+  .shscent-ic.trophy{background:linear-gradient(160deg,#fff1b8,#f0c040 50%,#b8862a);box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 2px 0 #7a5a12;}
+  .shscent-ic.ultra{background:linear-gradient(160deg,#ffd0f8,#ff3df0 50%,#7a2ad8);box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 2px 0 #5a1a7a,0 0 10px rgba(255,61,240,.5);}
   .dart-ic{display:inline-block;width:18px;height:3px;border-radius:2px;background:linear-gradient(90deg,#c43a32 0 30%,#2a2a2e 30% 85%,#e8edf0 85%);transform:rotate(-30deg);}
   .shscent-ic{flex:none;width:30px;height:38px;border-radius:9px 9px 12px 12px;background:linear-gradient(160deg,#bff4ff,#7fd0f0 45%,#b98cff);box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 2px 0 #3a6a8a;position:relative;}
   .shscent-ic:before{content:'';position:absolute;left:9px;top:-6px;width:12px;height:7px;border-radius:3px;background:#e0b84a;}
@@ -1436,6 +1444,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
     <button class="cannon-btn" id="cannon-btn" onclick="armCannon()"><span class="cb-ic"></span>Cannon</button>
     <button class="cannon-btn bolt-btn" id="bolt-btn" onclick="armBolt()"><span class="bb-ic"></span>Harpoon</button>
     <button class="cannon-btn bolt-btn dart-btn" id="dart-btn" onclick="armDart()"><span class="dart-ic"></span>Dart</button>
+    <button class="cannon-btn bolt-btn sling-btn" id="sling-btn" onclick="armSling()"><span class="sling-ic"></span>Slingshot</button>
     <button class="surf-btn" id="surf-btn" onclick="tryEnterSurf()">Wade into the surf</button>
     <button class="ice-btn" id="ice-btn" onclick="tryEnterIce()">Drill through the ice</button>
     <div class="drive-controls" id="drive-controls">
@@ -1534,7 +1543,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box">
     <div class="auth-logo">Tide & Tackle</div>
-    <div class="auth-sub">Salt &amp; Freshwater Fishing Simulator &nbsp;·&nbsp; V 0.9.9.9.8.5</div>
+    <div class="auth-sub">Salt &amp; Freshwater Fishing Simulator &nbsp;·&nbsp; V 0.9.9.9.8.6</div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tab-login" onclick="showAuthTab('login')">Log In</button>
       <button class="auth-tab" id="tab-signup" onclick="showAuthTab('signup')">Create Account</button>
@@ -2968,7 +2977,7 @@ const GUIDE_SECTIONS=[
       'At <b>half health</b> a boss becomes <b>enraged</b>: it glows red, moves 20% faster and hits 30% harder.',
       'Lose and the boss leaves, then comes back about <b>'+BOSS_RETRY_DAYS+' in-game days</b> later. Green Ice won’t rush them.',
       'Your <b>set ability</b> works on bosses too: stun, freeze, net, punch, shield or bounce their hits back.',
-      'Crafted <b>Scale Armor</b> adds '+SERPENT_ARMOR_HP+' health each, up to '+SERPENT_ARMOR_MAX+' suits per fight. <b>Strong Armor</b> adds '+STRONG_ARMOR_HP+' more.',
+      'Crafted <b>Scale Armor</b> adds '+SERPENT_ARMOR_HP+' health (one suit per fight). <b>Strong Armor</b> adds '+STRONG_ARMOR_HP+' more. The <b>Turtle</b> pet adds a '+TURTLE_SHIELD+' point shield.',
       'Each boss pays rubies, a <b>trophy</b> for your home, and a <b>drop</b> of its own.']);
     h+='<h4>Caldwell’s crew</h4>';
     BOSS_ORDER.forEach(function(id,i){
@@ -3014,6 +3023,20 @@ const GUIDE_SECTIONS=[
     });
     h+='<p><b>Tackle Bench</b> (at home): 10 Bigfoot Hair make a <b>Shimmer Scent</b>, 20 Mothman Feathers make a <b>Dart</b>, and 10 Sea Serpent Scales + 10 Feathers + 10 Hair make a <b>Super Shimmer Scent</b>.</p>';
     return h;}},
+  {id:'crafting', label:'Crafting', html:function(){
+    const mats=Object.keys(BENCH_MATS).map(function(m){return '<b>'+BENCH_MATS[m].name+'</b>: from '+BENCH_MATS[m].from+'.';});
+    const recs=BENCH_RECIPES.map(function(r){return '<b>'+r.name+'</b> ('+Object.keys(r.need).map(function(m){return r.need[m]+' '+BENCH_MATS[m].name;}).join(', ')+'): '+r.desc();});
+    return '<p>Build a <b>Tackle Bench</b> in your home and tap it to craft. Materials come from bosses and from a few fish.</p>'
+      +'<h4>Materials</h4>'+_gList(mats)+'<h4>Recipes</h4>'+_gList(recs)
+      +'<p>Scents count the <b>fish you land</b>, not your casts, so an empty cast never wastes one.</p>';}},
+  {id:'cooking', label:'Cooking', html:function(){
+    const names={};Object.keys(COOKABLE).forEach(function(id){const f=FISH.find(function(x){return x.id===id;});if(f)names[f.name]=COOKABLE[id];});
+    return '<p>Put a <b>Kitchen Range</b> in your home (200,000 gold or cash, up to '+RANGE_MAX+'). Then, when you land a fish people love to eat, tap <b>Cook</b> on the catch card.</p>'
+      +_gList(['The fish cooks on a free range for <b>3 hours</b>, even while you’re away.',
+        'When it’s ready, tap the range at home to collect <b>1 to 50 rubies</b>.',
+        'Bigger and rarer fish have much better odds of a big payout.',
+        'Each range cooks one fish at a time.'])
+      +'<h4>Fish you can cook</h4>'+_gList(Object.keys(names).map(function(n){return '<b>'+n+'</b>: '+names[n];}));}},
   {id:'prestige', label:'Prestige & Pets', html:function(){
     const pet=function(w){return PETS.filter(function(p){return (p.world||'salt')===w&&!p.reward;}).map(function(p){return '<b>'+p.name+'</b> (prestige '+p.prestige+'): '+p.buff;});};
     return '<h4>Prestige</h4>'
@@ -5910,9 +5933,14 @@ const ITEMS=[
    desc:'Tap a rival to throw a stick. A hit costs them every fish they have landed this match. Multiplayer only.'},
   // ── V0.9.9.9.8.4: crafted at the Tackle Bench, never sold. Work in both worlds. ──
   {id:'shscent',  name:'Shimmer Scent',       icon:'item-scent', cost:0, world:'both', craft:true,
-   desc:'+150% shimmer fish odds for your next 10 casts.'},
+   desc:'+150% shimmer odds on your next 10 catches of a shimmer species.'},
   {id:'shscent2', name:'Super Shimmer Scent', icon:'item-scent', cost:0, world:'both', craft:true,
-   desc:'+200% shimmer fish odds for your next 30 casts.'},
+   desc:'+200% shimmer odds on your next 30 catches of a shimmer species.'},
+  // V0.9.9.9.8.6
+  {id:'trophyscent', name:'Trophy Scent',          icon:'item-scent', cost:0, world:'both', craft:true,
+   desc:'+100% size odds on the next 10 fish you land.'},
+  {id:'ultrascent',  name:'Ultra Legendary Scent', icon:'item-scent', cost:0, world:'both', craft:true,
+   desc:'+100% ultra legendary odds until you land 20 more fish.'},
 ];
 function itemById(id){return ITEMS.find(function(x){return x.id===id;});}
 // The items usable where the player is standing. Saltwater items cannot be used
@@ -6056,6 +6084,16 @@ function setColorOf(id){const s=setById(id);return s?s.color:'#cf7a35';}
 // screen stayed up for minutes. Picture loads now wait until sign-in has finished
 // (or the player chose guest), then start with the ones the player sees first.
 const _deferredArt=[]; let _artStarted=false;
+// V0.9.9.9.8.6: keying a picture's white background out takes 10-40 ms each and
+// ~230 of them used to run back to back at start-up, freezing the first seconds.
+// They now queue and run one small slice at a time between frames.
+const _artQ=[]; let _artQOn=false;
+function _artJob(fn){_artQ.push(fn);if(!_artQOn){_artQOn=true;setTimeout(_artPump,0);}}
+function _artPump(){
+  const t=performance.now();
+  do{const f=_artQ.shift();try{f();}catch(e){}}while(_artQ.length&&performance.now()-t<6);
+  if(_artQ.length)setTimeout(_artPump,8);else _artQOn=false;
+}
 // pri: lower loads first (your own avatar before fish you have not met).
 function whenArtAllowed(fn, pri){if(_artStarted){try{fn();}catch(e){}}else _deferredArt.push({fn:fn, pri:pri||0});}
 function startArtLoads(){
@@ -6096,7 +6134,7 @@ const SET_SPRITE={};
 whenArtAllowed(function(){
 SET_ART_IDS.forEach(function(id){
   const im=new Image();
-  im.onload=function(){try{SET_SPRITE[id]=_downscaleHQ(_keyOutPetBg(im),384);}catch(e){SET_SPRITE[id]=im;}};
+  im.onload=function(){_artJob(function(){try{SET_SPRITE[id]=_downscaleHQ(_keyOutPetBg(im),384);}catch(e){SET_SPRITE[id]=im;}});};
   im.src=setImgSrc(id);
 });
 },3);
@@ -6247,7 +6285,7 @@ whenArtAllowed(function(){
   order.forEach(function(gn){const gen=gn[0],n=gn[1];
     (function(gen, n){
       const im=new Image();const key=gen+'_'+n;
-      im.onload=function(){try{const k=_keyOutPetBg(im);_normalizeBlue(k);BASE_SPRITE[key]=_downscaleHQ(k,256);}catch(e){BASE_SPRITE[key]=im;}};
+      im.onload=function(){_artJob(function(){try{const k=_keyOutPetBg(im);_normalizeBlue(k);BASE_SPRITE[key]=_downscaleHQ(k,256);}catch(e){BASE_SPRITE[key]=im;}});};
       im.src='skin tone/'+gen+' '+n+'.png';
     })(gen, n);
   });
@@ -6286,14 +6324,22 @@ const PETS=[
   {id:'yangkoi', name:'Yang Koi', prestige:99, reward:'bigfoot50', art:'yang koi.png',
    buff:'Keeps it day time. Days still pass'},
   // V0.9.9.9.8.4
-  {id:'bat',     name:'Bat',      prestige:99, reward:'mothman30', buff:'+100% bite rate at night'},
-  {id:'snuffle', name:'Snuffle',  prestige:99, reward:'alien', buff:'+100% shimmer fish odds'},
-  {id:'bee',     name:'Bee',      prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the spring'},
-  {id:'lizard',  name:'Lizard',   prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the summer'},
-  {id:'fox',     name:'Fox',      prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the fall'},
-  {id:'wolf',    name:'Wolf',     prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the winter (stacks with the Snow Owl)'},
+  {id:'bat',     name:'Bat',      prestige:99, reward:'mothman20', buff:'+100% bite rate at night'},
+  {id:'snuffle', name:'Snuffle',  prestige:99, reward:'alien', artMove:'snuffle UFO form.png', buff:'+100% shimmer fish odds. Flies in its UFO when the boat moves'},
+  {id:'bee',     name:'Bee',      prestige:99, reward:'buy', cost:500, buff:'+50% bite rate in the spring'},
+  {id:'lizard',  name:'Lizard',   prestige:99, reward:'buy', cost:500, buff:'+50% bite rate in the summer'},
+  {id:'fox',     name:'Fox',      prestige:99, reward:'buy', cost:500, buff:'+50% bite rate in the fall'},
+  {id:'wolf',    name:'Wolf',     prestige:99, reward:'buy', cost:500, buff:'+50% bite rate in the winter (stacks with the Snow Owl)'},
+  // V0.9.9.9.8.6
+  {id:'monkey',  name:'Monkey',     prestige:99, reward:'buy', cost:1000, buff:'Fish fights are 20% slower'},
+  {id:'eagle',   name:'Bald Eagle', prestige:99, reward:'buy', cost:1500, art:'bald eagle.png', buff:'+50% size: bigger fish come up more often'},
+  {id:'bunny',   name:'Bunny',      prestige:99, reward:'buy', cost:1000, buff:'+50% luck'},
+  {id:'stingray',name:'Stingray',   prestige:99, reward:'buy', cost:1000, buff:'+30% XP per fish, and a 20% chance a catch saves your bait'},
+  {id:'trex',    name:'T-Rex',      prestige:99, reward:'buy', cost:1500, art:'t-rex.png', buff:'+30% damage to bosses'},
+  {id:'turtle',  name:'Turtle',     prestige:99, reward:'buy', cost:1000, buff:'A 50 point shield in every boss fight'},
+  {id:'horse',   name:'Horse',      prestige:99, reward:'buy', cost:1000, buff:'The bullseye on the catch bar is 30% wider'},
 ];
-const PET_BOSS_WINS=50, PET_BAT_WINS=30;
+const PET_BOSS_WINS=50, PET_BAT_WINS=20;
 function sideWins(id){const x=S.boss&&S.boss.side&&S.boss.side[id];return (x&&x.wins)||0;}
 const KOI_SERPENT_WINS=50;
 // Sea Serpent wins by time of day. "Night" is the night phase; dawn, day and
@@ -6344,6 +6390,10 @@ const PET_IMG={};      // raw Image (used by <img> tags)
 const PET_SPRITE={};   // background-keyed canvas (used on the game canvas)
 function _keyOutPetBg(im, thr){
   thr=thr||234;
+  // V0.9.9.9.8.6: transparent art needs no flood fill; big art is shrunk first so
+  // a 1254px sprite drawn at 40px isn't kept (and scanned) at full size.
+  if(_artHasAlpha(im))return _downscaleHQ(im,512);
+  if(Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height)>1100)im=_downscaleHQ(im,512);
   const w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;
   const c=document.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext('2d');g.drawImage(im,0,0);
@@ -6365,7 +6415,7 @@ whenArtAllowed(function(){
 PETS.forEach(function(p){
   const id=p.id;
   const im=new Image();
-  im.onload=function(){try{PET_SPRITE[id]=_keyOutPetBg(im);}catch(e){PET_SPRITE[id]=im;}};
+  im.onload=function(){_artJob(function(){try{PET_SPRITE[id]=_keyOutPetBg(im);}catch(e){PET_SPRITE[id]=im;}});};
   im.onerror=function(){};   // art not in the folder yet: stay silent
   im.src=petImgSrc(id);PET_IMG[id]=im;
   // A pet with a second pose preloads it under the key '<id>:move'. Keyed into
@@ -6373,7 +6423,7 @@ PETS.forEach(function(p){
   // a missing second pose simply leaves that key empty and falls back.
   if(p.artMove){
     const im2=new Image();
-    im2.onload=function(){try{PET_SPRITE[id+':move']=_keyOutPetBg(im2);}catch(e){PET_SPRITE[id+':move']=im2;}};
+    im2.onload=function(){_artJob(function(){try{PET_SPRITE[id+':move']=_keyOutPetBg(im2);}catch(e){PET_SPRITE[id+':move']=im2;}});};
     im2.onerror=function(){};
     im2.src='pets/'+encodeURIComponent(p.artMove);
   }
@@ -6415,8 +6465,19 @@ const PET_SKINS=[
   {id:'dragon_black',   pet:'dragon',  name:'Black Dragon',     cost:1000, file:'pet skins/black dragon dragon skin.png'},
   {id:'fox_arctic',     pet:'fox',     name:'Arctic Fox',       cost:100,  file:'pet skins/arctic fox fox skin.png'},
   {id:'otter_sea',      pet:'otter',   name:'Sea Otter',        cost:500,  file:'pet skins/sea otter otter skin.png'},
-  {id:'snuffle_ufo2',   pet:'snuffle', name:'Snuffle UFO',      cost:0,    file:'pet skins/snuffle skin snuffle UFO.png'},
-  {id:'snuffle_ufo',    pet:'snuffle', name:'UFO',              cost:0,    file:'pet skins/snuffles skin UFO.png'},
+  // V0.9.9.9.8.6: Snuffle rides its own UFO when moving; this skin swaps in the
+  // grey saucer for that pose only (move:true), so the resting Snuffle is unchanged.
+  {id:'snuffle_ufo',    pet:'snuffle', name:'Grey UFO',         cost:0,    file:'pets/snuffles UFO form skin.png', move:true},
+  {id:'monkey_gorilla', pet:'monkey',  name:'Gorilla',          cost:500,  file:'pet skins/gorilla monkey skin.png'},
+  {id:'monkey_orang',   pet:'monkey',  name:'Orangutan',        cost:500,  file:'pet skins/orangutan monkey skin.png'},
+  {id:'bunny_black',    pet:'bunny',   name:'Black Bunny',      cost:100,  file:'pet skins/black bunny skin.png'},
+  {id:'bunny_grey',     pet:'bunny',   name:'Grey Bunny',       cost:100,  file:'pet skins/grey bunny skin.png'},
+  {id:'horse_zebra',    pet:'horse',   name:'Zebra',            cost:500,  file:'pet skins/zebra horse skin.png'},
+  {id:'trex_raptor',    pet:'trex',    name:'Velociraptor',     cost:500,  file:'pet skins/velociraptor t-rex skin.png'},
+  {id:'trex_bronto',    pet:'trex',    name:'Brontosaurus',     cost:500,  file:'pet skins/brontosaurus t-rex skin.png'},
+  {id:'turtle_sea',     pet:'turtle',  name:'Sea Turtle',       cost:500,  file:'pet skins/sea turtle turtle skin.png'},
+  {id:'stingray_eagle', pet:'stingray',name:'Spotted Eagle Ray',cost:500,  file:'pet skins/spotted eagle ray stingray skin.png'},
+  {id:'stingray_manta', pet:'stingray',name:'Manta Ray',        cost:1000, file:'pet skins/manta ray singray skin.png'},
 ];
 function petSkinById(id){return PET_SKINS.find(function(k){return k.id===id;});}
 function petSkinAllowed(k){return !!k&&(!k.only||accountName()===k.only);}
@@ -6428,18 +6489,20 @@ function equippedPetSkin(pid){const id=S.petSkins&&S.petSkins[pid], k=id&&petSki
 // shows when the owner's name is that account.
 function petSkinValidFor(skId,pid,name){const k=skId&&petSkinById(skId);return !!(k&&k.pet===pid&&(!k.only||String(name||'').toLowerCase()===k.only));}
 function myPetSkinMap(ids){const o={};(ids||[]).forEach(function(pid){const k=equippedPetSkin(pid);if(k)o[pid]=k;});return o;}
-function petThumbSrc(pid){const k=equippedPetSkin(pid);return k?encodeURI(petSkinById(k).file):petImgSrc(pid);}
+function petThumbSrc(pid){const k=equippedPetSkin(pid);return (k&&!petSkinById(k).move)?encodeURI(petSkinById(k).file):petImgSrc(pid);}
 const PET_SKIN_SPRITE={};
 whenArtAllowed(function(){
   PET_SKINS.forEach(function(k){
     const im=new Image();
-    im.onload=function(){try{PET_SKIN_SPRITE[k.id]=_keyOutPetBg(im);}catch(e){PET_SKIN_SPRITE[k.id]=im;}};
+    im.onload=function(){_artJob(function(){try{PET_SKIN_SPRITE[k.id]=_keyOutPetBg(im);}catch(e){PET_SKIN_SPRITE[k.id]=im;}});};
     im.onerror=function(){};
     im.src=encodeURI(k.file);
   });
 },5);
 // The sprite to draw for a pet: its skin if one is on, else its own art.
 function petDrawSprite(pid,skId,moving){
+  const _k=skId&&petSkinById(skId);
+  if(_k&&_k.move){if(moving&&PET_SKIN_SPRITE[skId])return PET_SKIN_SPRITE[skId];skId=null;}
   if(skId&&PET_SKIN_SPRITE[skId])return PET_SKIN_SPRITE[skId];
   return (moving&&PET_SPRITE[pid+':move'])||PET_SPRITE[pid]||PET_IMG[pid];
 }
@@ -6504,7 +6567,7 @@ function confirmBuyPet(pid){
 // Clancy NPC art: the full figure (drawn in his offshore sailboat) and a
 // background-keyed sprite for the game canvas.
 const CLANCY_IMG=new Image(); let CLANCY_SPRITE=null;
-CLANCY_IMG.onload=function(){try{CLANCY_SPRITE=_downscaleHQ(_keyOutPetBg(CLANCY_IMG),256);}catch(e){CLANCY_SPRITE=CLANCY_IMG;}};
+CLANCY_IMG.onload=function(){_artJob(function(){try{CLANCY_SPRITE=_downscaleHQ(_keyOutPetBg(CLANCY_IMG),256);}catch(e){CLANCY_SPRITE=CLANCY_IMG;}});};
 whenArtAllowed(function(){CLANCY_IMG.src='npc/clancy.png';},1);
 // V0.9.6: NPC challenger art (background keyed for the game canvas). Note the
 // offshore explorer's file is npc/mangellan.png. Pre-downscaled so the small
@@ -6514,7 +6577,7 @@ whenArtAllowed(function(){
 [['marley','npc/marley.png'],['trisha','npc/trisha.png'],['magellan','npc/mangellan.png'],
  ['cletus','npc/midwest npc.png'],['scarlett','npc/southern npc.png'],['brody','npc/northern npc.png'],['nanuq','npc/mountain npc.png']].forEach(function(p){
   const im=new Image();
-  im.onload=function(){try{CHALLENGER_SPRITE[p[0]]=_downscaleHQ(_keyOutPetBg(im),256);}catch(e){CHALLENGER_SPRITE[p[0]]=im;}};
+  im.onload=function(){_artJob(function(){try{CHALLENGER_SPRITE[p[0]]=_downscaleHQ(_keyOutPetBg(im),256);}catch(e){CHALLENGER_SPRITE[p[0]]=im;}});};
   im.src=p[1];
 });
 },4);
@@ -6526,7 +6589,7 @@ whenArtAllowed(function(){
 [['clancy','npc boat/clancy boat.png'],['marley','npc boat/marley boat.png'],['trisha','npc boat/trisha boat.png'],['magellan','npc boat/magellan boat.png'],
  ['cletus','npc boat/midwest boat.png'],['scarlett','npc boat/southern boat.png'],['brody','npc boat/northern boat.png'],['nanuq','npc boat/mountain boat.png']].forEach(function(p){
   const im=new Image();
-  im.onload=function(){try{NPC_BOAT[p[0]]=_downscaleHQ(_keyOutPetBg(im,212),384);}catch(e){NPC_BOAT[p[0]]=im;}};
+  im.onload=function(){_artJob(function(){try{NPC_BOAT[p[0]]=_downscaleHQ(_keyOutPetBg(im,212),384);}catch(e){NPC_BOAT[p[0]]=im;}});};
   im.src=p[1];
 });
 },4);
@@ -6540,7 +6603,7 @@ function petRewardHeld(def){
   if(def.reward==='bigfoot50')return sideWins('bigfoot')>=PET_BOSS_WINS||serpentWinsAt('day')>=KOI_SERPENT_WINS;
   // The Bat used to come with saltwater prestige 4: anyone who got there before
   // the Butterfly took that slot keeps it.
-  if(def.reward==='mothman30')return sideWins('mothman')>=PET_BAT_WINS||((S.prestige||0)>=4&&!S.p4Butterfly);
+  if(def.reward==='mothman20')return sideWins('mothman')>=PET_BAT_WINS||((S.prestige||0)>=4&&!S.p4Butterfly);
   if(def.reward==='alien')return !!(S.bossDrops&&S.bossDrops.alien);
   if(def.reward==='buy')return (S.boughtPets||[]).indexOf(def.id)>=0;
   return false;
@@ -6549,7 +6612,7 @@ function petRewardHeld(def){
 function petCriteria(p){
   if(p.reward==='serpent50')return 'Beat the Sea Serpent '+Math.min(PET_BOSS_WINS,sideWins('serpent'))+'/'+PET_BOSS_WINS;
   if(p.reward==='bigfoot50')return 'Beat Bigfoot '+Math.min(PET_BOSS_WINS,sideWins('bigfoot'))+'/'+PET_BOSS_WINS;
-  if(p.reward==='mothman30')return 'Beat the Mothman '+Math.min(PET_BAT_WINS,sideWins('mothman'))+'/'+PET_BAT_WINS;
+  if(p.reward==='mothman20')return 'Beat the Mothman '+Math.min(PET_BAT_WINS,sideWins('mothman'))+'/'+PET_BAT_WINS;
   if(p.reward==='alien')return 'Beat the Alien';
   if(p.reward==='buy')return (p.cost||0).toLocaleString()+' rubies';
   if(p.reward){const f=FISH.find(function(x){return x.id===p.reward;});return 'Catch the '+((f&&f.name)||'reward fish');}
@@ -6609,7 +6672,7 @@ function petBiteFreqMult(){
    if(petActive('wolf')&&se==='winter')m*=1.5;}
   return m;
 }
-function petUltraMult(){return petActive('penguin')?2:1;}         // +100% ultra spawn chance
+function petUltraMult(){return (petActive('penguin')?2:1)*((S.ultraScentFish||0)>0?2:1);}         // +100% ultra spawn chance
 function petTournMult(){return petActive('tiger')?1.20:1;}        // +20% tournament winnings
 function petSightMult(){return petActive('alligator')?2:1;}       // +100% sight-fishing spawns
 
@@ -7534,8 +7597,8 @@ const FISH=[
   {id:'sockeyesalmon',name:'Sockeye Salmon',zone:6,rarity:'rare',size:[3,12],line:10,methods:['fly','spincast'],baits:['salmonegg','shad'],leader:'fluoro',structure:['run','tailout','alpinelake','waterfall'],season:['summer','fall'],time:['dawn','day','dusk'],xp:140,gold:400,weight:9,fact:'The only salmon that turns fire-engine red with a green head to spawn, and the only one that feeds on plankton rather than fish out at sea.'},
   {id:'mtnking',name:'King Salmon',zone:6,rarity:'epic',size:[8,50],line:20,methods:['fly','spincast'],baits:['salmonegg','shiner','minnow'],leader:'fluoro',structure:['plungepool','run','waterfall','tailout'],season:['summer','fall'],time:['dawn','dusk'],xp:260,gold:740,weight:5,fact:'A river-run chinook fights the current for hundreds of miles without eating a thing, living entirely off the fat it built at sea.'},
   {id:'chumsalmon',name:'Chum Salmon',zone:6,rarity:'epic',size:[4,35],line:20,methods:['fly','spincast'],baits:['salmonegg','minnow','shiner'],leader:'fluoro',structure:['run','tailout','plungepool','waterfall'],season:['summer','fall'],time:['dawn','day','dusk'],xp:250,gold:700,weight:4.5,fact:'A spawning male grows a set of dog-like canine teeth and a wall of purple tiger stripes down its flank, which is why Alaskans have always called it the dog salmon.'},
-  {id:'whitesturgeon',payMult:0.4,name:'White Sturgeon',zone:6,rarity:'legendary',size:[20,300],line:40,methods:['still'],baits:['worm','crawfish','shad'],leader:'any',structure:['plungepool','run','alpinelake'],season:['all'],time:['dawn','dusk','night'],xp:420,gold:1280,weight:2,fact:'The largest freshwater fish in North America, armoured in bony plates instead of scales, and the biggest ever recorded topped 1,500 lb. Always released.'},
-  {id:'tigertrout',payMult:0.4,name:'Tiger Trout',zone:6,rarity:'legendary',size:[1,18],line:12,methods:['fly','spincast'],baits:['minnow','shiner','leech'],leader:'fluoro',structure:['undercut','boulders','beaverpond','plungepool'],season:['summer','fall'],time:['dawn','dusk','night'],xp:300,gold:860,weight:2.4,fact:'A sterile cross between a female brown trout and a male brook trout, named for the maze of dark vermiculation across its flanks; because it cannot reproduce, almost every one you meet arrived on a hatchery truck.'},
+  {id:'whitesturgeon',name:'White Sturgeon',zone:6,rarity:'legendary',size:[20,300],line:40,methods:['still'],baits:['worm','crawfish','shad'],leader:'any',structure:['plungepool','run','alpinelake'],season:['all'],time:['dawn','dusk','night'],xp:420,gold:1280,weight:2,fact:'The largest freshwater fish in North America, armoured in bony plates instead of scales, and the biggest ever recorded topped 1,500 lb. Always released.'},
+  {id:'tigertrout',name:'Tiger Trout',zone:6,rarity:'legendary',size:[1,18],line:12,methods:['fly','spincast'],baits:['minnow','shiner','leech'],leader:'fluoro',structure:['undercut','boulders','beaverpond','plungepool'],season:['summer','fall'],time:['dawn','dusk','night'],xp:300,gold:860,weight:2.4,fact:'A sterile cross between a female brown trout and a male brook trout, named for the maze of dark vermiculation across its flanks; because it cannot reproduce, almost every one you meet arrived on a hatchery truck.'},
   {id:'apachetrout',name:'Apache Trout',zone:6,rarity:'legendary',size:[0.3,6],line:4,methods:['fly','spincast'],baits:['cricket','worm'],leader:'fluoro',structure:['springcreek','riffle','run','boulders'],season:['summer'],time:['day','dawn'],xp:260,gold:800,weight:2.2,fact:'Arizona\u2019s state fish, native only to the headwaters of the White Mountains, and in 2024 it became the first sportfish recovered well enough to come off the endangered species list.'},
   {id:'gilatrout',name:'Gila Trout',zone:6,rarity:'legendary',size:[0.3,5],line:4,methods:['fly','spincast'],baits:['cricket','worm'],leader:'fluoro',structure:['springcreek','plungepool','riffle','run'],season:['summer'],time:['day','dawn'],xp:250,gold:780,weight:2.2,fact:'Down to five relict streams in the Gila headwaters when it was first listed, it is now packed out by hand ahead of wildfires and has recovered enough to reopen a handful of tightly limited catch-and-release waters.'},
   {id:'cagoldentrout',name:'California Golden Trout',zone:6,rarity:'ultra',size:[0.5,6],line:4,methods:['fly'],baits:['cricket','worm'],leader:'fluoro',structure:['alpinelake','springcreek','riffle'],season:['all'],time:['all'],xp:1300,gold:7600,weight:1,spawnChance:0.0008,fact:'California\'s state fish in its pure Sierra strain, above 10,000 feet in water that never warms. The most beautiful trout on earth and one almost nobody has seen alive.'},
@@ -8546,8 +8609,16 @@ function shimmerRubies(f){return (f&&SHIMMER_RUBIES_BY[f.rarity])||SHIMMER_RUBIE
 // _shBoost, because the catch it helps is rolled later, in land().
 let _shBoost=0;
 function shimmerMult(){return 1+(petActive('snuffle')?1:0)+_shBoost;}
-function rollShimmer(f){const r=!!(f&&SHIMMER_FISH[f.id]&&Math.random()<SHIMMER_CHANCE*shimmerMult());_shBoost=0;return r;}
-function shimmerScentOnCast(){
+// V0.9.9.9.8.6: the scents are used up one shimmer-species catch at a time, so
+// a cast that comes back empty never wastes a charge.
+function rollShimmer(f){
+  if(!(f&&SHIMMER_FISH[f.id])){_shBoost=0;return false;}
+  _shBoost=0;
+  if(S.superScentCasts>0){S.superScentCasts--;_shBoost=2;if(!S.superScentCasts)setTimeout(function(){toast('The Super Shimmer Scent has worn off.','#8b5a2b');},2600);}
+  else if(S.shimmerScentCasts>0){S.shimmerScentCasts--;_shBoost=1.5;if(!S.shimmerScentCasts)setTimeout(function(){toast('The Shimmer Scent has worn off.','#8b5a2b');},2600);}
+  const r=Math.random()<SHIMMER_CHANCE*shimmerMult();_shBoost=0;return r;
+}
+function shimmerScentOnCast(){return;
   _shBoost=0;
   if(S.superScentCasts>0){S.superScentCasts--;_shBoost=2;if(!S.superScentCasts)setTimeout(function(){toast('The Super Shimmer Scent has worn off.','#8b5a2b');},300);}
   else if(S.shimmerScentCasts>0){S.shimmerScentCasts--;_shBoost=1.5;if(!S.shimmerScentCasts)setTimeout(function(){toast('The Shimmer Scent has worn off.','#8b5a2b');},300);}
@@ -8583,8 +8654,17 @@ function pngFishSrc(file, dir){return (dir||'saltwater fish')+'/'+encodeURICompo
 const FISH_SPRITE_URL={};   // id -> background-free URL (keyed dataURL, or the
                            // file itself when it already has an alpha channel)
 const _fishSpritePending={};  // ids currently being loaded/keyed
+function _artHasAlpha(im){
+  // Read four corner pixels off a tiny canvas instead of the whole picture.
+  try{const w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;if(!w||!h)return false;
+    const c=_artHasAlpha.c||(_artHasAlpha.c=document.createElement('canvas'));c.width=2;c.height=2;
+    const g=c.getContext('2d');g.clearRect(0,0,2,2);
+    g.drawImage(im,0,0,1,1,0,0,1,1);g.drawImage(im,w-1,0,1,1,1,0,1,1);g.drawImage(im,0,h-1,1,1,0,1,1,1);g.drawImage(im,w-1,h-1,1,1,1,1,1,1);
+    const a=g.getImageData(0,0,2,2).data;return a[3]<250||a[7]<250||a[11]<250||a[15]<250;}catch(e){return false;}
+}
 function _keyOutFishBg(im){
   const w=im.naturalWidth, h=im.naturalHeight;if(!w||!h)return null;
+  if(_artHasAlpha(im))return null;     // V0.9.9.9.8.6: already transparent, nothing to key
   const c=document.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext('2d');g.drawImage(im,0,0);
   let img;try{img=g.getImageData(0,0,w, h);}catch(e){return null;}
@@ -8617,6 +8697,7 @@ function _keyOutFishBg(im){
 // left up to 35 species on vector art for the whole session. Now a few load at
 // a time, and a failure retries with backoff (cache-busted) before giving up.
 const FISH_LOAD_PARALLEL=6, FISH_LOAD_TRIES=3;
+let _lbRepaintT=0;
 let _fishLoadQueue=[], _fishLoadActive=0;
 const _fishLoadTries={};
 function _pumpFishLoads(){
@@ -8638,7 +8719,7 @@ function _loadFishSprite(id, done){
   const cfg=PNG_FISH[id];
   {
     const im=new Image();
-    im.onload=function(){
+    im.onload=function(){_artJob(function(){
       let u=null;
       try{u=_keyOutFishBg(im);}catch(e){}
       // null means "already has real alpha" -> the file is usable as it stands.
@@ -8651,9 +8732,12 @@ function _loadFishSprite(id, done){
       }catch(e){}
       delete _fishSpritePending[id];
       done();   // before the repaint, so a throw there can't hold the slot
+      // V0.9.9.9.8.6: only when the Logbook is actually on screen, and at most a
+      // couple of times a second. It used to rebuild for every one of ~130 fish
+      // pictures at start-up, which held the game at a few frames a second.
       const lz=document.getElementById('logbook-zones');
-      if(lz&&lz.children.length&&typeof renderLogbook==='function')renderLogbook();
-    };
+      if(lz&&lz.children.length&&lz.offsetParent&&typeof renderLogbook==='function'&&!_lbRepaintT)_lbRepaintT=setTimeout(function(){_lbRepaintT=0;renderLogbook();},500);
+    });};
     im.onerror=function(){
       const n=(_fishLoadTries[id]=(_fishLoadTries[id]||0)+1);
       if(n<FISH_LOAD_TRIES){
@@ -9941,6 +10025,7 @@ function playerLuckMult(){
   if(set==='snowboarder'&&snowSeasonNow())m*=1.50;   // Snowboarder: +50% luck in fall & winter
   if(set==='berserker'&&berserkStacks>0)m*=(1+0.05*berserkStacks); // +5% luck per punch landed
   m*=lureColorBuffs().luck;           // soft-plastic colour micro-buff
+  if(petActive('bunny'))m*=1.5;       // V0.9.9.9.8.6 Bunny: +50% luck
   return m;
 }
 // Slow Buoy fields placed by anyone; the local boat crawls at -90% inside one.
@@ -11774,7 +11859,7 @@ function updateCannonBalls(){
   if(!cannonBalls.length)return;
   for(let i=cannonBalls.length-1;i>=0;i--){
     const c=cannonBalls[i];c.wx+=c.vx;c.wy+=c.vy;c.life--;
-    if(c.dmg&&typeof bossFight!=="undefined"&&bossFight){const be=bossEnemyAt(c.wx,c.wy,46);if(be){bossCannonHit(be,c.dmg);cannonBalls.splice(i,1);continue;}if(c.life<=0||c.wx<0||c.wy<0||c.wx>worldW()||c.wy>worldH()){cannonBalls.splice(i,1);if(!c.bolt)toast("Missed! Lead your shot.","#b58b53");}continue;}
+    if(c.dmg&&typeof bossFight!=="undefined"&&bossFight){const be=bossEnemyAt(c.wx,c.wy,46);if(be){if(c.stun&&!be.shielded){bossStun(be,c.stun,'stun');bossSay(be,'Ow! I can\'t see straight!');toast('Stunned for '+(c.stun/1000)+' seconds!','#b8742a');}bossCannonHit(be,c.dmg);cannonBalls.splice(i,1);continue;}if(c.life<=0||c.wx<0||c.wy<0||c.wx>worldW()||c.wy>worldH()){cannonBalls.splice(i,1);if(!c.bolt)toast("Missed! Lead your shot.","#b58b53");}continue;}
     let hit=null;
     for(const g of (tourn.ghosts||[])){if((g._invisibleUntil||0)>Date.now())continue;if(dist(c.wx,c.wy,g.wx,g.wy)<26){hit=g;break;}}
     if(hit){
@@ -11794,7 +11879,10 @@ function drawCannonBalls(){
     if(c.bolt){
       ctx.save();ctx.translate(sx,sy);ctx.rotate(c.ang||0);
       ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(-14,6,26,3);
-      if(c.bolt==='dart'){
+      if(c.bolt==='sling'){
+        ctx.fillStyle='#6a6a72';ctx.beginPath();ctx.arc(0,0,6,0,6.28);ctx.fill();ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.arc(-2,-2,2,0,6.28);ctx.fill();
+        ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-26,0);ctx.stroke();
+      }else if(c.bolt==='dart'){
         ctx.strokeStyle='#2a2a2e';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(12,0);ctx.stroke();
         ctx.fillStyle='#e8edf0';ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(11,-3);ctx.lineTo(11,3);ctx.closePath();ctx.fill();
         ctx.fillStyle='#3a3a42';ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-18,-6);ctx.lineTo(-15,0);ctx.lineTo(-18,6);ctx.closePath();ctx.fill();
@@ -13800,8 +13888,8 @@ const HOME_ITEMS=[
   {id:'sink', name:'Kitchen Sink', cat:'furn', on:'floor', w:100, h:72, cost:14000, sw:60,
    draw:function(c,w,h){_hCounter(c,w,h);c.fillStyle='#aab3bb';c.fillRect(-30,-h-2,60,3);c.strokeStyle='#a9b2bb';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(0,-h-1);c.lineTo(0,-h-24);c.quadraticCurveTo(0,-h-32,9,-h-31);c.quadraticCurveTo(15,-h-30,15,-h-23);c.stroke();c.lineCap='butt';c.fillStyle='#8a929b';c.beginPath();c.arc(-9,-h-4,3,0,6.28);c.arc(9,-h-4,3,0,6.28);c.fill();},
    side:function(c,w,h){_hCounterSide(c,w,h);c.strokeStyle='#a9b2bb';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(-w/2+12,-h-1);c.lineTo(-w/2+12,-h-24);c.quadraticCurveTo(-w/2+12,-h-34,-w/2+24,-h-32);c.quadraticCurveTo(-w/2+32,-h-30,-w/2+32,-h-22);c.stroke();c.lineCap='butt';}},
-  {id:'range', name:'Kitchen Range', cat:'furn', on:'floor', w:80, h:76, cost:20000, sw:62,
-   draw:function(c,w,h){c.fillStyle='#cfd4d9';c.fillRect(-w/2,-h-16,w,18);c.fillStyle='#3d3f44';for(let i=0;i<4;i++){c.beginPath();c.arc(-24+i*16,-h-7,3.2,0,6.28);c.fill();}c.fillStyle='#e6e9ec';_hRR(c,-w/2,-h,w,h-4,4);c.fill();c.fillStyle='#2a2a2a';c.fillRect(-w/2+4,-4,w-8,4);c.fillStyle='#2b2f35';_hRR(c,-w/2+8,-h+22,w-16,h-34,4);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(-w/2+12,-h+26,w-24,4);c.fillStyle='#8a929b';c.fillRect(-w/2+12,-h+14,w-24,3);c.fillStyle='#4a4f58';_hRR(c,-30,-h-14,26,14,3);c.fill();c.fillRect(-34,-h-11,6,3);c.fillStyle='#8d5c31';_hRR(c,6,-h-6,26,6,3);c.fill();c.fillRect(30,-h-5,12,3);c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(-17,-h-20-Math.sin(performance.now()/400)*2,3,0,6.28);c.fill();},
+  {id:'range', name:'Kitchen Range', cat:'furn', on:'floor', w:80, h:76, cost:200000, sw:62, desc:'Cooks fish: tap Cook on a catch and it goes on the range for 3 hours, then pays 1-50 rubies. Up to 5 ranges.',
+   draw:function(c,w,h,o){c.fillStyle='#cfd4d9';c.fillRect(-w/2,-h-16,w,18);c.fillStyle='#3d3f44';for(let i=0;i<4;i++){c.beginPath();c.arc(-24+i*16,-h-7,3.2,0,6.28);c.fill();}c.fillStyle='#e6e9ec';_hRR(c,-w/2,-h,w,h-4,4);c.fill();c.fillStyle='#2a2a2a';c.fillRect(-w/2+4,-4,w-8,4);c.fillStyle='#2b2f35';_hRR(c,-w/2+8,-h+22,w-16,h-34,4);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(-w/2+12,-h+26,w-24,4);c.fillStyle='#8a929b';c.fillRect(-w/2+12,-h+14,w-24,3);c.fillStyle='#4a4f58';_hRR(c,-30,-h-14,26,14,3);c.fill();c.fillRect(-34,-h-11,6,3);c.fillStyle='#8d5c31';_hRR(c,6,-h-6,26,6,3);c.fill();c.fillRect(30,-h-5,12,3);c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(-17,-h-20-Math.sin(performance.now()/400)*2,3,0,6.28);c.fill();_rangeCookDraw(c,w,h,o);},
    side:function(c,w,h){c.fillStyle='#cfd4d9';c.fillRect(-w/2,-h-16,8,18);c.fillStyle='#d9dde1';_hRR(c,-w/2,-h,w,h-4,4);c.fill();c.fillStyle='#2a2a2a';c.fillRect(-w/2+4,-4,w-10,4);c.fillStyle='#2b2f35';c.fillRect(w/2-5,-h+22,5,h-34);c.fillStyle='#8a929b';c.fillRect(w/2,-h+12,5,4);c.fillStyle='#4a4f58';_hRR(c,-14,-h-14,26,14,3);c.fill();c.fillRect(12,-h-11,8,3);c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(-1,-h-20-Math.sin(performance.now()/400)*2,3,0,6.28);c.fill();}},
   {id:'island', name:'Kitchen Island', cat:'furn', on:'floor', w:150, h:72, cost:24000, sw:84, tint:true,
    draw:function(c,w,h,o){const t=_hT(o);c.fillStyle=t;c.fillRect(-w/2+6,-h+10,w-12,h-14);c.strokeStyle=_hShade(t,.75);c.lineWidth=2;for(let i=0;i<3;i++)c.strokeRect(-w/2+12+i*(w-24)/3,-h+20,(w-24)/3-6,h-32);c.fillStyle='#8a929b';for(let i=0;i<3;i++)c.fillRect(-w/2+12+i*(w-24)/3+(w-24)/6-7,-h+16,12,3);c.fillStyle='#2a2a2a';c.fillRect(-w/2+6,-4,w-12,4);c.fillStyle='#a4723f';_hRR(c,-w/2,-h,w,11,3);c.fill();c.fillStyle='rgba(255,255,255,.15)';c.fillRect(-w/2+4,-h+2,w-8,2);c.fillStyle='#e9e2d2';c.beginPath();c.ellipse(16,-h-4,18,6,0,0,Math.PI);c.fill();c.fillStyle='#e0533a';c.beginPath();c.arc(10,-h-5,5,0,6.28);c.fill();c.fillStyle='#ffcc33';c.beginPath();c.arc(20,-h-6,5,0,6.28);c.fill();c.fillStyle='#5b8f4a';c.beginPath();c.arc(15,-h-10,4.5,0,6.28);c.fill();},
@@ -13909,6 +13997,93 @@ const HOME_ITEMS=[
      c.fillStyle='#c62828';c.beginPath();c.arc(-12,-h+86,4.5,0,6.28);c.fill();c.fillStyle='#1c1e22';c.fillRect(-13,-h+86,2,-9);
      c.fillStyle='#ffd24a';c.beginPath();c.arc(6,-h+88,3.2,0,6.28);c.fill();c.fillStyle='#3a9fd4';c.beginPath();c.arc(14,-h+86,3.2,0,6.28);c.fill();
      c.fillStyle='#14161c';c.fillRect(-8,-h+106,16,12);c.fillStyle='#ffb347';c.fillRect(-3,-h+110,6,4);}},
+  // V0.9.9.9.8.6: luxury pieces, 25,000 to 100,000 gold or cash.
+  {id:'shipbottle', sym:true, name:'Ship in a Bottle', cat:'deco', on:'floor', w:76, h:62, cost:25000, draw:function(c,w,h){
+    c.fillStyle='#6e4626';_hRR(c,-w/2+4,-12,w-8,12,3);c.fill();c.fillStyle='#4a2e16';c.fillRect(-w/2+10,-20,6,10);c.fillRect(w/2-16,-20,6,10);
+    c.fillStyle='rgba(190,230,240,.35)';c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2;_hRR(c,-w/2+6,-h,w-22,h-20,14);c.fill();c.stroke();
+    c.fillStyle='rgba(190,230,240,.35)';c.fillRect(w/2-17,-h+12,11,h-44);c.strokeRect(w/2-17,-h+12,11,h-44);c.fillStyle='#8d5c31';c.fillRect(w/2-8,-h+14,6,h-48);
+    c.fillStyle='#2f6f9a';c.beginPath();c.ellipse(-6,-27,22,5,0,0,6.28);c.fill();
+    c.fillStyle='#7a4f2a';c.beginPath();c.moveTo(-22,-33);c.lineTo(10,-33);c.lineTo(4,-26);c.lineTo(-17,-26);c.closePath();c.fill();
+    c.strokeStyle='#4a2e16';c.lineWidth=1.5;c.beginPath();c.moveTo(-10,-33);c.lineTo(-10,-55);c.moveTo(0,-33);c.lineTo(0,-50);c.stroke();
+    c.fillStyle='#f4efe4';c.beginPath();c.moveTo(-9,-54);c.lineTo(-9,-37);c.lineTo(-20,-37);c.closePath();c.fill();c.beginPath();c.moveTo(1,-49);c.lineTo(1,-37);c.lineTo(9,-37);c.closePath();c.fill();
+    c.fillStyle='rgba(255,255,255,.5)';c.fillRect(-w/2+12,-h+6,w-40,3);}},
+  {id:'divehelm', sym:true, name:'Antique Diving Helmet', cat:'deco', on:'floor', w:60, h:86, cost:35000, draw:function(c,w,h){
+    c.fillStyle='#3a2a1a';_hRR(c,-w/2,-18,w,18,3);c.fill();c.fillStyle='#5a3e24';c.fillRect(-w/2+4,-16,w-8,4);
+    const g=c.createRadialGradient(-8,-62,4,0,-52,34);g.addColorStop(0,'#ffe9a8');g.addColorStop(.5,'#d19a3a');g.addColorStop(1,'#7a5210');
+    c.fillStyle='#b07a2a';c.fillRect(-24,-30,48,12);c.fillStyle=g;c.beginPath();c.arc(0,-52,27,0,6.28);c.fill();c.strokeStyle='#6a4410';c.lineWidth=2;c.stroke();
+    c.fillStyle='#bfe4ef';c.strokeStyle='#8a5e18';c.lineWidth=4;c.beginPath();c.arc(0,-52,11,0,6.28);c.fill();c.stroke();
+    c.strokeStyle='#6a4410';c.lineWidth=1.5;c.beginPath();c.moveTo(-11,-52);c.lineTo(11,-52);c.moveTo(0,-63);c.lineTo(0,-41);c.stroke();
+    c.fillStyle='#e8c46a';[[-22,-56],[22,-56],[-16,-34],[16,-34],[0,-78]].forEach(function(p){c.beginPath();c.arc(p[0],p[1],2.4,0,6.28);c.fill();});
+    c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.ellipse(-12,-66,6,3,-0.6,0,6.28);c.fill();}},
+  {id:'jukebox', sym:true, name:'Jukebox', cat:'furn', on:'floor', w:72, h:112, cost:45000, draw:function(c,w,h){
+    const t=performance.now()/1000;
+    c.fillStyle='#7a2a1a';c.beginPath();c.moveTo(-w/2,0);c.lineTo(-w/2,-h+w/2);c.arc(0,-h+w/2,w/2,Math.PI,0);c.lineTo(w/2,0);c.closePath();c.fill();
+    const hues=['#ff5a5a','#ffd24a','#5ad8ff','#c77ad8'];
+    c.lineWidth=5;for(let i=0;i<3;i++){c.strokeStyle=hues[(i+Math.floor(t*2))%4];c.beginPath();c.arc(0,-h+w/2,w/2-5-i*6,Math.PI,0);c.stroke();}
+    c.fillStyle='#2a1a12';_hRR(c,-w/2+10,-h+w/2+4,w-20,30,4);c.fill();
+    c.fillStyle='#ffe9b0';for(let i=0;i<4;i++)c.fillRect(-w/2+15,-h+w/2+9+i*6,w-30,2);
+    c.fillStyle='#d9a33a';_hRR(c,-w/2+8,-44,w-16,30,5);c.fill();c.fillStyle='#5a3a1e';for(let i=0;i<5;i++)c.fillRect(-w/2+13+i*((w-26)/5),-40,(w-26)/5-3,22);
+    c.fillStyle='#4a1a10';c.fillRect(-w/2+4,-10,w-8,8);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-w/2+4,-h+w/2,4,h-w/2-12);}},
+  {id:'fireplace', sym:true, name:'Stone Fireplace', cat:'furn', on:'floor', w:136, h:124, cost:55000, draw:function(c,w,h){
+    const t=performance.now()/1000;
+    c.fillStyle='#8a8278';c.fillRect(-w/2,-h+16,w,h-16);
+    c.fillStyle='#a39a8e';for(let r=0;r<6;r++)for(let k=0;k<5;k++){const ox=(r%2)*12;c.fillRect(-w/2+3+k*27+ox-6,-h+19+r*17,22,13);}
+    c.fillStyle='#5a3a1e';_hRR(c,-w/2-6,-h,w+12,18,3);c.fill();c.fillStyle='#7a4f2a';c.fillRect(-w/2-6,-h,w+12,5);
+    c.fillStyle='#1a1210';c.beginPath();c.moveTo(-36,0);c.lineTo(-36,-50);c.quadraticCurveTo(0,-82,36,-50);c.lineTo(36,0);c.closePath();c.fill();
+    c.fillStyle='#4a2e16';c.fillRect(-26,-10,52,7);
+    for(let i=0;i<3;i++){const fl=Math.sin(t*7+i*2)*4;const fx=-14+i*14;
+      c.fillStyle='rgba(255,140,40,.9)';c.beginPath();c.moveTo(fx-11,-9);c.quadraticCurveTo(fx-6,-36-fl,fx,-46-fl);c.quadraticCurveTo(fx+6,-36-fl,fx+11,-9);c.closePath();c.fill();
+      c.fillStyle='rgba(255,220,90,.95)';c.beginPath();c.moveTo(fx-5,-9);c.quadraticCurveTo(fx-2,-24-fl,fx,-30-fl);c.quadraticCurveTo(fx+2,-24-fl,fx+5,-9);c.closePath();c.fill();}
+    const gl=c.createRadialGradient(0,-20,4,0,-20,70);gl.addColorStop(0,'rgba(255,170,60,.25)');gl.addColorStop(1,'rgba(255,170,60,0)');c.fillStyle=gl;c.fillRect(-70,-90,140,90);}},
+  {id:'chandelier', name:'Crystal Chandelier', cat:'deco', on:'wall', w:96, h:84, cost:65000, draw:function(c,w,h){
+    const t=performance.now()/1000;
+    c.strokeStyle='#b8902a';c.lineWidth=2;c.beginPath();c.moveTo(0,-h/2);c.lineTo(0,-h/2+18);c.stroke();
+    c.strokeStyle='#d9a33a';c.lineWidth=4;c.beginPath();c.moveTo(-w/2+6,4);c.quadraticCurveTo(0,26,w/2-6,4);c.stroke();
+    c.beginPath();c.moveTo(-w/4,-4);c.quadraticCurveTo(0,14,w/4,-4);c.stroke();
+    c.fillStyle='#e8c46a';c.beginPath();c.ellipse(0,-h/2+22,12,7,0,0,6.28);c.fill();c.fillRect(-3,-h/2+22,6,24);
+    [-w/2+6,-w/4,0,w/4,w/2-6].forEach(function(x,i){const y=i%2?-4:(i===2?10:4);
+      c.fillStyle='#f4efe4';c.fillRect(x-3,y-14,6,12);
+      c.fillStyle='rgba(255,210,90,'+(0.8+0.2*Math.sin(t*6+i))+')';c.beginPath();c.ellipse(x,y-18,3,5,0,0,6.28);c.fill();
+      const gl=c.createRadialGradient(x,y-18,1,x,y-18,14);gl.addColorStop(0,'rgba(255,220,120,.45)');gl.addColorStop(1,'rgba(255,220,120,0)');c.fillStyle=gl;c.fillRect(x-14,y-32,28,28);});
+    for(let i=0;i<9;i++){const x=-w/2+12+i*(w-24)/8, y=14+Math.abs(4-i)*-2+Math.sin(t*1.5+i)*1;
+      c.fillStyle='rgba(210,240,255,.85)';c.beginPath();c.moveTo(x,y);c.lineTo(x+3,y+7);c.lineTo(x,y+14);c.lineTo(x-3,y+7);c.closePath();c.fill();
+      c.fillStyle='rgba(255,255,255,.9)';c.fillRect(x-0.6,y+3,1.2,4);}
+    c.fillStyle='rgba(210,240,255,.85)';c.beginPath();c.moveTo(0,30);c.lineTo(5,40);c.lineTo(0,h/2);c.lineTo(-5,40);c.closePath();c.fill();}},
+  {id:'statue', sym:true, name:'Marble Angler Statue', cat:'deco', on:'floor', w:64, h:156, cost:75000, draw:function(c,w,h){
+    const m='#ece8e0', ms='#c9c3b8';
+    c.fillStyle='#bdb6aa';_hRR(c,-w/2,-30,w,30,3);c.fill();c.fillStyle=m;_hRR(c,-w/2+3,-34,w-6,8,3);c.fill();
+    c.fillStyle='#a39c90';c.font='900 8px Nunito, sans-serif';c.textAlign='center';c.fillText('THE ANGLER',0,-14);
+    c.fillStyle=m;c.fillRect(-12,-76,9,44);c.fillRect(3,-76,9,44);
+    c.fillStyle=ms;c.fillRect(-3,-76,3,44);
+    c.fillStyle=m;_hRR(c,-16,-118,32,46,8);c.fill();
+    c.beginPath();c.arc(0,-128,11,0,6.28);c.fill();
+    c.beginPath();c.ellipse(0,-138,15,4,0,0,6.28);c.fill();c.fillRect(-9,-148,18,10);
+    c.strokeStyle=m;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(12,-112);c.lineTo(24,-136);c.stroke();c.beginPath();c.moveTo(-12,-112);c.lineTo(-20,-90);c.stroke();
+    c.fillStyle=m;c.beginPath();c.ellipse(26,-140,6,16,0.3,0,6.28);c.fill();c.beginPath();c.moveTo(22,-124);c.lineTo(31,-120);c.lineTo(27,-128);c.closePath();c.fill();
+    c.strokeStyle=ms;c.lineWidth=1.5;c.beginPath();c.moveTo(-12,-100);c.lineTo(12,-100);c.stroke();
+    c.fillStyle='rgba(255,255,255,.4)';c.fillRect(-14,-116,4,40);c.lineCap='butt';}},
+  {id:'grandpiano', sw:96, name:'Grand Piano', cat:'furn', on:'floor', w:184, h:96, cost:85000, draw:function(c,w,h){
+    c.fillStyle='#141418';c.fillRect(-w/2+14,-34,6,34);c.fillRect(w/2-30,-34,6,34);c.fillRect(-6,-30,6,30);
+    c.beginPath();c.moveTo(-w/2,-34);c.lineTo(-w/2,-62);c.lineTo(w/2-60,-62);c.quadraticCurveTo(w/2,-62,w/2,-46);c.quadraticCurveTo(w/2,-34,w/2-24,-34);c.closePath();c.fill();
+    c.fillStyle='#26262c';c.beginPath();c.moveTo(-w/2+6,-62);c.lineTo(w/2-58,-h);c.lineTo(w/2-40,-h+4);c.lineTo(-w/2+30,-62);c.closePath();c.fill();
+    c.strokeStyle='#0a0a0c';c.lineWidth=2;c.beginPath();c.moveTo(-w/2+20,-62);c.lineTo(w/2-50,-h+2);c.stroke();
+    c.fillStyle='#f4efe4';c.fillRect(-w/2+4,-44,70,9);c.fillStyle='#141418';for(let i=0;i<9;i++){if(i%7===2||i%7===6)continue;c.fillRect(-w/2+9+i*7.6,-44,4,5);}
+    c.fillStyle='rgba(255,255,255,.18)';c.fillRect(-w/2+2,-61,w-70,3);
+    c.fillStyle='#d9a33a';c.fillRect(-w/2+30,-33,10,3);}},
+  {id:'goldmarlin', sym:true, name:'Golden Marlin', cat:'deco', on:'floor', w:124, h:118, cost:100000, draw:function(c,w,h){
+    const t=performance.now()/1000;
+    c.fillStyle='#2a2d33';_hRR(c,-34,-22,68,22,4);c.fill();c.fillStyle='#3a3f48';c.fillRect(-34,-22,68,5);
+    c.fillStyle='#d9a33a';c.font='900 7px Nunito, sans-serif';c.textAlign='center';c.fillText('1,000 LB CLUB',0,-7);
+    const g=c.createLinearGradient(-50,-110,50,-30);g.addColorStop(0,'#fff1a8');g.addColorStop(.4,'#e0a93c');g.addColorStop(.7,'#ffe08a');g.addColorStop(1,'#8a5e08');
+    c.fillStyle='#8a5e08';c.fillRect(-4,-40,8,20);
+    c.save();c.translate(0,-62);c.rotate(-0.5);c.fillStyle=g;
+    c.beginPath();c.moveTo(-46,4);c.quadraticCurveTo(-10,-20,30,-6);c.lineTo(62,-14);c.lineTo(32,0);c.quadraticCurveTo(-6,16,-46,4);c.closePath();c.fill();
+    c.beginPath();c.moveTo(-46,4);c.lineTo(-62,-14);c.lineTo(-54,4);c.lineTo(-62,20);c.closePath();c.fill();
+    c.beginPath();c.moveTo(-14,-10);c.quadraticCurveTo(-4,-34,12,-10);c.closePath();c.fill();
+    c.strokeStyle='rgba(90,60,8,.6)';c.lineWidth=1.2;c.beginPath();c.moveTo(-36,4);c.quadraticCurveTo(-4,-6,28,-3);c.stroke();
+    c.fillStyle='#3a2a08';c.beginPath();c.arc(22,-6,2,0,6.28);c.fill();
+    c.restore();
+    const sh=(t*0.6)%1;c.fillStyle='rgba(255,255,255,'+(0.6*Math.sin(sh*Math.PI))+')';c.beginPath();c.arc(-30+sh*70,-80+sh*20,2.5,0,6.28);c.fill();}},
   {id:'grandclock', sym:true, name:'Grandfather Clock', cat:'deco', on:'floor', w:52, h:156, cost:15000, draw:function(c,w,h){
      const tm=performance.now()/1000, d=new Date();
      c.fillStyle='#5a3a1e';_hRR(c,-w/2,-h,w,h,5);c.fill();c.fillStyle='#7a4f2a';c.beginPath();c.moveTo(-w/2-3,-h+4);c.quadraticCurveTo(0,-h-12,w/2+3,-h+4);c.lineTo(w/2+3,-h+10);c.lineTo(-w/2-3,-h+10);c.closePath();c.fill();
@@ -14667,11 +14842,15 @@ function _homeWindow(c,x,y,w,h,T,round,now,moon){
   c.strokeStyle='#f4efe4';c.lineWidth=6;
   if(round){c.beginPath();c.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,6.28);c.stroke();c.strokeStyle='#8a8f98';c.lineWidth=2;c.stroke();}
   else if(arch){
+    // V0.9.9.9.8.6: the glazing bars are clipped to the glass, so they run right
+    // up into the arch and stop at the frame instead of floating or poking out.
+    c.save();c.beginPath();_homeArchPath(c,x,y,w,h);c.clip();
+    c.strokeStyle='#4a2e16';c.lineWidth=3;c.beginPath();
+    c.moveTo(x+w/3,y);c.lineTo(x+w/3,y+h);c.moveTo(x+2*w/3,y);c.lineTo(x+2*w/3,y+h);
+    c.moveTo(x,y+h*0.62);c.lineTo(x+w,y+h*0.62);c.moveTo(x,y+w/2);c.lineTo(x+w,y+w/2);c.stroke();
+    c.restore();
     c.strokeStyle='#4a2e16';c.lineWidth=8;c.beginPath();_homeArchPath(c,x,y,w,h);c.stroke();
     c.strokeStyle='#6e4626';c.lineWidth=3;c.beginPath();_homeArchPath(c,x+3,y+3,w-6,h-6);c.stroke();
-    c.strokeStyle='#4a2e16';c.lineWidth=3;c.beginPath();
-    c.moveTo(x+w/3,y+w*0.18);c.lineTo(x+w/3,y+h);c.moveTo(x+2*w/3,y+w*0.18);c.lineTo(x+2*w/3,y+h);
-    c.moveTo(x,y+h*0.62);c.lineTo(x+w,y+h*0.62);c.moveTo(x,y+w/2);c.lineTo(x+w,y+w/2);c.stroke();
     c.fillStyle='#4a2e16';c.fillRect(x-9,y+h,w+18,8);c.fillStyle='#6e4626';c.fillRect(x-7,y+h,w+14,3);
   }
   else{c.strokeRect(x,y,w,h);c.lineWidth=3;c.beginPath();c.moveTo(x+w/2,y);c.lineTo(x+w/2,y+h);c.moveTo(x,y+h/2);c.lineTo(x+w,y+h/2);c.stroke();c.fillStyle='#e3d6bd';c.fillRect(x-6,y+h,w+12,6);}
@@ -15046,6 +15225,7 @@ function _homePointerDown(e){
   if(hit&&HOME_ITEM_BY[hit.id].play){const pl=HOME_ITEM_BY[hit.id].play;if(pl==='pool')openPool();else if(pl==='arcade')openArcade();else if(pl==='chess')openChess();else openHoop();return;}
   if(hit&&!homeHost){
     if(hit.id==='workbench'){openTackleBench();return;}
+    if(hit.id==='range'){openRange(hit.u);return;}
     if(hit.id==='petbed'){openPetBedPicker(hit.u);return;}
     if(hit.id==='trophy'){openTrophyPicker(hit.u);return;}
     if(HOME_ITEM_BY[hit.id].light){homeToggleLight(hit.u);return;}
@@ -15471,7 +15651,7 @@ function poolUnpack(a){const b=[];for(let i=0;i<16;i++)b.push({x:a[i*3],y:a[i*3+
 function poolSim(balls, ang, pw, rec){
   const B=balls.map(function(o){return {x:o.x,y:o.y,p:o.p,vx:0,vy:0};}), R=POOL.R, dt=1/120;
   const v0=POOL.MAXV*Math.max(0.05,Math.min(1,pw));B[0].vx=Math.cos(ang)*v0;B[0].vy=Math.sin(ang)*v0;
-  const potted=[];let first=null, frames=[];
+  const potted=[], pockets={};let first=null, frames=[];
   for(let step=0;step<120*16;step++){
     let moving=false;
     for(const o of B){if(o.p)continue;const sp=Math.hypot(o.vx,o.vy);if(sp<=0)continue;moving=true;
@@ -15483,22 +15663,29 @@ function poolSim(balls, ang, pw, rec){
       const nx=dx/d, ny=dy/d, ov=2*R-d;a.x-=nx*ov/2;a.y-=ny*ov/2;b.x+=nx*ov/2;b.y+=ny*ov/2;
       const rv=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(rv>0){a.vx-=rv*nx*0.97;a.vy-=rv*ny*0.97;b.vx+=rv*nx*0.97;b.vy+=rv*ny*0.97;}
       if(first===null&&(i===0||j===0))first=i===0?j:i;}}
-    for(let i=0;i<16;i++){const o=B[i];if(o.p)continue;for(const P of POOL_POCKETS){if(Math.hypot(o.x-P[0],o.y-P[1])<POOL.PR){o.p=true;o.vx=o.vy=0;potted.push(i);break;}}}
+    for(let i=0;i<16;i++){const o=B[i];if(o.p)continue;for(let pi=0;pi<POOL_POCKETS.length;pi++){const P=POOL_POCKETS[pi];if(Math.hypot(o.x-P[0],o.y-P[1])<POOL.PR){o.p=true;o.vx=o.vy=0;potted.push(i);pockets[i]=pi;break;}}}
     if(rec&&step%2===0)frames.push(B.map(function(o){return [o.x,o.y,o.p];}));
     if(!moving)break;
   }
-  return {balls:B.map(function(o){return {x:o.x,y:o.y,p:o.p};}), potted:potted, first:first, frames:frames};
+  return {balls:B.map(function(o){return {x:o.x,y:o.y,p:o.p};}), potted:potted, pockets:pockets, first:first, frames:frames};
 }
 // Apply the rules to a finished shot. g = {groups:{a:,b:}, turn:'a'|'b'}
-function poolJudge(g, who, before, res){
+function poolJudge(g, who, before, res, call){
   const other=who==='a'?'b':'a', mine=g.groups[who];
   const left=function(grp,bs){let n=0;for(let i=1;i<16;i++)if(i!==8&&poolGroupOf(i)===grp&&!bs[i].p)n++;return n;};
   const scratch=res.potted.indexOf(0)>=0, eight=res.potted.indexOf(8)>=0;
+  const onEight=!!(mine&&left(mine,before)===0);
   const out={turn:other, winner:null, msg:''};
   if(eight){
-    const cleared=mine&&left(mine,before)===0;
-    out.winner=(cleared&&!scratch)?who:other;out.msg=out.winner===who?'Sank the 8!':'The 8 went down early!';return out;
+    // V0.9.9.9.8.6: the 8 has to drop in the pocket you called.
+    const rightPocket=typeof call==='number'&&res.pockets&&res.pockets[8]===call;
+    out.winner=(onEight&&!scratch&&rightPocket)?who:other;
+    out.msg=out.winner===who?'Sank the 8!':(onEight&&!scratch?'Wrong pocket on the 8!':'The 8 went down early!');return out;
   }
+  // V0.9.9.9.8.6: the cue has to hit one of your own balls first (or the 8 once
+  // your group is gone, or anything but the 8 while the table is open).
+  const firstOk=res.first!==null&&(onEight?res.first===8:(mine?(res.first!==8&&poolGroupOf(res.first)===mine):res.first!==8));
+  if(!scratch&&!firstOk){out.msg=res.first===null?'Missed everything! Foul, ball in hand.':'Hit the wrong ball first! Foul, ball in hand.';out.inHand=true;return out;}
   if(!mine){const f=res.potted.find(function(i){return i!==0&&i!==8;});
     if(f&&!scratch){g.groups[who]=poolGroupOf(f);g.groups[other]=poolGroupOf(f)==='solid'?'stripe':'solid';}}
   const grp=g.groups[who];
@@ -15517,7 +15704,7 @@ function poolRespot(b){
 function openPool(){
   const modal=document.getElementById('modal'),bg=document.getElementById('modal-bg');
   modal.innerHTML='<span class="close-x" onclick="closeModal()">×</span><div class="mname" style="margin-bottom:4px;">8-Ball Pool</div>'
-    +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:12px;">Sink your group (solids or stripes), then the 8. Drag back from the cue ball to aim and set power, let go to shoot.</div>'
+    +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:12px;">Sink your group (solids or stripes), then call a pocket and sink the 8. Touch anywhere on the table and pull back to aim and set power. Hitting the other group first, or nothing at all, is a foul: ball in hand.</div>'
     +'<button class="catch-ok" style="width:100%;margin:0 0 8px;" onclick="closeModal();startPoolGame(null)">Play Clancy</button>'
     +'<div style="font-weight:900;font-size:12.5px;margin:6px 0;">Invite a friend</div><div id="pool-inv-list" style="font-size:12px;color:var(--text-soft);">'+(fbUser?'Loading…':'Sign in to invite friends.')+'</div>';
   bg.classList.add('show');
@@ -15576,14 +15763,21 @@ function startPoolGame(online){
     const p=toT(e), cb=G.balls[0];
     // Ball in hand (after a scratch): grab the white ball and set it anywhere.
     if(G.inHand&&Math.hypot(p.x-cb.x,p.y-cb.y)<POOL.R*3.2){G.placing=true;poolPlaceCue(G,p);return;}
-    G.aim=p;};
+    // On the 8: a tap on a pocket calls it.
+    if(poolOnEight(G,G.me)){const pk=POOL_POCKETS.findIndex(function(P){return Math.hypot(p.x-P[0],p.y-P[1])<POOL.PR*2.4;});
+      if(pk>=0){G.call=pk;G.msg='Called that pocket for the 8.';G.msgT=1.4;return;}}
+    // V0.9.9.9.8.6: pull back from wherever you touch, so a ball on the rail
+    // still gets full power. The shot goes from your finger toward where you started.
+    G.aim=p;G.aim0=p;};
   cv.onpointermove=function(e){if(G.placing){poolPlaceCue(G,toT(e));return;}if(G.aim)G.aim=toT(e);};
-  cv.onpointerup=function(e){if(G.placing){G.placing=false;return;}if(!G.aim)return;const p=toT(e);G.aim=null;const cb=G.balls[0];const dx=cb.x-p.x, dy=cb.y-p.y, d=Math.hypot(dx,dy);
-    if(d<18)return;poolShoot(G,Math.atan2(dy,dx),Math.min(1,d/320));};
+  cv.onpointerup=function(e){if(G.placing){G.placing=false;return;}if(!G.aim)return;const p=toT(e), a0=G.aim0||G.balls[0];G.aim=null;G.aim0=null;const dx=a0.x-p.x, dy=a0.y-p.y, d=Math.hypot(dx,dy);
+    if(d<18)return;
+    if(poolOnEight(G,G.me)&&typeof G.call!=='number'){G.msg='Call a pocket for the 8 first: tap a pocket.';G.msgT=2.2;return;}
+    poolShoot(G,Math.atan2(dy,dx),Math.min(1,d/320));};
   cv.onpointercancel=function(){G.aim=null;G.placing=false;};
   const loop=function(){if(_mini!==G)return;poolStep(G);poolDraw(G);G.raf=requestAnimationFrame(loop);};
   G.raf=requestAnimationFrame(loop);
-  _miniFoot(online?'Waiting for your friend to join…':'You break. Drag back from the white ball, let go to shoot.');
+  _miniFoot(online?'Waiting for your friend to join…':'You break. Touch anywhere, pull back and let go to shoot.');
 }
 // Move the cue ball to p, kept on the cloth, off the pockets and off other balls.
 function poolPlaceCue(G,p){
@@ -15594,10 +15788,13 @@ function poolPlaceCue(G,p){
   cb.x=x;cb.y=y;
 }
 function poolMyTurn(G){return !G.anim&&!G.winner&&G.turn===G.me&&G.status!=='waiting';}
-function poolShoot(G, ang, pw){
+// On the 8 (your group cleared) you call a pocket before you shoot.
+function poolOnEight(G,who){const g=G.groups[who];if(!g)return false;for(let i=1;i<16;i++)if(i!==8&&poolGroupOf(i)===g&&!G.balls[i].p)return false;return !G.balls[8].p;}
+function poolShoot(G, ang, pw, call){
   const before=G.balls.map(function(o){return {x:o.x,y:o.y,p:o.p};});
   const r=poolSim(before,ang,pw,true), who=G.turn;
-  const j=poolJudge(G,who,before,r);
+  if(typeof call!=='number')call=G.call;
+  const j=poolJudge(G,who,before,r,call);G.call=null;
   const fin=r.balls;if(!j.winner)poolRespot(fin);
   try{AUDIO.sfx('cast');}catch(e){}
   G.inHand=false;G.placing=false;
@@ -15624,18 +15821,18 @@ function poolClancy(G){
     const cut=Math.abs(Math.atan2(Math.sin(a-Math.atan2(dy,dx)),Math.cos(a-Math.atan2(dy,dx))));if(cut>1.2)return;
     [0.45,0.7,0.95].forEach(function(pw){
       const r=poolSim(B,a,pw,false);const ok=r.potted.indexOf(0)<0&&r.potted.some(function(i){return t===8?i===8:(i!==8&&(!grp||poolGroupOf(i)===grp));})&&(t===8||r.potted.indexOf(8)<0);
-      const sc=(ok?10:0)+r.potted.length-cut;if(!best||sc>best.sc)best={a:a,pw:pw,sc:sc};});
+      const sc=(ok?10:0)+r.potted.length-cut;if(!best||sc>best.sc)best={a:a,pw:pw,sc:sc,pocket:POOL_POCKETS.indexOf(P)};});
   });});
   if(!best){const t=targets[0]||8;best={a:Math.atan2(B[t].y-B[0].y,B[t].x-B[0].x),pw:0.6};}
-  poolShoot(G,best.a+(Math.random()-0.5)*0.03,best.pw);
+  poolShoot(G,best.a+(Math.random()-0.5)*0.03,best.pw,typeof best.pocket==='number'?best.pocket:0);
 }
 function poolStep(G){
   if(G.anim){G.anim.i+=1;if(G.anim.i>=G.anim.frames.length){const d=G.anim.done;G.anim=null;if(d)d();}}
   if(G.msgT>0)G.msgT-=1/60;
   if(G.online&&!G.anim&&!G.winner){
     if(G.status==='waiting')_miniFoot('Waiting for '+(G.names.b||'your friend')+' to join…');
-    else _miniFoot(G.turn===G.me?(G.inHand?'<b>Ball in hand:</b> drag the white ball anywhere, then shoot.':'Your shot'+(G.groups[G.me]?' ('+G.groups[G.me]+'s)':'')+'.'):(G.names[G.turn]||'They')+' is shooting…');
-  }else if(!G.online&&!G.anim&&!G.winner)_miniFoot(G.turn==='a'?(G.inHand?'<b>Ball in hand:</b> drag the white ball anywhere, then drag back from it to shoot.':'Your shot'+(G.groups.a?' ('+G.groups.a+'s)':'')+'. Drag back from the white ball.'):'Clancy is lining one up…');
+    else _miniFoot(G.turn===G.me?(G.inHand?'<b>Ball in hand:</b> drag the white ball anywhere, then shoot.':(poolOnEight(G,G.me)?(typeof G.call==='number'?'On the 8: pocket called. Pull back to shoot.':'<b>On the 8:</b> tap the pocket you’re calling.'):'Your shot'+(G.groups[G.me]?' ('+G.groups[G.me]+'s)':'')+'.')):(G.names[G.turn]||'They')+' is shooting…');
+  }else if(!G.online&&!G.anim&&!G.winner)_miniFoot(G.turn==='a'?(G.inHand?'<b>Ball in hand:</b> drag the white ball anywhere, then pull back to shoot.':(poolOnEight(G,'a')?(typeof G.call==='number'?'On the 8: pocket called. Pull back anywhere to shoot.':'<b>On the 8:</b> tap the pocket you’re calling.'):'Your shot'+(G.groups.a?' ('+G.groups.a+'s)':'')+'. Touch anywhere and pull back; the line shows the shot.')):'Clancy is lining one up…');
 }
 function poolDraw(G){
   const M=G.M, c=M.c, R=POOL.R, CW=M.w, CH=M.h;c.setTransform(M.k,0,0,M.k,0,0);
@@ -15656,11 +15853,13 @@ function poolDraw(G){
     if(i>8){c.save();c.beginPath();c.arc(o.x,o.y,R,0,6.28);c.clip();c.fillStyle=POOL_COLORS[i];c.fillRect(o.x-R,o.y-R*0.55,2*R,R*1.1);c.restore();}
     if(i>0){c.fillStyle='#fff';c.beginPath();c.arc(o.x,o.y,R*0.46,0,6.28);c.fill();c.fillStyle='#141414';c.font='900 10px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(i),o.x,o.y+0.5);c.textBaseline='alphabetic';}
     c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(o.x-R*0.35,o.y-R*0.4,R*0.25,0,6.28);c.fill();});
+  if(poolMyTurn(G)&&poolOnEight(G,G.me)){const pu=0.5+0.5*Math.sin(performance.now()/260);
+    POOL_POCKETS.forEach(function(P,pi){const on=G.call===pi;c.strokeStyle=on?'#ffd24a':'rgba(255,255,255,'+(0.25+pu*0.35)+')';c.lineWidth=on?5:2.5;c.beginPath();c.arc(P[0],P[1],POOL.PR+6,0,6.28);c.stroke();});}
   if(G.inHand&&poolMyTurn(G)&&!G.aim){const cb=G.balls[0], pu=0.5+0.5*Math.sin(performance.now()/220);
     c.strokeStyle='rgba(255,210,74,'+(0.45+pu*0.5)+')';c.lineWidth=3;c.setLineDash([5,5]);c.beginPath();c.arc(cb.x,cb.y,R+7+pu*3,0,6.28);c.stroke();c.setLineDash([]);}
   // aim: guideline, ghost ball, cue stick
   if(G.aim&&poolMyTurn(G)){
-    const cb=G.balls[0], dx=cb.x-G.aim.x, dy=cb.y-G.aim.y, d=Math.hypot(dx,dy)||1, ux=dx/d, uy=dy/d, pw=Math.min(1,d/320);
+    const cb=G.balls[0], a0=G.aim0||cb, dx=a0.x-G.aim.x, dy=a0.y-G.aim.y, d=Math.hypot(dx,dy)||1, ux=dx/d, uy=dy/d, pw=Math.min(1,d/320);
     let hitT=1400;for(let i=1;i<16;i++){const o=G.balls[i];if(o.p)continue;const ox=o.x-cb.x, oy=o.y-cb.y, t=ox*ux+oy*uy;if(t<=0)continue;const pd=Math.abs(ox*uy-oy*ux);if(pd<2*R){const tt=t-Math.sqrt(4*R*R-pd*pd);if(tt<hitT)hitT=tt;}}
     c.setLineDash([6,6]);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.6;c.beginPath();c.moveTo(cb.x,cb.y);c.lineTo(cb.x+ux*hitT,cb.y+uy*hitT);c.stroke();c.setLineDash([]);
     if(hitT<1400){c.strokeStyle='rgba(255,255,255,.8)';c.beginPath();c.arc(cb.x+ux*hitT,cb.y+uy*hitT,R,0,6.28);c.stroke();}
@@ -15958,46 +16157,53 @@ function chSearch(st,depth,alpha,beta){
   for(const m of ms){const v=-chSearch(chApply(st,m),depth-1,-beta,-alpha);if(v>alpha)alpha=v;if(alpha>=beta)break;}
   return alpha;
 }
+// V0.9.9.9.8.6: Clancy plays around 800-900. He looks one reply ahead (not
+// two), weighs moves loosely, and about one move in six he only sees his own
+// move, so he can leave a piece hanging like a real club beginner.
 function chClancyMove(st){
   const ms=chLegal(st);if(!ms.length)return null;
+  const sloppy=Math.random()<0.17, depth=sloppy?0:1;
   let best=null, bv=-1e9;
-  for(const m of ms){const v=-chSearch(chApply(st,m),2,-1e9,1e9)+Math.random()*18;if(v>bv){bv=v;best=m;}}
+  for(const m of ms){const v=-chSearch(chApply(st,m),depth,-1e9,1e9)+Math.random()*60;if(v>bv){bv=v;best=m;}}
   return best;
 }
 function openChess(){
   const modal=document.getElementById('modal'),bg=document.getElementById('modal-bg');
   modal.innerHTML='<span class="close-x" onclick="closeModal()">×</span><div class="mname" style="margin-bottom:4px;">Chess</div>'
     +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:12px;">Tap a piece, then tap where it goes. Pawns that reach the far side become queens. Wins against Clancy: <b>'+(S.chessWins||0)+'</b></div>'
-    +'<button class="catch-ok" style="width:100%;margin:0 0 8px;" onclick="closeModal();startChess(\'clancy\')">Play Clancy</button>'
+    +'<div style="display:flex;gap:8px;margin:0 0 8px;"><button class="catch-ok" style="flex:1;margin:0;" onclick="closeModal();startChess(\'clancy\',\'w\')">Play Clancy as White</button>'
+    +'<button class="catch-ok" style="flex:1;margin:0;background:#3a2a1a;box-shadow:0 3px 0 #1a1008;" onclick="closeModal();startChess(\'clancy\',\'b\')">Play Clancy as Black</button></div>'
     +'<button class="chooser-close" style="width:100%;margin:0;" onclick="closeModal();startChess(\'local\')">Pass &amp; play (two players, one screen)</button>';
   bg.classList.add('show');
 }
-function startChess(mode){
+function startChess(mode,side){
   closeMiniGame();
   const SZ=44, W=SZ*8+24, H=SZ*8+24;
+  const me=(mode==='clancy'&&side==='b')?'b':'w', cl=me==='w'?'b':'w';
   const M=_miniOpen(mode==='clancy'?'Chess vs Clancy':'Chess',W,H), c=M.c;
-  const G=_mini={kind:'chess', M:M, mode:mode, st:chStart(), sel:-1, moves:[], last:null, over:'', thinking:false};
+  const G=_mini={kind:'chess', M:M, mode:mode, me:me, st:chStart(), sel:-1, moves:[], last:null, over:'', thinking:false};
   const status=function(){
-    const ms=chLegal(G.st), chk=chInCheck(G.st), who=G.st.turn==='w'?(mode==='clancy'?'You':'White'):(mode==='clancy'?'Clancy':'Black');
+    const ms=chLegal(G.st), chk=chInCheck(G.st), who=mode==='clancy'?(G.st.turn===me?'You':'Clancy'):(G.st.turn==='w'?'White':'Black');
     if(!ms.length){
-      if(chk){const winW=G.st.turn==='b';G.over=(mode==='clancy'?(winW?'Checkmate! You beat Clancy!':'Checkmate. Clancy wins.'):(winW?'Checkmate! White wins.':'Checkmate! Black wins.'));
-        if(mode==='clancy'&&winW){S.chessWins=(S.chessWins||0)+1;queueSave();try{AUDIO.sfx('level');}catch(e){}if(typeof mothmanDue==='function')mothmanDue();}}
+      if(chk){const winW=G.st.turn==='b', iWon=mode==='clancy'&&G.st.turn===cl;G.over=(mode==='clancy'?(iWon?'Checkmate! You beat Clancy!':'Checkmate. Clancy wins.'):(winW?'Checkmate! White wins.':'Checkmate! Black wins.'));
+        if(iWon){S.chessWins=(S.chessWins||0)+1;queueSave();try{AUDIO.sfx('level');}catch(e){}if(typeof mothmanDue==='function')mothmanDue();}}
       else G.over='Stalemate. It’s a draw.';
       _miniFoot('<b>'+G.over+'</b> Tap the board to play again.');return;}
     const pieces=G.st.b.filter(function(p){return p;});
     if(pieces.length===2){G.over='Only kings left. It’s a draw.';_miniFoot('<b>'+G.over+'</b> Tap the board to play again.');return;}
-    _miniFoot((chk?'<b>Check!</b> ':'')+(mode==='clancy'&&G.st.turn==='b'?'Clancy is thinking…':who+' to move.'));
+    _miniFoot((chk?'<b>Check!</b> ':'')+(mode==='clancy'&&G.st.turn===cl?'Clancy is thinking…':who+' to move.'));
   };
-  const flip=function(){return mode==='local'&&G.st.turn==='b';};   // pass and play turns the board for Black
+  // Pass and play turns the board for Black; playing Clancy as Black, it stays turned.
+  const flip=function(){return mode==='local'?G.st.turn==='b':me==='b';};
   const sqAt=function(p){const x=Math.floor((p.x-12)/SZ), y=Math.floor((p.y-12)/SZ);if(x<0||x>7||y<0||y>7)return -1;return flip()?(7-y)*8+(7-x):y*8+x;};
   const clancy=function(){
-    if(mode!=='clancy'||G.over||G.st.turn!=='b')return;
+    if(mode!=='clancy'||G.over||G.st.turn!==cl)return;
     G.thinking=true;status();
     setTimeout(function(){if(_mini!==G)return;const m=chClancyMove(G.st);G.thinking=false;if(m){G.st=chApply(G.st,m);G.last=m;try{AUDIO.sfx('cast');}catch(e){}}status();},380);
   };
   M.cv.onpointerdown=function(e){e.preventDefault();
-    if(G.over){G.st=chStart();G.sel=-1;G.moves=[];G.last=null;G.over='';status();return;}
-    if(G.thinking||(mode==='clancy'&&G.st.turn!=='w'))return;
+    if(G.over){G.st=chStart();G.sel=-1;G.moves=[];G.last=null;G.over='';status();setTimeout(clancy,300);return;}
+    if(G.thinking||(mode==='clancy'&&G.st.turn!==me))return;
     const sq=sqAt(_miniPt(e,M));if(sq<0)return;
     const mv=G.moves.find(function(m){return m.to===sq;});
     if(mv){G.st=chApply(G.st,mv);G.last=mv;G.sel=-1;G.moves=[];try{AUDIO.sfx('cast');}catch(_){}status();setTimeout(clancy,60);return;}
@@ -16006,6 +16212,7 @@ function startChess(mode){
     else{G.sel=-1;G.moves=[];}
   };
   status();
+  setTimeout(clancy,500);   // as Black, Clancy opens
   _arcLoop(G,function(){
     c.fillStyle='#5a3a1e';_hRR(c,0,0,W,H,12);c.fill();c.fillStyle='#7a4f2a';_hRR(c,5,5,W-10,H-10,9);c.fill();
     const fl=flip();
@@ -16050,34 +16257,120 @@ function bpMove(i,dir){
   const t=ord[i];ord[i]=ord[j];ord[j]=t;h.ord=ord;
   homeChanged();openBlueprint();
 }
+// ---- Cooking (V0.9.9.9.8.6) ----
+// Popular eating fish can go on a Kitchen Range at home for 3 real hours, then
+// pay 1-50 rubies. Bigger and rarer fish roll higher. One fish per range.
+const COOKABLE={yellowfin:'Ahi steaks', bluefin:'Bluefin sashimi', kingsalmon:'Grilled king salmon', mtnking:'Grilled king salmon',
+  sockeyesalmon:'Cedar-plank sockeye', cohosalmon:'Pan-seared coho', rainbowtrout:'Trout amandine', channelcat:'Fried catfish',
+  bluetilapia:'Tilapia tacos', mahi:'Mahi mahi sandwich', redsnapper:'Whole red snapper', swordfish:'Swordfish steak',
+  sostripedbass:'Striped bass fillet', redfish:'Blackened redfish', hogfish:'Hogfish sandwich', gag:'Fried grouper', flounder:'Stuffed flounder'};
+const COOK_MS=3*3600*1000, RANGE_MAX=5;
+function placedRanges(){return ((S.home&&S.home.items)||[]).filter(function(it){return it.id==='range';});}
+function cookList(){if(!Array.isArray(S.cooking))S.cooking=[];return S.cooking;}
+function freeRange(){const used={};cookList().forEach(function(c){used[c.u]=1;});return placedRanges().find(function(r){return !used[r.u];})||null;}
+function canCook(f){return !!(f&&COOKABLE[f.id]&&placedRanges().length);}
+function cookRubies(c){
+  const f=FISH.find(function(x){return x.id===c.fid;});if(!f)return 1;
+  const a=f.size[0], b=f.size[1], sf=Math.max(0,Math.min(1,(c.w-a)/Math.max(0.01,b-a)));
+  const rs={common:0,uncommon:0.2,rare:0.45,epic:0.7,legendary:1}[f.rarity]||0;
+  const score=0.55*rs+0.45*sf;              // 0 = a small common, 1 = a huge legendary
+  return Math.max(1,Math.min(50,1+Math.floor(50*Math.pow(Math.random(),3.4-3*score))));
+}
+let _cookOffer=null;
+function cookFromCatch(btn){
+  const o=_cookOffer;if(!o)return;
+  const r=freeRange();
+  if(!r){toast(placedRanges().length?'Every range is busy. Collect a dish first.':'Put a Kitchen Range in your home first.','#b58b53');return;}
+  cookList().push({u:r.u, fid:o.fid, w:o.w, at:Date.now()});_cookOffer=null;queueSave();
+  try{AUDIO.sfx('buy');}catch(e){}
+  if(btn){btn.disabled=true;btn.textContent='Cooking at home…';btn.style.opacity='.6';}
+  toast(COOKABLE[o.fid]+' is on the range! Ready in 3 hours.','#c46f28');
+}
+function cookLeft(c){return Math.max(0,c.at+COOK_MS-Date.now());}
+function _fmtLeft(ms){const m=Math.ceil(ms/60000);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';}
+function openRange(u){
+  const list=cookList(), modal=document.getElementById('modal'), bg=document.getElementById('modal-bg');
+  const rows=list.map(function(c,i){const f=FISH.find(function(x){return x.id===c.fid;}), left=cookLeft(c);
+    return '<div class="friend-card"><div style="flex:1;min-width:0;"><div class="friend-name">'+(COOKABLE[c.fid]||'A fish')+(c.u===u?' <span style="font-size:10px;color:#c46f28;">(this range)</span>':'')+'</div>'
+      +'<div class="friend-lvl">'+(f?f.name+' · '+fmtLb(c.w)+' lb':'')+'</div></div>'
+      +(left?'<span style="font-size:12px;font-weight:900;color:var(--text-soft);">'+_fmtLeft(left)+'</span>':'<button class="friend-add-btn" onclick="collectDish('+i+')">Collect</button>')+'</div>';}).join('');
+  modal.innerHTML='<span class="close-x" onclick="closeModal()">×</span><div class="mname" style="margin-bottom:4px;">Kitchen Range</div>'
+    +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:10px;line-height:1.45;">Catch a fish people love to eat, then tap <b>Cook</b> on the catch card. It cooks here for 3 hours and pays 1 to 50 rubies: bigger, rarer fish pay more. Ranges: <b>'+placedRanges().length+'</b> (up to '+RANGE_MAX+').</div>'
+    +(rows||'<div class="lb-empty">Nothing cooking yet.</div>')
+    +'<button class="chooser-close" style="margin-top:10px;" onclick="closeModal();openGuidebook(\'cooking\')">What can I cook?</button>';
+  bg.classList.add('show');
+}
+function collectDish(i){
+  const list=cookList(), c=list[i];if(!c||cookLeft(c))return;
+  const r=cookRubies(c);list.splice(i,1);S.rubies=(S.rubies||0)+r;queueSave();
+  try{AUDIO.sfx('coin');}catch(e){}
+  toast((COOKABLE[c.fid]||'Dinner')+' is served! +'+r+' ruby'+(r===1?'':'s')+'.','#d61f3a');
+  if(typeof updatePills==='function')updatePills();
+  openRange(c.u);
+}
+// Pan, fish and steam on a range that is cooking; a gold glint when it's done.
+function _rangeCookDraw(c,w,h,o){
+  if(!o||!o.u)return;
+  const k=cookList().find(function(x){return x.u===o.u;});if(!k)return;
+  const t=performance.now()/1000, done=!cookLeft(k);
+  c.fillStyle='#2a2a2e';c.beginPath();c.ellipse(16,-h-14,15,4,0,0,6.28);c.fill();c.fillRect(30,-h-15,12,3);
+  c.fillStyle=done?'#c9874a':'#e0a07a';c.beginPath();c.ellipse(16,-h-17,10,3.2,0,0,6.28);c.fill();
+  c.fillStyle=done?'#a8682e':'#d08a64';c.beginPath();c.moveTo(25,-h-17);c.lineTo(30,-h-21);c.lineTo(30,-h-13);c.closePath();c.fill();
+  for(let i=0;i<3;i++){const p=(t*0.6+i/3)%1;c.fillStyle='rgba(255,255,255,'+(0.45*(1-p))+')';c.beginPath();c.arc(12+i*5+Math.sin(t*2+i)*2,-h-22-p*18,2.5+p*2,0,6.28);c.fill();}
+  if(done){c.fillStyle='#ffd24a';c.strokeStyle='#7a5210';c.lineWidth=1.5;_hRR(c,-18,-h-52,36,16,8);c.fill();c.stroke();
+    c.fillStyle='#3a2410';c.font='900 9px Nunito, sans-serif';c.textAlign='center';c.fillText('Ready!',0,-h-41);}
+}
+setInterval(function(){
+  if(typeof S==='undefined'||!Array.isArray(S.cooking))return;
+  S.cooking.forEach(function(c){if(!c.told&&!cookLeft(c)){c.told=1;toast((COOKABLE[c.fid]||'A dish')+' is ready on your range at home!','#c46f28');}});
+},30000);
 // ---- Tackle Bench (V0.9.9.9.8.4: a recipe list) ----
 const BENCH_MATS={
   scale:{name:'Sea Serpent Scales', key:'serpentScales', from:'the Sea Serpent (saltwater, every 10 legendary fish)'},
   hair:{name:'Bigfoot Hair', key:'bigfootHair', from:'Bigfoot (freshwater, 10 bullseyes in a row)'},
-  feather:{name:'Mothman Feathers', key:'mothFeathers', from:'the Mothman (freshwater, after you beat Clancy at chess or pool)'}
+  feather:{name:'Mothman Feathers', key:'mothFeathers', from:'the Mothman (freshwater, after you beat Clancy at chess or pool)'},
+  // V0.9.9.9.8.6: fish drops
+  tarpon:{name:'Tarpon Scales', one:'Tarpon Scale', key:'tarponScales', from:'Tarpon (10% of catches)'},
+  ink:{name:'Ink', one:'Ink', key:'ink', from:'Clown Knifefish (5%)'},
+  string:{name:'String', one:'String', key:'string', from:'Largemouth Bass (0.5%)'},
+  tape:{name:'Tape', one:'Tape', key:'tape', from:'Blackfin Tuna (1%)'},
+  blade:{name:'Blades', one:'Blade', key:'blades', from:'Swordfish (3%)'}
 };
 const BENCH_RECIPES=[
   {id:'armor', name:'Sea Serpent Scale Armor', col:'#2bb673', bg:'#e6f6ee', ic:'scale-ic', need:{scale:5},
-   desc:function(){return '+'+SERPENT_ARMOR_HP+' health in a boss fight. Up to '+SERPENT_ARMOR_MAX+' suits go on per fight; they are used up when the fight starts.';},
+   desc:function(){return '+'+SERPENT_ARMOR_HP+' health in a boss fight. One suit per fight; it is used up when the fight starts.';},
    have:function(){return 'Suits ready: '+(S.serpentArmor||0);}, make:function(){S.serpentArmor=(S.serpentArmor||0)+1;return 'Scale Armor crafted! It goes on automatically in your next boss fight.';}},
-  {id:'strongarmor', name:'Strong Armor', col:'#5a6a8a', bg:'#eceff5', ic:'strong-ic', need:{scale:10,hair:5,feather:3},
+  {id:'strongarmor', name:'Strong Armor', col:'#5a6a8a', bg:'#eceff5', ic:'strong-ic', need:{scale:7,hair:5,tape:1},
    desc:function(){return STRONG_ARMOR_HP+' defense: +'+STRONG_ARMOR_HP+' health in a boss fight. One per fight, worn on top of your Scale Armor; it is used up when the fight starts.';},
    have:function(){return 'Ready: '+(S.strongArmor||0);}, make:function(){S.strongArmor=(S.strongArmor||0)+1;return 'Strong Armor crafted! It goes on automatically in your next boss fight.';}},
-  {id:'shscent', name:'Shimmer Scent', col:'#5aa9d8', bg:'#e8f6fc', ic:'shscent-ic', need:{hair:10},
-   desc:function(){return '+150% shimmer fish odds for your next 10 casts. Use it from Items, in saltwater or freshwater.';},
+  {id:'shscent', name:'Shimmer Scent', col:'#5aa9d8', bg:'#e8f6fc', ic:'shscent-ic', need:{hair:10,tarpon:1},
+   desc:function(){return '+150% shimmer odds on your next 10 catches of a shimmer species. Use it from Items, in saltwater or freshwater.';},
    have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.shscent)||0);}, make:function(){S.itemInv.shscent=(S.itemInv.shscent||0)+1;return 'Shimmer Scent crafted! Use it from the Items button.';}},
   {id:'dart', name:'Mothman Dart', col:'#c43a32', bg:'#fbecea', ic:'dart-ic big', need:{feather:20},
    desc:function(){return 'A boss weapon: throw it in any boss fight for '+DART_DMG+' damage. Faster and longer-ranged than the harpoon or the bow.';},
    have:function(){return 'Darts ready: '+(S.darts||0);}, make:function(){S.darts=(S.darts||0)+1;return 'Dart crafted! Throw it from the Dart button in a boss fight.';}},
-  {id:'shscent2', name:'Super Shimmer Scent', col:'#9a6ae0', bg:'#f2ecfb', ic:'shscent-ic super', need:{scale:10,feather:10,hair:10},
-   desc:function(){return '+200% shimmer fish odds for your next 30 casts. Use it from Items, in saltwater or freshwater.';},
-   have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.shscent2)||0);}, make:function(){S.itemInv.shscent2=(S.itemInv.shscent2||0)+1;return 'Super Shimmer Scent crafted! Use it from the Items button.';}}
+  {id:'shscent2', name:'Super Shimmer Scent', col:'#9a6ae0', bg:'#f2ecfb', ic:'shscent-ic super', need:{scale:10,feather:10,hair:10,tarpon:1,string:1},
+   desc:function(){return '+200% shimmer odds on your next 30 catches of a shimmer species. Use it from Items, in saltwater or freshwater.';},
+   have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.shscent2)||0);}, make:function(){S.itemInv.shscent2=(S.itemInv.shscent2||0)+1;return 'Super Shimmer Scent crafted! Use it from the Items button.';}},
+  // V0.9.9.9.8.6
+  {id:'sword', name:'Sword', col:'#7a8a9a', bg:'#eef1f4', ic:'sword-ic', need:{blade:1,tape:1,feather:5},
+   desc:function(){return 'A boss weapon: drive your boat into a boss to hit it for '+SWORD_DMG+'. Each sword is good for one hit.';},
+   have:function(){return 'Swords ready: '+(S.swords||0);}, make:function(){S.swords=(S.swords||0)+1;return 'Sword crafted! Ram a boss in your next fight.';}},
+  {id:'slingshot', name:'Slingshot', col:'#b8742a', bg:'#fbf1e4', ic:'sling-ic', need:{string:1,tape:1,ink:2,feather:8},
+   desc:function(){return 'A boss weapon: one shot that hits for '+SLING_DMG+' and stuns the boss for '+(SLING_STUN/1000)+' seconds.';},
+   have:function(){return 'Shots ready: '+(S.slingshots||0);}, make:function(){S.slingshots=(S.slingshots||0)+1;return 'Slingshot crafted! Fire it from the Slingshot button in a boss fight.';}},
+  {id:'trophyscent', name:'Trophy Scent', col:'#d8a23a', bg:'#fbf3e0', ic:'shscent-ic trophy', need:{tarpon:2,ink:1,hair:3,scale:3},
+   desc:function(){return '+100% size odds on the next 10 fish you land. Use it from Items.';},
+   have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.trophyscent)||0);}, make:function(){S.itemInv.trophyscent=(S.itemInv.trophyscent||0)+1;return 'Trophy Scent crafted! Use it from the Items button.';}},
+  {id:'ultrascent', name:'Ultra Legendary Scent', col:'#d83ac8', bg:'#fbe8f8', ic:'shscent-ic ultra', need:{tarpon:1,blade:1,string:1,ink:1},
+   desc:function(){return '+100% ultra legendary odds until you land 20 more fish. Use it from Items.';},
+   have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.ultrascent)||0);}, make:function(){S.itemInv.ultrascent=(S.itemInv.ultrascent||0)+1;return 'Ultra Legendary Scent crafted! Use it from the Items button.';}}
 ];
 function benchHave(m){return S[BENCH_MATS[m].key]||0;}
 function benchCan(r){return Object.keys(r.need).every(function(m){return benchHave(m)>=r.need[m];});}
 function openTackleBench(){
   const modal=document.getElementById('modal'),bg=document.getElementById('modal-bg');
-  const mats=Object.keys(BENCH_MATS).map(function(m){return '<b>'+benchHave(m)+'</b> '+BENCH_MATS[m].name;}).join(' &nbsp;·&nbsp; ');
+  const mats=Object.keys(BENCH_MATS).map(function(m){return '<span style="white-space:nowrap;'+(benchHave(m)?'':'opacity:.55;')+'"><b>'+benchHave(m)+'</b> '+BENCH_MATS[m].name+'</span>';}).join(' &nbsp;·&nbsp; ');
   let h='<span class="close-x" onclick="closeModal()">×</span><div class="mname" style="margin-bottom:4px;">Tackle Bench</div>'
     +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:6px;">Craft gear from what the legends leave behind.</div>'
     +'<div style="font-size:11.5px;margin-bottom:10px;line-height:1.5;">'+mats+'</div>';
@@ -16233,6 +16526,7 @@ function _homeRowFor(kind,x){
       on?'<span class="shop-action equip" onclick="homeUse(\'wall\',\'\')">Strip it</span>':own?'<span class="shop-action equip" onclick="homeUse(\'wall\',\''+x.id+'\')">Hang</span>':_homePay('wall',x));
   }
   const n=h.own.items[x.id]||0;
+  if(x.id==='range'&&n>=RANGE_MAX)return _homeShopRow('<img class="shop-icon home-ic" src="'+homeIcon(x.id)+'" alt="">',x.name,x.desc+' <b>You own '+n+'.</b>','<span class="shop-action equipped-tag">Max '+RANGE_MAX+'</span>');
   const extra=x.id==='petbed'?' Tap it at home to give a pet this room.':x.id==='trophy'?' Mount another catch. Each extra plaque costs 50 more rubies.':x.id==='sign'?' Tap it at home to write on it.':(x.light?' Tap it at home to switch it on or off.':'')+(x.id==='tv'?' Three channels: Fishing, Sports and News.':'');
   return _homeShopRow('<img class="shop-icon home-ic" src="'+homeIcon(x.id)+'" alt="">',x.name,(x.desc?x.desc+' ':'')+(x.on==='wall'?'Hangs on the wall.':'Stands on the floor.')+(x.tint?' Recolorable.':'')+extra+(n?' <b>You own '+n+'.</b>':''),_homePay('item',x));
 }
@@ -16281,6 +16575,7 @@ function renderHomeShop(){
 }
 function homeBuy(kind,id,wallet){
   const h=homeDefaults(), x=_homeCat(kind,id);if(!x||x.npc)return;
+  if(kind==='item'&&id==='range'&&(h.own.items.range||0)>=RANGE_MAX){toast('You can have up to '+RANGE_MAX+' kitchen ranges.','#b58b53');return;}
   if(wallet==='ruby'){
     if(!x.ruby)return;
     if((S.rubies||0)<x.ruby){toast('Not enough rubies.','#b3402a');return;}
@@ -16319,6 +16614,7 @@ function homeBuy(kind,id,wallet){
   else if(kind==='paint'){h.own.paint.push(id);homeUse('paint',id,true);}
   else if(kind==='wall'){h.own.wall.push(id);homeUse('wall',id,true);}
   else{h.own.items[id]=(h.own.items[id]||0)+1;if(homeActive&&!homeHost&&homeAvail(id)>0)homePlace(id);}
+  if(id==='range')setTimeout(function(){toast('Catch a fish you can cook, then tap Cook on the catch card.','#c46f28');},1400);
   try{AUDIO.sfx('buy');}catch(e){}
   toast('Bought '+x.name+(kind==='item'&&homeActive?'. It’s in your room: Decorate to move it.':'!'),'#2aa890');
   updatePills();queueSave();homeChanged();renderHomeShop();
@@ -18846,7 +19142,7 @@ function drawPets(idsIn,pskIn,nameIn){
   const PW=30,PH=Math.round(PW*1024/1536); // 3:2 art
   for(let i=0;i<ids.length;i++){
     const _psk=idsIn?((pskIn&&petSkinValidFor(pskIn[ids[i]],ids[i],nameIn))?pskIn[ids[i]]:null):equippedPetSkin(ids[i]);
-    const spr=(_psk&&PET_SKIN_SPRITE[_psk])||PET_SPRITE[petPoseKey(ids[i])]||PET_SPRITE[ids[i]]||PET_IMG[ids[i]];
+    const _pk=petPoseKey(ids[i]), spr=petDrawSprite(ids[i],_psk,_pk!==ids[i]);
     if(!(spr&&(spr.tagName==='CANVAS'||(spr.complete&&spr.naturalWidth))))continue;
     const o=PET_RAFT[i]||[-46-i*12,0];
     const px=cx+o[0], py=cy-4+o[1]+Math.sin(t*0.003+i*1.1)*4;
@@ -19850,7 +20146,7 @@ function render(ts){
     drawAbilityFx();
     drawWebs();
     // Bounty cannon: move/draw the balls and the slingshot aim line
-    if(cannonsEnabled()){updateCannonBalls();drawCannonBalls();if(_throwKind==='cannon'||_throwKind==='dart')drawCannonAim();}
+    if(cannonsEnabled()){updateCannonBalls();drawCannonBalls();if(_throwKind==='cannon'||_throwKind==='dart'||_throwKind==='sling')drawCannonAim();}
     updateSnowballs();drawSnowballs();drawFrozenGhosts();if(_throwKind==='snow')drawCannonAim();
   }
   // V0.9.9.9.6 story bosses: arrive in the open world, fight there, call off in a match
@@ -20212,6 +20508,7 @@ window.addEventListener('pointerup',function(e){
   if(_throwKind==='snow')fireSnowball(-pull.x/len, -pull.y/len, Math.min(120,len));
   else if(_throwKind==='bolt')fireBolt(-pull.x/len, -pull.y/len);
   else if(_throwKind==='dart')fireDart(-pull.x/len, -pull.y/len);
+  else if(_throwKind==='sling')fireSling(-pull.x/len, -pull.y/len);
   else fireCannon(-pull.x/len, -pull.y/len, Math.min(120,len)); // launch opposite the pull
 });
 canvas.addEventListener('click',e=>{
@@ -22485,14 +22782,20 @@ function triggerBite(){
   escapeTimeout=setTimeout(()=>{if(phase==='biting'){endMiniGame();fail('It threw the hook. Too slow!');}},3700);
 }
 
+// V0.9.9.9.8.6 SIZE: +X% size pulls the roll toward the top of the range and
+// makes a record-breaker X% likelier. Bald Eagle +50%, Trophy Scent +100%.
+function sizeBoost(){return (petActive('eagle')?0.5:0)+((S.trophyScentFish||0)>0?1:0);}
 function rollWeight(f){
-  const[a, b]=f.size;
+  const[a, b]=f.size, sb=sizeBoost();
   // 1% chance of a record-breaker: 1-12% above the species max.
-  if(Math.random()<0.01)return +(b*(1+0.01+Math.random()*0.11)).toFixed(2);
-  return +(a+(b-a)*Math.pow(Math.random(),1.7)).toFixed(2);
+  if(Math.random()<0.01*(1+sb))return +(b*(1+0.01+Math.random()*0.11)).toFixed(2);
+  return +(a+(b-a)*Math.pow(Math.random(),1.7/(1+sb))).toFixed(2);
 }
 
-const BULLSEYE_FRAC=0.25; // yellow bar is 25% of green zone width
+const BULLSEYE_BASE=0.25; // yellow bar is 25% of green zone width
+// V0.9.9.9.8.6: the Horse widens it 30%; the Monkey slows every fight 20%.
+function bullseyeFrac(){return BULLSEYE_BASE*(petActive('horse')?1.3:1);}
+function petFightMult(){return petActive('monkey')?0.8:1;}
 function setupMiniGame(){
   document.getElementById('catch-game').style.display='block';
   document.getElementById('rig-bar').style.pointerEvents='none';
@@ -22505,7 +22808,7 @@ function setupMiniGame(){
   zoneSel.left=8+Math.random()*(84-zoneSel.width);
   zoneSel.dir=Math.random()<0.5?1:-1;
   // Original tuning: green bar scales with rarity, marker at 30% of bar speed.
-  zoneSel.speed=1.1+ri*0.28+Math.random()*0.4;
+  zoneSel.speed=(1.1+ri*0.28+Math.random()*0.4)*petFightMult();
   marker.pos=Math.random()*100;
   marker.dir=Math.random()<0.5?1:-1;
   marker.speed=zoneSel.speed*0.3;
@@ -22523,11 +22826,11 @@ function updateMiniGameDOM(){
   const E=_mgEls;
   if(!_mgTrackW){const tr=E.z.parentNode;_mgTrackW=(tr&&tr.clientWidth)||0;
     E.z.style.left=E.b.style.left=E.i.style.left='0';
-    E.z.style.width=zoneSel.width+'%';E.b.style.width=(zoneSel.width*BULLSEYE_FRAC)+'%';}
+    E.z.style.width=zoneSel.width+'%';E.b.style.width=(zoneSel.width*bullseyeFrac())+'%';}
   const px=function(pct){return _mgTrackW?(pct/100*_mgTrackW):0;};
-  if(!_mgTrackW){E.z.style.left=zoneSel.left+'%';E.b.style.left=(zoneSel.left+zoneSel.width*(0.5-BULLSEYE_FRAC/2))+'%';E.i.style.left=marker.pos+'%';return;}
+  if(!_mgTrackW){E.z.style.left=zoneSel.left+'%';E.b.style.left=(zoneSel.left+zoneSel.width*(0.5-bullseyeFrac()/2))+'%';E.i.style.left=marker.pos+'%';return;}
   E.z.style.transform='translate3d('+px(zoneSel.left).toFixed(1)+'px,0,0)';
-  E.b.style.transform='translate3d('+px(zoneSel.left+zoneSel.width*(0.5-BULLSEYE_FRAC/2)).toFixed(1)+'px,0,0)';
+  E.b.style.transform='translate3d('+px(zoneSel.left+zoneSel.width*(0.5-bullseyeFrac()/2)).toFixed(1)+'px,0,0)';
   E.i.style.transform='translate3d('+(px(marker.pos)-2.5).toFixed(1)+'px,0,0)';
 }
 function animateMiniGame(ts){
@@ -22772,7 +23075,7 @@ function sdewLoop(ts){
   // V0.9.8.8: surf and ice used to run the fish SLOWER than open water (0.85 /
   // 0.9). That read as sluggish in the two modes that are meant to be the
   // hardest fights in the game, so they now run it faster instead.
-  const slow=((now<sdewSlowmoUntil)?0.5:1)*sdewFishSpeed()*(sdewLunar?0.85:1)*((tut&&tut.trialActive)?0.72:1);
+  const slow=((now<sdewSlowmoUntil)?0.5:1)*sdewFishSpeed()*(sdewLunar?0.85:1)*petFightMult()*((tut&&tut.trialActive)?0.72:1);
   const spd=0.9; // fish icon moves 10% slower (a touch more catchable)
   const erratic=(grace?beh.erratic*0.15:beh.erratic)*sdewDiff*ease*slow*spd;
   const dartChance=grace?0:beh.dartChance*sdewDiff*ease*slow;
@@ -23481,8 +23784,8 @@ const sdewBtn=document.getElementById('sdew-btn');
  if(window.PointerEvent){const _ov=document.getElementById('sdew-overlay');
    _ov.addEventListener('touchstart',function(e){if(e.target.closest&&e.target.closest('.sdew-slowmo'))return;if(e.cancelable)e.preventDefault();},{passive:false});}}
 function inBullseye(){
-  const bLeft=zoneSel.left+zoneSel.width*(0.5-BULLSEYE_FRAC/2);
-  const bRight=bLeft+zoneSel.width*BULLSEYE_FRAC;
+  const bLeft=zoneSel.left+zoneSel.width*(0.5-bullseyeFrac()/2);
+  const bRight=bLeft+zoneSel.width*bullseyeFrac();
   return marker.pos>=bLeft&&marker.pos<=bRight;
 }
 
@@ -23565,7 +23868,7 @@ function land(f, w, perfect, bullseye){
     else if(curMethod().bait||curMethod().id==='troll'){
       // Sturgeon Eggs are endless: never decremented.
       const bsel=gearGet('baitSel');
-      if(!baitEndless(bsel)&&!(curBoat().perk==='baitsaver'&&Math.random()<0.12)){S.baitInv[bsel]=Math.max(0,(S.baitInv[bsel]||0)-1);}
+      if(!baitEndless(bsel)&&!(curBoat().perk==='baitsaver'&&Math.random()<0.12)&&!(petActive('stingray')&&Math.random()<0.2)){S.baitInv[bsel]=Math.max(0,(S.baitInv[bsel]||0)-1);}
     }
     autoSwapRig();
   }
@@ -23573,6 +23876,9 @@ function land(f, w, perfect, bullseye){
   else if(f.rarity==='ultra'&&typeof ultraCatches==='function'){ultraCatches();S.ultraCatches++;}
   S.caught[f.id]=(S.caught[f.id]||0)+1;
   const shimmer=rollShimmer(f);
+  fishDropRoll(f);
+  if(S.trophyScentFish>0){S.trophyScentFish--;if(!S.trophyScentFish)setTimeout(function(){toast('The Trophy Scent has worn off.','#8b5a2b');},2800);}
+  if(S.ultraScentFish>0){S.ultraScentFish--;if(!S.ultraScentFish)setTimeout(function(){toast('The Ultra Legendary Scent has worn off.','#8b5a2b');},3000);}
   if(shimmer){S.shimmer=S.shimmer||{};S.shimmer[f.id]=(S.shimmer[f.id]||0)+1;S.shimmerBest=S.shimmerBest||{};if(w>(S.shimmerBest[f.id]||0))S.shimmerBest[f.id]=w;shimmerCatches();S.shimmerCatches++;if(typeof alienHint==='function')alienHint();}
   if(typeof activeChallenge!=='undefined'&&activeChallenge)challengeOnCatch(f, w);
   if(typeof bossFight!=="undefined"&&bossFight)bossOnCatch(f);   // V0.9.9.9.6: every catch loads a boss cannon
@@ -23613,7 +23919,7 @@ function land(f, w, perfect, bullseye){
   _sightCastId=null;
   // V0.9: prestige (+10%/level) and the Pig pet (+20%) boost coins earned.
   gold=Math.round(gold*coinMult());
-  xp=Math.round(xp*prestigeXpMult(worldOf(f.zone)));
+  xp=Math.round(xp*prestigeXpMult(worldOf(f.zone))*(petActive('stingray')?1.3:1));
   // No gold from fish in a tournament/challenge (you fish for ranking & rubies),
   // but a co op friends world is casual: everyone keeps the coins they catch.
   if(shimmer)gold*=SHIMMER_COIN_MULT;   // shimmer: 5x gold or cash, on top of every other bonus
@@ -23658,6 +23964,19 @@ function land(f, w, perfect, bullseye){
   if(typeof questOnCatch==='function')questOnCatch(f, w, questCatchCtx(f));
   // Tutorial: this was the guided target catch, advance Captain Clancy.
   if(tut&&tut.active&&tut.forceTargetActive){tut.forceTargetActive=false;_forcedBiteFish=null;tutNotify('catch');}
+}
+// V0.9.9.9.8.6: a few species sometimes leave a crafting material behind.
+const FISH_DROPS={
+  tarpon:    {mat:'tarpon',  ch:0.10},
+  knifefish: {mat:'ink',     ch:0.05},
+  largemouth:{mat:'string',  ch:0.005},
+  blackfin:  {mat:'tape',    ch:0.01},
+  swordfish: {mat:'blade',   ch:0.03}
+};
+function fishDropRoll(f){
+  const d=f&&FISH_DROPS[f.id];if(!d||Math.random()>=d.ch)return;
+  const M=BENCH_MATS[d.mat];S[M.key]=(S[M.key]||0)+1;
+  setTimeout(function(){toast('The '+f.name+' left something behind: +1 '+M.one+'!','#c46f28');},1600);
 }
 function addXP(n){S.xp+=n;while(S.level<XP_CURVE.length-1&&S.xp>=levelNeed()){S.xp-=levelNeed();S.level++;toast('Angler Level '+S.level+'!','#2aa890');}if(typeof maybeTournamentUnlock==='function')maybeTournamentUnlock();if(typeof maybeFreshUnlock==='function')maybeFreshUnlock();}
 
@@ -23729,6 +24048,7 @@ function catchCoinValue(f, w){
 // convert, so the reward line must name the one that actually went up.
 function _coinWord(){return isFresh()?'cash':'gold';}
 function showCatch(f, w, o){
+  _cookOffer=(f&&COOKABLE[f.id])?{fid:f.id, w:w}:null;
   if(f&&f.id==='tarpon'&&!S.reviewAsked)_reviewDue=true;
   const ultra=f.rarity==='ultra', sh=!!(o&&o.shimmer);
   const badges=[];
@@ -23757,6 +24077,7 @@ function showCatch(f, w, o){
     '<div class="catch-rewards">+'+o.xp+' XP'+((activeTournament&&!(activeTournament.def&&activeTournament.def.coop))?' &nbsp;\u00b7&nbsp; tournament catch':(o.rubies>0?' &nbsp;\u00b7&nbsp; +'+o.gold+' '+_coinWord()+' &nbsp;\u00b7&nbsp; <span style="color:#d61f3a;">+'+o.rubies+' rubies</span>':' &nbsp;\u00b7&nbsp; +'+o.gold+' '+_coinWord()))+'</div>'+
     '<div class="catch-fact">'+f.fact+'</div>'+
     (sh?'<div class="catch-fact sh-note">A shimmer: about one catch in 2,500 of this species comes up in these colours. It pays 5\u00d7 '+_coinWord()+' and '+shimmerRubies(f).toLocaleString()+' rubies, and it\u2019s marked in your Logbook.</div>':'')+
+    (canCook(f)?'<button class="catch-ok" style="background:#c46f28;box-shadow:0 3px 0 #7a3a10;margin-bottom:8px;" onclick="cookFromCatch(this)">\ud83c\udf73 Cook it: '+COOKABLE[f.id]+'</button>':'')+
     '<button class="catch-ok" onclick="closeCatch()">'+(ultra?'Once in a lifetime!':(sh?'It\u2019s shimmering!':'Nice!'))+'</button>';
   document.getElementById('catch-bg').classList.add('show');
 }
@@ -23933,10 +24254,12 @@ function openItems(){
   let any=false;
   itemsHere().forEach(function(it){
     const q=S.itemInv[it.id]||0;
-    if(it.craft&&q<=0&&!(it.id==='shscent'&&S.shimmerScentCasts>0)&&!(it.id==='shscent2'&&S.superScentCasts>0))return;
+    if(it.craft&&q<=0&&!(it.id==='shscent'&&S.shimmerScentCasts>0)&&!(it.id==='shscent2'&&S.superScentCasts>0)&&!(it.id==='trophyscent'&&S.trophyScentFish>0)&&!(it.id==='ultrascent'&&S.ultraScentFish>0))return;
     let tag='';
-    if(it.id==='shscent'&&S.shimmerScentCasts>0)tag=' · active ('+S.shimmerScentCasts+' casts)';
-    if(it.id==='shscent2'&&S.superScentCasts>0)tag=' · active ('+S.superScentCasts+' casts)';
+    if(it.id==='shscent'&&S.shimmerScentCasts>0)tag=' · active ('+S.shimmerScentCasts+' fish)';
+    if(it.id==='shscent2'&&S.superScentCasts>0)tag=' · active ('+S.superScentCasts+' fish)';
+    if(it.id==='trophyscent'&&S.trophyScentFish>0)tag=' · active ('+S.trophyScentFish+' fish)';
+    if(it.id==='ultrascent'&&S.ultraScentFish>0)tag=' · active ('+S.ultraScentFish+' fish)';
     if(it.id==='chum'&&S.chumCasts>0)tag=' · active ('+S.chumCasts+' casts)';
     if(it.id==='led'&&S.ledActive)tag=' · glowing';
     if(it.id==='radar'&&S.radarActive)tag=' · scanning';
@@ -24083,8 +24406,10 @@ function useItem(id){
   // ---- Scent: the next three casts are a sure thing ----
   else if(id==='scent'){S.scentCasts=3;toast('Scent on the bait. The next 3 casts will get eaten.','#2aa890');}
   // ---- V0.9.9.9.8.4: Shimmer Scents stack their casts ----
-  else if(id==='shscent'){S.shimmerScentCasts=(S.shimmerScentCasts||0)+10;toast('Shimmer Scent on! +150% shimmer odds for '+S.shimmerScentCasts+' casts.','#7fdcff');}
-  else if(id==='shscent2'){S.superScentCasts=(S.superScentCasts||0)+30;toast('Super Shimmer Scent on! +200% shimmer odds for '+S.superScentCasts+' casts.','#7fdcff');}
+  else if(id==='shscent'){S.shimmerScentCasts=(S.shimmerScentCasts||0)+10;toast('Shimmer Scent on! +150% shimmer odds on your next '+S.shimmerScentCasts+' shimmer-species catches.','#7fdcff');}
+  else if(id==='shscent2'){S.superScentCasts=(S.superScentCasts||0)+30;toast('Super Shimmer Scent on! +200% shimmer odds on your next '+S.superScentCasts+' shimmer-species catches.','#7fdcff');}
+  else if(id==='trophyscent'){S.trophyScentFish=(S.trophyScentFish||0)+10;toast('Trophy Scent on! +100% size odds for your next '+S.trophyScentFish+' fish.','#e0a93c');}
+  else if(id==='ultrascent'){S.ultraScentFish=(S.ultraScentFish||0)+20;toast('Ultra Legendary Scent on! +100% ultra odds until you land '+S.ultraScentFish+' more fish.','#ff3df0');}
   // ---- Air Horn: a ring of anglers goes off the bite ----
   // Broadcast POSITIONALLY (target null) rather than per-rival: one act carries
   // one target uid, and this hits everyone in the ring. Each client decides for
@@ -26270,13 +26595,13 @@ whenArtAllowed(function(){
   Object.keys(BOSS_ART).forEach(function(id){
     const a=BOSS_ART[id];
     const im=new Image();
-    im.onload=function(){try{BOSS_SPRITE[id]=_downscaleHQ(im,256);}catch(e){BOSS_SPRITE[id]=im;}};
+    im.onload=function(){_artJob(function(){try{BOSS_SPRITE[id]=_downscaleHQ(im,256);}catch(e){BOSS_SPRITE[id]=im;}});};
     im.onerror=function(){};
     im.src=a.img;
     if(a.boat&&!BOSS_BOAT[a.boat]){
       BOSS_BOAT[a.boat]=null;
       const bi=new Image();
-      bi.onload=function(){try{BOSS_BOAT[a.boat]=_downscaleHQ(a.nokey?bi:_keyOutPetBg(bi,212),384);}catch(e){BOSS_BOAT[a.boat]=bi;}};
+      bi.onload=function(){_artJob(function(){try{BOSS_BOAT[a.boat]=_downscaleHQ(a.nokey?bi:_keyOutPetBg(bi,212),384);}catch(e){BOSS_BOAT[a.boat]=bi;}});};
       bi.onerror=function(){};
       bi.src=a.boat;
     }
@@ -26301,7 +26626,7 @@ const BOSSES={
     win:[{who:'kenneth',say:"Just like I thought. Soft. I'll be back in a few weeks to see if you've toughened up. Mr. Caldwell is patient. I'm not."}]
   },
   carmen:{
-    hp:300, reward:{rubies:250,coins:6000}, kit:'carmen', trophy:'boss_carmen',
+    hp:500, reward:{rubies:250,coins:6000}, kit:'carmen', trophy:'boss_carmen',
     req:function(){return (S.top3Count||0)>=10;},
     reqText:'Place top 3 in 10 tournament matches',
     progress:function(){return 'Top-3 finishes '+Math.min(10,S.top3Count||0)+'/10';},
@@ -26316,7 +26641,7 @@ const BOSSES={
     win:[{who:'carmen',say:"Pleasure doing business! I'll put a SOLD sign on your dock. Kidding! ...Unless? See you in a few weeks, sweetie."}]
   },
   aaron:{
-    hp:460, reward:{rubies:500,coins:10000}, kit:'aaron', trophy:'boss_aaron',
+    hp:1000, reward:{rubies:500,coins:10000}, kit:'aaron', trophy:'boss_aaron',
     req:function(){return (S.bullseyeTotal||0)>=3000;},
     reqText:'Land 3,000 bullseye hits',
     progress:function(){return 'Bullseye hits '+Math.min(3000,S.bullseyeTotal||0).toLocaleString()+'/3,000';},
@@ -26331,7 +26656,7 @@ const BOSSES={
     win:[{who:'aaron',say:"Case closed. Court is adjourned... for ten days. Then we appeal."}]
   },
   caldwell:{
-    hp:640, reward:{rubies:1000,coins:25000}, kit:'ceo', trophy:'boss_caldwell', guards:['kenneth','bodyguard2'], guardHp:120,
+    hp:1500, reward:{rubies:1000,coins:25000}, kit:'ceo', trophy:'boss_caldwell', guards:['kenneth','bodyguard2'], guardHp:120,
     req:function(){return (S.prestige||0)>=5&&(S.fprestige||0)>=5;},
     reqText:'Prestige 5 times in saltwater AND 5 times in freshwater',
     progress:function(){return 'Saltwater Prestige '+Math.min(5,S.prestige||0)+'/5 · Freshwater Prestige '+Math.min(5,S.fprestige||0)+'/5';},
@@ -26362,7 +26687,7 @@ const BOSSES={
     win:[{who:'serpent',say:"Back to the trench with you. Land ten more legends and I'll rise again."}]
   },
   kraken:{
-    hp:500, reward:{rubies:250,coins:15000,world:'salt'}, kit:'kraken', trophy:'boss_kraken',
+    hp:1000, reward:{rubies:250,coins:15000,world:'salt'}, kit:'kraken', trophy:'boss_kraken',
     // V0.9.9.9.8.2: rises for every 2 Ultra Legendaries, again and again.
     req:function(){return ultraCatches()>=bossState().side.kraken.at;},
     reqText:'Every 2 Ultra Legendary fish you land',
@@ -26375,7 +26700,7 @@ const BOSSES={
     win:[{who:'kraken',say:"Down you go. Take two more of my treasures and I'll rise again to see if you've grown more arms."}]
   },
   dutchman:{
-    hp:900, reward:{rubies:1000,coins:30000,world:'salt'}, kit:'dutchman', trophy:'boss_dutchman',
+    hp:1250, reward:{rubies:1000,coins:30000,world:'salt'}, kit:'dutchman', trophy:'boss_dutchman',
     req:function(){return (S.goldEarned||0)>=2000000||(S.cashEarned||0)>=2000000;},
     reqText:'Earn 2,000,000 gold or 2,000,000 cash',
     progress:function(){return 'Gold earned '+Math.min(2000000,S.goldEarned||0).toLocaleString()+' / Cash earned '+Math.min(2000000,S.cashEarned||0).toLocaleString()+' (2,000,000 of either)';},
@@ -26690,7 +27015,8 @@ function startBossFight(id){
   if(_strong){S.strongArmor--;maxHp+=STRONG_ARMOR_HP;}
   const _armorHp=maxHp-BOSS_PLAYER_HP;
   if(_armorHp){armor=true;queueSave();}
-  bossFight={id:id, enemies:enemies, hp:maxHp, maxHp:maxHp, cannons:[], proj:[], fx:[], armor:armor,
+  const _shield=petActive('turtle')?TURTLE_SHIELD:0;
+  bossFight={id:id, enemies:enemies, hp:maxHp, maxHp:maxHp, shield:_shield, maxShield:_shield, swordCD:0, cannons:[], proj:[], fx:[], armor:armor,
     started:false, over:false, iframes:0, hurtFlash:0, abilityReadyAt:0, snow:5, inkUntil:0};
   _cannonArmed=false;
   try{AUDIO.setMood&&AUDIO.setMood('tourn');}catch(e){}
@@ -26706,7 +27032,8 @@ function startBossFight(id){
   });
 }
 function bossLive(){return bossFight&&bossFight.started&&!bossFight.over;}
-const SERPENT_ARMOR_HP=50, SERPENT_ARMOR_SCALES=5, SERPENT_ARMOR_MAX=3, STRONG_ARMOR_HP=75;
+const SERPENT_ARMOR_HP=50, SERPENT_ARMOR_SCALES=5, SERPENT_ARMOR_MAX=1, STRONG_ARMOR_HP=150, TURTLE_SHIELD=50;
+const SWORD_DMG=200, SLING_DMG=50, SLING_STUN=15000;
 const BOSS_RAGE_SPEED=1.2, BOSS_RAGE_DMG=1.3;
 // A hit counts as enraged if it came from an enraged enemy, or (for shots and
 // lobs, which don't carry their thrower) while the boss itself is enraged.
@@ -26764,8 +27091,33 @@ function fireDart(dirx, diry){
   if(S.darts<=0){_cannonArmed=false;_throwKind='cannon';toast('Out of darts.','#b58b53');}
   updateBoltButton();
 }
+function updateSlingButton(){
+  const b=document.getElementById('sling-btn');if(!b)return;
+  const show=typeof bossLive==='function'&&bossLive()&&(S.slingshots||0)>0;
+  b.classList.toggle('show',!!show);
+  if(!show){b.classList.remove('armed');if(_throwKind==='sling'){_cannonArmed=false;_throwKind='cannon';}return;}
+  b.innerHTML='<span class="sling-ic"></span>Slingshot ×'+S.slingshots+' · stun';
+  b.classList.toggle('armed',_cannonArmed&&_throwKind==='sling');
+}
+function armSling(){
+  if(!(bossLive()&&(S.slingshots||0)>0))return;
+  if(_throwKind!=='sling'){_throwKind='sling';_cannonArmed=false;}
+  _cannonArmed=!_cannonArmed;_cannonDrag=null;
+  const cb=document.getElementById('cannon-btn');if(cb)cb.classList.remove('armed');
+  setStatus(_cannonArmed?'Slingshot ready: drag back from your boat to aim, release to fire.':'Slingshot put away.');
+  updateBoltButton();
+}
+function fireSling(dirx, diry){
+  if(!(bossLive()&&(S.slingshots||0)>0)){_cannonArmed=false;updateBoltButton();return;}
+  S.slingshots--;queueSave();
+  cannonBalls.push({wx:boat.wx,wy:boat.wy,vx:dirx*16,vy:diry*16,life:70,dmg:SLING_DMG,bolt:'sling',stun:SLING_STUN,ang:Math.atan2(diry,dirx)});
+  try{AUDIO.sfx('cast');}catch(e){}
+  _cannonJustFired=Date.now();
+  _cannonArmed=false;_throwKind='cannon';
+  updateBoltButton();
+}
 function updateBoltButton(){
-  updateDartButton();
+  updateDartButton();updateSlingButton();
   const b=document.getElementById('bolt-btn');if(!b)return;
   const show=typeof bossLive==='function'&&bossLive()&&(bossFight.bolts||0)>0;
   b.classList.toggle('show',!!show);
@@ -26816,6 +27168,7 @@ function bossCannonHit(e,dmg){
     toast('Blocked! Take down the bodyguards first.','#b58b53');
     return;
   }
+  if(petActive('trex'))dmg=Math.round(dmg*1.3);   // V0.9.9.9.8.6 T-Rex: +30% boss damage
   const dealt=Math.min(e.hp,dmg);
   e.hp=Math.max(0,e.hp-dmg);e.hitFlash=0.35;
   spawnAbilityFx(e.wx,e.wy,'#ff8a3a','impact');
@@ -26853,6 +27206,8 @@ function bossHurtPlayer(dmg,src){
     if(foe){bossCannonHit(foe,turned*2);toast('Bounced back '+turned*2+'! The rest still hit you.','#7ae07a');}
     dmg=Math.max(0,dmg-turned);
   }
+  // V0.9.9.9.8.6 Turtle: the shield soaks hits before your health does.
+  if(bossFight.shield>0){const soak=Math.min(bossFight.shield,dmg);bossFight.shield-=soak;dmg-=soak;if(bossFight.shield<=0)toast('Your Turtle shield broke!','#b58b53');}
   bossFight.hp=Math.max(0,bossFight.hp-dmg);
   bossFight.iframes=0.9;bossFight.hurtFlash=0.35;
   spawnAbilityFx(boat.wx,boat.wy,'#ff5a4a','impact');
@@ -26986,6 +27341,12 @@ function bossUpdate(){
   }
   if(bossPaused())return;
   f.iframes=Math.max(0,f.iframes-dt);f.hurtFlash=Math.max(0,f.hurtFlash-dt);
+  // V0.9.9.9.8.6 Sword: drive into a boss to run it through. One hit per sword.
+  f.swordCD=Math.max(0,(f.swordCD||0)-dt);
+  if((S.swords||0)>0&&!f.swordCD&&Math.hypot(boat.vx||0,boat.vy||0)>0.6){
+    const se=bossEnemyAt(boat.wx,boat.wy,40);
+    if(se&&!se.shielded){S.swords--;f.swordCD=1.2;queueSave();bossCannonHit(se,SWORD_DMG);spawnAbilityFx(se.wx,se.wy,'#dfe6ec','impact');toast('Sword strike!'+(S.swords?' '+S.swords+' left.':' That was your last sword.'),'#7a8a9a');}
+  }
   const B=BOSSES[f.id];
   // Enrage (V0.9.9.9.8): at half health a boss moves 20% faster and hits 30% harder.
   for(const e of f.enemies){
@@ -27542,7 +27903,7 @@ function updateBossHud(){
   const foes=f.enemies.filter(function(e){return !e.down;});
   const main=f.enemies.find(function(e){return e.key===f.id;});
   const key=(main&&main.shielded)?'guards':'boss';
-  const pHp=Math.round(f.hp), sig=pHp+'|'+f.enemies.map(function(e){return e.hp+(e.down?'d':'')+(e.shielded?'s':'');}).join(',')+'|'+f.started;
+  const pHp=Math.round(f.hp), sig=pHp+'|'+Math.round(f.shield||0)+'|'+(S.swords||0)+'|'+f.enemies.map(function(e){return e.hp+(e.down?'d':'')+(e.shielded?'s':'');}).join(',')+'|'+f.started;
   if(el._sig===sig)return;el._sig=sig;
   const bar=function(v,m,col){return '<div class="bh-bar"><div style="width:'+Math.max(0,100*v/m).toFixed(1)+'%;background:'+col+';"></div></div>';};
   let foeHtml='';
@@ -27551,7 +27912,7 @@ function updateBossHud(){
   }else if(main){
     foeHtml='<div class="bh-foe"><span>'+BOSS_ART[f.id].name+' '+Math.ceil(main.hp)+'/'+main.maxHp+'</span>'+bar(main.hp,main.maxHp,'#e2483a')+'</div>';
   }
-  el.innerHTML='<div class="bh-side"><div class="bh-lbl">YOU '+pHp+'/'+f.maxHp+(f.armor?' 🛡':'')+'</div>'+bar(f.hp,f.maxHp,f.hp>40?'#3ac46a':'#e2a23a')+'</div>'
+  el.innerHTML='<div class="bh-side"><div class="bh-lbl">YOU '+pHp+'/'+f.maxHp+(f.armor?' 🛡':'')+(f.shield>0?' · 🐢 '+Math.round(f.shield):'')+((S.swords||0)>0?' · ⚔ ×'+S.swords:'')+'</div>'+bar(f.hp,f.maxHp,f.hp>40?'#3ac46a':'#e2a23a')+(f.maxShield?bar(f.shield,f.maxShield,'#4aa8d8'):'')+'</div>'
     +'<div class="bh-vs">VS</div><div class="bh-side bh-r">'+foeHtml+'</div>'
     +(f.started?'':'<div class="bh-note">'+BOSS_ART[f.id].name+' approaches…</div>')
     +(key==='guards'?'<div class="bh-note">Defeat both bodyguards to reach Caldwell</div>':'');
