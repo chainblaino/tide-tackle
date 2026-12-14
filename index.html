@@ -5991,7 +5991,7 @@ const COSMETICS={
 const SETS=[
   {id:'assassin', name:'Assassin Set', cost:500, color:'#111111', cd:60,
    pieces:{hat:'assassin_hood',shirt:'assassin_suit',shades:'assassin_mask'},
-   bonus:'+50% night fish spawn rate · +20% movement speed at night',
+   bonus:'+50% bite rate at night · +20% movement speed at night',
    ability:'Vanish', abilityDesc:'Turn invisible for 10s and drop a smoke cloud. Any angler who touches it is blinded for 10-15s AND loses their last target fish catch. The cloud lingers 30s. (60s cooldown)'},
   {id:'pirate', name:'Pirate Set', cost:500, color:'#c62828', cd:45,
    pieces:{hat:'pirate_hat',shirt:'pirate_shirt',shades:'pirate_scar'},
@@ -6012,7 +6012,7 @@ const SETS=[
   // ── V0.9 sets (rubies, fixedCost so the boot price-bump leaves them exact) ──
   {id:'jester', name:'Jester Set', cost:750, fixedCost:true, color:'#5a2a8a', cd:90,
    pieces:{hat:'jester_hat',shirt:'jester_shirt',shades:'jester_mask'},
-   bonus:'+15% movement speed · +15% fish spawn rate · Abilities used on you are 15% weaker',
+   bonus:'+15% movement speed · +15% bite rate · Abilities used on you are 15% weaker',
    ability:'Trick', abilityDesc:'Mark a nearby angler. The next fish they catch that would score counts for YOU instead of them. (90s cooldown)'},
   {id:'astronaut', name:'Astronaut Set', cost:750, fixedCost:true, color:'#eef2f6', cd:35,
    pieces:{hat:'astro_helmet',shirt:'astro_suit',shades:'astro_visor'},
@@ -6259,17 +6259,17 @@ const PRESTIGE_MAX=5;
 // Pets accumulate as the player prestiges; each floats beside the boat with a buff.
 const PETS=[
   // ---- Saltwater prestige ladder (S.prestige) ----
-  {id:'cat',     name:'Cat',     prestige:1, buff:'+10% fish spawn rate (+20% with the Dog)'},
-  {id:'dog',     name:'Dog',     prestige:1, buff:'+10% fish spawn rate (+20% with the Cat)'},
+  {id:'cat',     name:'Cat',     prestige:1, buff:'+10% bite rate (+20% with the Dog)'},
+  {id:'dog',     name:'Dog',     prestige:1, buff:'+10% bite rate (+20% with the Cat)'},
   {id:'pig',     name:'Pig',     prestige:2, buff:'+20% coins earned from catches'},
   {id:'tiger',   name:'Tiger',   prestige:3, buff:'+20% tournament winnings'},
   // V0.9.9.9.8.4: the Butterfly takes prestige 4; the Bat is earned from the Mothman.
-  {id:'butterfly',name:'Butterfly',prestige:4, buff:'+100% fish spawn rate during the day'},
+  {id:'butterfly',name:'Butterfly',prestige:4, buff:'+100% bite rate during the day'},
   {id:'penguin', name:'Penguin', prestige:5, buff:'+100% ultra legendary spawn rate'},
   // ---- Freshwater prestige ladder (S.fprestige), V0.9.8.6 ----
   // world:'fresh' is what sends petOwned() to the freshwater counter instead of
   // the saltwater one; the two ladders are unlocked entirely independently.
-  {id:'snowowl',  name:'Snow Owl',  prestige:1, world:'fresh', art:'snow owl.png', buff:'+20% fish spawn rate during winter'},
+  {id:'snowowl',  name:'Snow Owl',  prestige:1, world:'fresh', art:'snow owl.png', buff:'+20% bite rate during winter'},
   {id:'bear',     name:'Bear',      prestige:2, world:'fresh', buff:'+20% cash earned from catches'},
   // Two poses (V0.9.9.1): `art` is the resting one used by every <img> tag, and
   // `artMove` is swapped in on the game canvas while the boat is under way.
@@ -6286,12 +6286,12 @@ const PETS=[
   {id:'yangkoi', name:'Yang Koi', prestige:99, reward:'bigfoot50', art:'yang koi.png',
    buff:'Keeps it day time. Days still pass'},
   // V0.9.9.9.8.4
-  {id:'bat',     name:'Bat',      prestige:99, reward:'mothman30', buff:'+100% night fish spawn rate'},
+  {id:'bat',     name:'Bat',      prestige:99, reward:'mothman30', buff:'+100% bite rate at night'},
   {id:'snuffle', name:'Snuffle',  prestige:99, reward:'alien', buff:'+100% shimmer fish odds'},
-  {id:'bee',     name:'Bee',      prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the spring'},
-  {id:'lizard',  name:'Lizard',   prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the summer'},
-  {id:'fox',     name:'Fox',      prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the fall'},
-  {id:'wolf',    name:'Wolf',     prestige:99, reward:'buy', cost:1000, buff:'+50% fish spawn rate in the winter (stacks with the Snow Owl)'},
+  {id:'bee',     name:'Bee',      prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the spring'},
+  {id:'lizard',  name:'Lizard',   prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the summer'},
+  {id:'fox',     name:'Fox',      prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the fall'},
+  {id:'wolf',    name:'Wolf',     prestige:99, reward:'buy', cost:1000, buff:'+50% bite rate in the winter (stacks with the Snow Owl)'},
 ];
 const PET_BOSS_WINS=50, PET_BAT_WINS=30;
 function sideWins(id){const x=S.boss&&S.boss.side&&S.boss.side[id];return (x&&x.wins)||0;}
@@ -9925,7 +9925,7 @@ function playerBiteMult(){
   }
   if(_sunBiteUntil>Date.now())m*=1.20;             // Lunar Sun: +20% bite for 20s
   if(_frenzyUntil>Date.now())m*=3.0;               // Mermaid Fish Frenzy: +200% bite for 10s
-  if(set==='jester')m*=1.15;                       // Jester: +15% spawn rate
+  if(set==='jester')m*=1.15;                       // Jester: +15% bite rate
   if(set==='berserker'&&berserkStacks>0)m*=(1+0.05*berserkStacks); // +5% bite per punch landed
   m*=lureColorBuffs().bite;                         // soft-plastic colour micro-buff
   return m;
