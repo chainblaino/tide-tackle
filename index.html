@@ -3124,7 +3124,7 @@ const GUIDE_SECTIONS=[
       '<b>Legendary</b>: pays <span class="gem-s"></span> 25 rubies.',
       'Rewards pay out the moment you finish. There’s nothing to claim.']);}},
   {id:'challengers', label:'Challengers', html:function(){
-    return '<p>Every region has a challenger: Marley, Trisha and Magellan in the salt; Cletus, Scarlett, Brody and Nanuq in fresh water.</p>'
+    return '<p>Every region has a challenger: Kai, Trisha and Magellan in the salt; Cletus, Scarlett, Woods and Nanuq in fresh water.</p>'
     +'<h4>Gate challenges</h4>'
     +_gList(['Until a world’s <b>first prestige</b>, each challenger waits in their waters with one challenge. Finish it to travel into the next region.',
       CHALLENGERS.map(function(c){return '<b>'+c.name+'</b> ('+ZONE_LBL[c.zone]+'): '+NPC_GATE[c.id].text;}).join('<br>'),
@@ -3133,14 +3133,14 @@ const GUIDE_SECTIONS=[
     +'<h4>Their houses</h4>'
     +_gList(['Once you’ve prestiged and finished every challenger’s challenge, the <b>Travel to</b> pill offers <b>Visit a Challenger</b>.',
       'Tap the challenger in their house for a mission. Missions pay gold or cash, and sometimes rubies, and get harder and richer as you go.',
-      'Missions use the fish of their region. Magellan also sends you surf fishing, Brody ice fishing in the Northern, and Nanuq onto the Alaskan ice. Some missions are multiplayer.',
+      'Missions use the fish of their region. Magellan also sends you surf fishing, Woods ice fishing in the Northern, and Nanuq onto the Alaskan ice. Some missions are multiplayer.',
       'Don’t like a mission? Ask for something else. Finished ones are collected at their house.',
       'After <b>20 missions</b> each challenger gives one final request. It pays a decoration only they give out, for your own home.']);}},
   {id:'bosses', label:'Bosses', html:function(){
     const b=bossState(), next=nextBossId(), beat=bossesBeaten();
     const say=beat>=4?"Caldwell's gone and the water's ours again. Here's the whole rogues' gallery ye sent packin', matey."
       :beat?"Ye've been givin' Caldwell's crew a proper thrashin'. Here's who's down and who's comin' next."
-      :"Gather 'round. A rich fella named <b>Patrick Caldwell</b> wants hotels and power plants on every shore. He'll send his people at ye one at a time. Here's what I know.";
+      :"Gather 'round. A rich fella named <b>Caldwell</b> wants hotels and power plants on every shore. He'll send his people at ye one at a time. Here's what I know.";
     let h='<div class="guide-clancy"><span class="gc-pic"><img src="npc/clancy.png" alt=""></span><div><b>Captain Clancy</b><span>'+say+'</span></div></div>';
     h+='<h4>How a boss fight works</h4>'+_gList([
       'Bosses come to you in the <b>open world</b> once you meet their summon, in order. Clancy warns ye just before one arrives.',
@@ -3589,7 +3589,7 @@ async function openFriendProfile(uid, username){
 // Real-player-looking handles: plain first names, first+initial, and casual
 // gamer-style handles, so the tournament fleet reads like live people.
 // V0.9.9.9.8.3: a mixed bag: noun+verb gamertags, some with numbers, some plain names.
-const BOT_NAMES=["GatorChomp","TideRolls","BaitDrop","ReelSpin","HookSet22","CrabPinch","LureTwitch","MarlinLeaps","PelicanDives","ShrimpFlick","OtterSlides","ToadHop","BobberDips","FinSlap","WakeSurge","StormBrews","jigflip_07","Snookbite99","CarpCrash3","PikeLunges","drift_kick","BassJumps","MudSplash","GullSwoops","RodSnaps","KelpTangle","MinnowDart","StingrayGlide","EelWiggle","WhaleBreach","SquidInk42","ClawGrab","GillFlare","ReefDive","CatfishGrumbles","LineZips","SplashDown88","TarponRolls","WadeStomp","ShellCrack","FrogLeap2","ChumToss","NetHaul","KayakFlips","FlyWhips","DockJump","WalleyeWinks","TroutRuns","bluegill_bops","MayflyHatch","RiverBends","IceCracks","PuddleHop","CloudDrifts","Jake","Marisol","Tanner","Keisha","Priya","Owen","Mateo","Hannah","DeShawn","Lucia","Brody K","Aiyana","Ethan","Rosa","Kenji","Molly","Andre","Ingrid","Tomas","Zara","reelgood14","finn_77","lil_skipjack","xXCastXx","wormdrop5","HooksAndHooks","BigBobber","tight_lines","NoBites404","RustyReel","SaltyDog21","Cap10Hook"];
+const BOT_NAMES=["GatorChomp","TideRolls","BaitDrop","ReelSpin","HookSet22","CrabPinch","LureTwitch","MarlinLeaps","PelicanDives","ShrimpFlick","OtterSlides","ToadHop","BobberDips","FinSlap","WakeSurge","StormBrews","jigflip_07","Snookbite99","CarpCrash3","PikeLunges","drift_kick","BassJumps","MudSplash","GullSwoops","RodSnaps","KelpTangle","MinnowDart","StingrayGlide","EelWiggle","WhaleBreach","SquidInk42","ClawGrab","GillFlare","ReefDive","CatfishGrumbles","LineZips","SplashDown88","TarponRolls","WadeStomp","ShellCrack","FrogLeap2","ChumToss","NetHaul","KayakFlips","FlyWhips","DockJump","WalleyeWinks","TroutRuns","bluegill_bops","MayflyHatch","RiverBends","IceCracks","PuddleHop","CloudDrifts","Jake","Marisol","Tanner","Keisha","Priya","Owen","Mateo","Hannah","DeShawn","Lucia","Woods K","Aiyana","Ethan","Rosa","Kenji","Molly","Andre","Ingrid","Tomas","Zara","reelgood14","finn_77","lil_skipjack","xXCastXx","wormdrop5","HooksAndHooks","BigBobber","tight_lines","NoBites404","RustyReel","SaltyDog21","Cap10Hook"];
 const TOURN_DEFS=[
   {id:"i_am",zone:0,name:"Inshore Morning Cup",       openH:10,closeH:12,maxP:10},
   {id:"i_pm",zone:0,name:"Inshore Evening Cast",       openH:17,closeH:18,maxP:10},
@@ -14502,10 +14502,10 @@ const HOME_ITEMS=[
     c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(-36.5,t+22);c.lineTo(-25,t+18.5);c.moveTo(36.5,t+22);c.lineTo(25,t+18.5);c.stroke();
     c.restore();
     c.fillStyle='#fff';c.textAlign='center';c.textBaseline='alphabetic';
-    c.font='800 8px Nunito, sans-serif';c.fillText('BRODY',0,t+21);
-    c.font='900 28px Fredoka, sans-serif';c.fillText('12',0,t+50);
+    c.font='800 8px Nunito, sans-serif';c.fillText('WOODS',0,t+21);
+    c.font='900 28px Fredoka, sans-serif';c.fillText('15',0,t+50);
     // his autograph, in marker
-    c.fillStyle='#1d2a4a';c.font='italic 700 11px "Brush Script MT", "Segoe Script", cursive';c.fillText('Brody',2,t+63);
+    c.fillStyle='#1d2a4a';c.font='italic 700 11px "Brush Script MT", "Segoe Script", cursive';c.fillText('Woods',2,t+63);
     c.strokeStyle='#1d2a4a';c.lineWidth=1;c.beginPath();c.moveTo(-12,t+66);c.quadraticCurveTo(4,t+69,18,t+64);c.stroke();
   }},
   // V0.9.9.9.8: "Nanuq" is Inuktitut for polar bear, so his gift is one, carved on a block of sea ice.
@@ -25950,15 +25950,15 @@ function drawSubmarine(sx, sy, t, dive){
   ctx.restore();
 }
 // ═══════════════════ NPC CHALLENGERS (V0.9.6) ═══════════════════
-// Saltwater: Marley (inshore), Trisha (nearshore), Magellan (offshore). Freshwater:
-// Cletus (Midwest), Scarlett (Southern), Brody (Northern), Nanuq (Mountains).
-// Marley (inshore), Trisha (nearshore) and Magellan (offshore) sail in once you've
+// Saltwater: Kai (inshore), Trisha (nearshore), Magellan (offshore). Freshwater:
+// Cletus (Midwest), Scarlett (Southern), Woods (Northern), Nanuq (Mountains).
+// Kai (inshore), Trisha (nearshore) and Magellan (offshore) sail in once you've
 // logged every species in their region (ultra legendaries don't count). They show
 // up once per in-game year; beat them and they leave until next year. Each visit
 // they pick one of three challenges at random. A win drops a random in-game item.
 const CHALLENGERS=[
-  {id:'marley', name:'Marley', zone:0, posF:[0.30,0.32], tint:'#3aa856', hull:'#caa24a', region:'inshore', excludeUltra:true,
-   greet:['Irie, mon! Cap’n Marley, riddim o’ the reef. Fancy a friendly contest, ya?','One love, fisherman. Let’s see who Jah blesses on the water today.'],
+  {id:'marley', name:'Kai', zone:0, posF:[0.30,0.32], tint:'#3aa856', hull:'#caa24a', region:'inshore', excludeUltra:true,
+   greet:['Irie, mon! Cap’n Kai, riddim o’ the reef. Fancy a friendly contest, ya?','One love, fisherman. Let’s see who Jah blesses on the water today.'],
    win:['Respec’, mon! Ya got the touch. Jammin’ all day, take dis with one love.','Soul rebel! Ya bested me fair. Every little ting turned out alright, eh?'],
    lose:['No worries, mon, every little ting gonna be alright. Come try again.','Stir it up and sail back when ye’re ready, ya?']},
   {id:'trisha', name:'Trisha', zone:1, posF:[0.70,0.42], tint:'#e36fa0', hull:'#e08bb0', region:'nearshore',
@@ -25980,8 +25980,8 @@ const CHALLENGERS=[
    greet:['Why, hello there, darlin’. Miss Scarlett, at your service. Care for a little dance on the water?','A friendly contest, sugar? I do adore a partner who can keep in step.'],
    win:['Well, I declare! You led that waltz beautifully, darlin’. Do accept this little token.','Bless your heart, you won fair and square. A prize for my favorite partner.'],
    lose:['Oh, sugar, you stepped on my toes a bit. Do come back for another dance.','Not quite in time with the music, darlin’. Practice your footwork and return.']},
-  {id:'brody', name:'Brody', zone:5, tier:1, trophyW:16, posF:[0.30,0.65], tint:'#c43a32', region:'northern', img:'npc/northern npc.png', boatImg:'npc boat/northern boat.png',
-   greet:['Huddle up! Brody, number 12. Think you can go the distance against a pro?','Game day, rookie! Let’s see what you’ve got on the field. Well, the lake.'],
+  {id:'brody', name:'Woods', zone:5, tier:1, trophyW:16, posF:[0.30,0.65], tint:'#c43a32', region:'northern', img:'npc/northern npc.png', boatImg:'npc boat/northern boat.png',
+   greet:['Huddle up! Woods, number 15. Think you can go the distance against a pro?','Game day, rookie! Let’s see what you’ve got on the field. Well, the lake.'],
    win:['Touchdown! You crushed it out there, MVP. Here’s your trophy.','What a play! You out-hustled me. Take the game ball, champ.'],
    lose:['Flag on the play! Hit the film room and come back stronger, rookie.','Fumble! Shake it off, run some drills and suit up again.']},
   {id:'nanuq', name:'Nanuq', zone:6, tier:2, trophyW:10, posF:[0.50,0.70], tint:'#8a5a32', region:'mountains', img:'npc/mountain npc.png', boatImg:'npc boat/mountain boat.png',
@@ -26257,9 +26257,9 @@ const NPC_GATE={
   nanuq:   {set:['gilatrout','apachetrout','tigertrout'], fly:true, text:'Catch a Gila Trout, an Apache Trout and a Tiger Trout, each on the fly.', short:'a Gila, Apache and Tiger Trout on the fly'}
 };
 const NPC_TALK={
-  marley:{gate:'Irie, mon! Before ya sail out past de reef, show Marley ya got de touch. Bring me a big Snook, nineteen pounds or more, ya?',
+  marley:{gate:'Irie, mon! Before ya sail out past de reef, show Kai ya got de touch. Bring me a big Snook, nineteen pounds or more, ya?',
     gateDone:'Wicked catch, mon! De reef open up fi ya now. Go on, de Nearshore waitin’. Me see ya again after ya prestige, ya?',
-    ask:['Irie! Got a likkle job fi ya, mon.','Ya come at de right time, bredren. Help Marley out?','Every likkle ting gonna be alright if ya do dis fi me.'],
+    ask:['Irie! Got a likkle job fi ya, mon.','Ya come at de right time, bredren. Help Kai out?','Do dis likkle ting fi me an’ Kai owe ya one, ya?'],
     thanks:['Bless up, mon! Dis one fi you.','Respec’! Ya did it, one love.'],
     fin:'Ya been a true bredren. One last ting, den me riddim drum is yours.',
     all:'Nuttin’ left to ask, mon. Play dat drum loud, ya?'},
@@ -26649,7 +26649,7 @@ function npcClaim(id){
 // ---- Houses ----
 // One room each, furnished to suit the owner. Items: [id, x, y, rotation, tint, extra].
 const NPC_HOUSES={
-  marley:{name:'Marley’s Reggae Shack', p:'p_moss', w:'w_bamboo', pets:['otter'], at:[400,210],
+  marley:{name:'Kai’s Reggae Shack', p:'p_moss', w:'w_bamboo', pets:['otter'], at:[400,210],
     room:{name:'Shack', w:780, fd:340, wall:172, floor:'bamboo', view:'sea', windows:2},
     items:[['flags',390,30],['art_sunset',92,82],['lifering',700,80],['rug_round',400,240,0,2],['hammock',620,64],
       ['npc_drum',150,150],['palm',52,58],['palm',735,215],['barrel',260,60],['lamp',520,58],['fern',735,60]]},
@@ -26669,7 +26669,7 @@ const NPC_HOUSES={
     room:{name:'Parlor', w:780, fd:340, wall:172, floor:'marble', view:'lake', windows:2},
     items:[['art_sunset',92,80],['clock',390,62],['shelf',690,70],['rug_long',420,235,0,4],
       ['npc_gramophone',650,92],['sofa',210,90,0,4],['fern',56,58],['fern',740,58],['lamp',330,58],['armchair',110,240,1,4],['coffeetable',210,170]]},
-  brody:{name:'Brody’s Game Day Den', p:'p_storm', pets:[], at:[560,225],
+  brody:{name:'Woods’ Game Day Den', p:'p_storm', pets:[], at:[560,225],
     room:{name:'Den', w:780, fd:340, wall:172, floor:'carpet', view:'lake', windows:2},
     items:[['npc_jersey',390,86],['flags',96,32],['trophy',684,86,0,0,{f:'northernpike',fw:28.4}],['clock',96,104],
       ['rug_long',330,245,0,0],['tv',650,62,0,0,{ch:1}],['sofa',330,150,0,0],['coffeetable',330,232],['fridge',56,62],['stool',150,200,0,0]]},
@@ -26783,7 +26783,7 @@ function _npcHomeHit(rp,T){
   return Math.abs(rp.x-a.x)<30*s+8&&rp.y>T.wall+a.y-H-10&&rp.y<T.wall+a.y+12;
 }
 // ═══════════════════ STORYLINE + BOSS FIGHTS (V0.9.9.9.6) ═══════════════════
-// Patrick Caldwell, CEO of Caldwell Holdings, wants hotels, condos and power
+// Caldwell, CEO of Caldwell Holdings, wants hotels, condos and power
 // plants on every shore, which would wreck the water and the fish in it. He sends
 // his people first: Bodyguard Kenneth, Realtor Carmen and Lawyer Aaron, then
 // comes himself with two bodyguards. Bosses arrive in order, each once its
@@ -26807,7 +26807,7 @@ const BOSS_ART={
   bodyguard2:{img:'boss/bodyguard2.png', boat:'boss boat/bodyguard boat.png', name:'Bodyguard Kim',     short:'Kim', tint:'#3a3f48', skin:'#f3c6a0'},
   carmen:    {img:'boss/carmen.png',     boat:'boss boat/realtor boat.png',   name:'Realtor Carmen',    short:'Carmen', tint:'#c98a3a', skin:'#c98a5a', side:true},
   aaron:     {img:'boss/aaron.png',      boat:'boss boat/lawyer boat.png',    name:'Lawyer Aaron',      short:'Aaron', tint:'#2a3f8a', skin:'#f0c090'},
-  caldwell:  {img:'boss/caldwell.png',   boat:'boss boat/ceo boat.png',       name:'CEO Patrick Caldwell', short:'Caldwell', tint:'#b8860b', skin:'#f0c8a0'},
+  caldwell:  {img:'boss/caldwell.png',   boat:'boss boat/ceo boat.png',       name:'CEO Caldwell', short:'Caldwell', tint:'#b8860b', skin:'#f0c8a0'},
   // V0.9.9.9.8: the legends of the deep. Fought in any order, saltwater only.
   serpent:   {img:'boss/sea serpent.png', boat:null, name:'The Sea Serpent', short:'Sea Serpent', tint:'#2bb673', skin:'#3fbf6a', creature:96},
   kraken:    {img:'boss/kraken.png',      boat:null, name:'The Kraken',      short:'Kraken',      tint:'#6a2a5a', skin:'#7a3a6a', creature:128},
@@ -26883,7 +26883,7 @@ const BOSSES={
     taunt:["Objection!","That cast was inadmissible.","Read the fine print!","I bill by the minute. Take your time.","You have the right to remain dry."],
     ouch:["Sustained... ow.","That's assault with a deadly fish!","I'll see you in court!"],
     lose:[{who:'aaron',say:"Fine. I'll file an appeal. Several appeals."},
-          {who:'aaron',say:"But my client does not lose. <b>Patrick Caldwell</b> is coming himself now, and he never comes alone."}],
+          {who:'aaron',say:"But my client does not lose. <b>Caldwell</b> is coming himself now, and he never comes alone."}],
     win:[{who:'aaron',say:"Case closed. Court is adjourned... for ten days. Then we appeal."}]
   },
   caldwell:{
@@ -26892,7 +26892,7 @@ const BOSSES={
     reqText:'Prestige 5 times in saltwater AND 5 times in freshwater',
     progress:function(){return 'Saltwater Prestige '+Math.min(5,S.prestige||0)+'/5 · Freshwater Prestige '+Math.min(5,S.fprestige||0)+'/5';},
     intro:[
-      {who:'caldwell',say:"Well, well. The little angler who cost me a bodyguard, a realtor and a <b>very</b> expensive lawyer. <b>Patrick Caldwell</b>. You've heard of me. Everyone has."},
+      {who:'caldwell',say:"Well, well. The little angler who cost me a bodyguard, a realtor and a <b>very</b> expensive lawyer. <b>Caldwell</b>. You've heard of me. Everyone has."},
       {who:'caldwell',say:"Hotels on every beach. A power plant on every river. A parking lot where your favorite reef used to be. Fish don't pay rent. People do."},
       {who:'kenneth',say:"Round two, angler. I've been practicing."},
       {who:'caldwell',say:"Kenneth, boys, handle this. I don't get my hands dirty. I just throw money at problems.",btn:'Fight!'}],
@@ -27047,7 +27047,7 @@ function bossDropsSync(){
 // Captain Clancy's story beats: the warning before each boss and what comes next.
 const BOSS_CLANCY={
   kenneth:[
-    {say:"Ahoy, I've got bad news from the docks. A fella named <b>Patrick Caldwell</b>, richest man on the coast, has his eye on our waters."},
+    {say:"Ahoy, I've got bad news from the docks. A fella named <b>Caldwell</b>, richest man on the coast, has his eye on our waters."},
     {say:"Hotels, condos, power plants, the works. Every one of 'em means poisoned water and dead fish. He won't come himself, not yet. He sends his people first."},
     {say:"His bodyguard <b>Kenneth</b> has been askin' around for ye. When he shows: <b>drive to dodge</b>, keep fishin', and every fish ye land loads a <b>cannon</b>. Rarer fish hit harder!",btn:'Aye'}],
   carmen:[
@@ -27057,7 +27057,7 @@ const BOSS_CLANCY={
     {say:"Trouble, matey. Caldwell's lawyer, <b>Aaron</b>, says ye've got no right to fish here. Don't ye believe a word of it."},
     {say:"He throws that briefcase and a whole flurry of legal papers. Keep movin', and keep yer cannons loaded.",btn:'Aye'}],
   caldwell:[
-    {say:"This is it. <b>Patrick Caldwell</b> himself is comin', on that gold-plated yacht of his."},
+    {say:"This is it. <b>Caldwell</b> himself is comin', on that gold-plated yacht of his."},
     {say:"He hides behind two bodyguards, <b>Kenneth</b> and <b>Kim</b>. Ye can't touch Caldwell till both are down. Then let him have it!",btn:'Aye'}]
 };
 BOSS_CLANCY.kraken=[
@@ -28167,27 +28167,27 @@ const NPC_LORE={
     early:"Bad vibes on di wind, mon. Some rich man, Caldwell, wan' put a hotel on mi reef.",
     mid:"Mi hear ya chase off Caldwell's people. Di reef singin' for ya, mon.",
     end:"Caldwell gone! Di whole reef dancin' tonight, mon."},
-  trisha:{gossip:["Okay so Magellan? Literally always talking about maps. Like, bestie, we have GPS.","Marley is such a vibe. He gave me a shell bracelet and I'm obsessed."],
-    early:"Bestie, there's this CEO, Patrick Caldwell? He wants condos on the sandbar. So not the vibe.",
+  trisha:{gossip:["Okay so Magellan? Literally always talking about maps. Like, bestie, we have GPS.","Kai is such a vibe. He gave me a shell bracelet and I'm obsessed."],
+    early:"Bestie, there's this CEO, Caldwell? He wants condos on the sandbar. So not the vibe.",
     mid:"You totally bodied Caldwell's crew. I posted about it. It's trending.",
     end:"Caldwell is canceled. Like, actually. The ocean is healing, bestie."},
   magellan:{gossip:["Captain Clancy and I once weathered a storm that would make a kraken weep.","Young Trisha calls my charts 'retro'. I choose to take it as a compliment."],
     early:"I have charted a dark shape on the horizon: Caldwell Holdings, buying every coastline it can reach.",
     mid:"The tide turns in your favor, navigator. Caldwell's agents are in retreat.",
     end:"An empire of greed, turned back by a single angler. That belongs in the history books."},
-  cletus:{gossip:["Scarlett down south? Fancy talker. Makes a mean sweet tea, though.","That Brody feller keeps callin' plays at the fish. Fish don't listen, son."],
+  cletus:{gossip:["Scarlett down south? Fancy talker. Makes a mean sweet tea, though.","That Woods feller keeps callin' plays at the fish. Fish don't listen, son."],
     early:"Some big-city feller named Caldwell wants a power plant on my crick. Over my dead catfish.",
     mid:"Heard ye whupped Caldwell's folks. Ol' Cletus is proud of ye, partner.",
     end:"Caldwell's gone for good! Root beer's on me, partner."},
   scarlett:{gossip:["Cletus is a dear, but that man has never once owned a matching pair of socks.","Nanuq up north is so patient, darlin'. I'd have frozen my curls clean off."],
-    early:"There's a gentleman, and I use that word loosely, named Patrick Caldwell who wants to pave my bayou for a casino. The nerve.",
+    early:"There's a gentleman, and I use that word loosely, named Caldwell who wants to pave my bayou for a casino. The nerve.",
     mid:"Word on the porch is you've been sending Caldwell's people home with their tails between their legs. Bless your heart.",
     end:"You saved the bayou, sugar. I'll be telling that story at every supper for a year."},
   brody:{gossip:["Cletus says I call too many plays. Cletus doesn't know a blitz from a bluegill.","Scarlett brought cookies to the lake once. MVP move."],
     early:"Scouting report: a CEO named Caldwell wants to dam the Northern lakes. That's a personal foul, rookie.",
     mid:"You're running up the score on Caldwell's team! Keep that drive alive.",
     end:"Caldwell's out of the game for good. The championship ring is yours, champ."},
-  nanuq:{gossip:["Brody is loud, but his heart is warm. Like a fire in the snow.","Captain Clancy visits sometimes. He tells stories that are mostly true."],
+  nanuq:{gossip:["Woods is loud, but his heart is warm. Like a fire in the snow.","Captain Clancy visits sometimes. He tells stories that are mostly true."],
     early:"The wind brings bad news. A man called Caldwell wants to mine the mountain and spoil the lakes.",
     mid:"You stand against Caldwell's people the way the mountain stands against the wind. Good.",
     end:"The ice is quiet again. The fish thank you, friend, in their own way."}
@@ -28201,7 +28201,7 @@ function npcLoreLine(id){
 // Clancy's lore lines, mixed into his tips once the story is underway.
 function clancyLoreTip(){
   const s=storyStage();
-  const early=["Patrick Caldwell's been buyin' up marinas. Mark my words, that man's trouble.","Marley says Caldwell wants a hotel on his reef. Over my barnacled body."];
+  const early=["Caldwell's been buyin' up marinas. Mark my words, that man's trouble.","Kai says Caldwell wants a hotel on his reef. Over my barnacled body."];
   const mid=["Caldwell's people keep comin' because ye keep winnin'. That's a good sign, matey.","Scarlett tells me the whole bayou's cheerin' for ye. So's Nanuq, in his quiet way."];
   const end=["Ye saved these waters. I'll be tellin' that tale till my beard touches the deck.","Trisha says ye're 'trending'. I don't know what that means, but I'm proud of ye."];
   const L=s===0?early:(s>=4?end:mid);
