@@ -34,6 +34,37 @@ service cloud.firestore {
       return !request.resource.data.keys().hasAny(['email']);
     }
 
+    // ---- Usernames (V0.9.9.9.9) ----
+    // The game only ever creates usernames of 3-16 letters, numbers and
+    // underscores, but a tampered client could write anything (HTML, slurs,
+    // 10,000 characters) straight to these docs. Only that safe shape is
+    // accepted. An unchanged username always passes, so any older account
+    // whose name predates this rule keeps working.
+    function validUsername(n) {
+      return n is string && n.matches('^[A-Za-z0-9_]{3,16}$');
+    }
+    function usernameUnchanged() {
+      return resource != null
+        && resource.data.get('username', null) == request.resource.data.username;
+    }
+    // The leaderboard may also repeat the name already on your users/ doc.
+    function usernameMatchesProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('username', null)
+        == request.resource.data.username;
+    }
+    function usernameOk() {
+      return !('username' in request.resource.data)
+        || validUsername(request.resource.data.username)
+        || usernameUnchanged();
+    }
+    function leaderboardUsernameOk() {
+      return usernameOk() || usernameMatchesProfile();
+    }
+    // Directory doc IDs are the lowercased username.
+    function validUsernameKey(name) {
+      return name.matches('^[a-z0-9_]{3,16}$');
+    }
+
     function validLoginEmail() {
       return request.resource.data.keys().hasOnly(['uid', 'email'])
         && request.resource.data.uid is string
@@ -61,12 +92,14 @@ service cloud.firestore {
     //      Email is forbidden. Friend / lobby UI reads username and level. ----
     match /users/{uid} {
       allow read: if signedIn();
-      allow create, update: if signedIn() && request.auth.uid == uid && noPublicEmail();
+      allow create, update: if signedIn() && request.auth.uid == uid && noPublicEmail()
+                            && usernameOk();
       allow delete: if signedIn() && request.auth.uid == uid;
     }
     match /leaderboard/{uid} {
       allow read:  if signedIn();
-      allow write: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && leaderboardUsernameOk();
+      allow delete: if signedIn() && request.auth.uid == uid;
     }
 
     // ---- Username directory (friend search + uniqueness). Readable by any
@@ -79,7 +112,7 @@ service cloud.firestore {
     match /usernames/{name} {
       allow read:   if signedIn();
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid
-                                  && noPublicEmail();
+                                  && noPublicEmail() && validUsernameKey(name);
       allow update: if signedIn() && request.resource.data.uid == request.auth.uid
                                   && resource.data.uid == request.auth.uid
                                   && noPublicEmail();
@@ -98,7 +131,8 @@ service cloud.firestore {
       allow get: if request.auth == null
         || (signedIn() && resource.data.uid == request.auth.uid);
       allow list: if false;
-      allow create: if signedIn() && validLoginEmail() && usernameOwnedByCaller(name);
+      allow create: if signedIn() && validLoginEmail() && usernameOwnedByCaller(name)
+                    && validUsernameKey(name);
       allow update: if signedIn() && validLoginEmail()
         && (resource.data.uid == request.auth.uid || usernameOwnedByCaller(name));
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
