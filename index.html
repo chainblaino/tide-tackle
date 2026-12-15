@@ -62,7 +62,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
 <meta name="apple-mobile-web-app-title" content="Tide & Tackle">
 <meta name="theme-color" content="#10212e">
 <meta name="format-detection" content="telephone=no">
-<title>Tide &amp; Tackle: Salt &amp; Freshwater Fishing Simulator V 0.9.9.9.8.6</title>
+<title>Tide &amp; Tackle: Salt &amp; Freshwater Fishing Simulator V 0.9.9.9.8.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1543,7 +1543,7 @@ try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box">
     <div class="auth-logo">Tide & Tackle</div>
-    <div class="auth-sub">Salt &amp; Freshwater Fishing Simulator &nbsp;·&nbsp; V 0.9.9.9.8.6</div>
+    <div class="auth-sub">Salt &amp; Freshwater Fishing Simulator &nbsp;·&nbsp; V 0.9.9.9.8.7</div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tab-login" onclick="showAuthTab('login')">Log In</button>
       <button class="auth-tab" id="tab-signup" onclick="showAuthTab('signup')">Create Account</button>
@@ -6063,10 +6063,10 @@ const SETS=[
    bonus:'Fall & Winter: +100% movement speed and +50% luck.',
    ability:'Snowball', abilityDesc:'5 snowballs per match, in your Items. Aim and throw them like a cannon. A hit freezes that angler solid for 90 seconds (no moving, no casting). You can only freeze each angler once.'},
   // V0.9.9.9.8: secret. Only the Flying Dutchman drops it; it never shows in the shop until you have it.
-  {id:'dutchman', name:'Flying Dutchman Set', cost:0, fixedCost:true, secret:true, color:'#3fae3f', cd:90,
+  {id:'dutchman', name:'Flying Dutchman Set', cost:0, fixedCost:true, secret:true, color:'#3fae3f', cd:45,
    pieces:{hat:'dutch_hat',shirt:'dutch_coat',shades:'dutch_eyes'},
    bonus:'Every gold or cash you earn pays the same again in the other currency · +50% movement speed at night · Start every multiplayer match with one cannon.',
-   ability:'Phantom', abilityDesc:'For 15 seconds, any ability that hits you is done to the angler who threw it instead, and they lose every fish they caught this match. (90s cooldown)'},
+   ability:'Phantom', abilityDesc:'For 20 seconds, any ability that hits you is done to the angler who threw it instead, and they lose every fish they caught this match. (45s cooldown)'},
 ];
 function setById(id){return SETS.find(function(s){return s.id===id;});}
 function equippedSetId(){
@@ -6105,7 +6105,7 @@ setTimeout(startArtLoads, 12000);
 const SET_ART_IDS=['assassin','astronaut','berserker','jeremy','jester','pirate','princess','robot','mermaid','webguy','snowboarder','dutchman'];
 function setHasArt(id){return SET_ART_IDS.includes(id);}
 // V0.9.9.9.8.4: the Mermaid and Princess portraits are now named for who they are.
-const SET_ART_FILE={mermaid:'mermaid lola', princess:'princess stella'};
+const SET_ART_FILE={mermaid:'mermaid lola', princess:'princess stella', dutchman:'flying dutchman set'};
 const SET_ORIGINAL_NAME={mermaid:'Lola', princess:'Stella'};
 function setImgSrc(id){return 'sets/'+encodeURIComponent(SET_ART_FILE[id]||id)+'.png';}
 // Progressive-halving downscale to ~target px. Canvas drawImage doesn't
@@ -8593,7 +8593,8 @@ const SHIMMER_FISH={
   marlin:'blue marlin', amberjack:'greater amberjack', pompano:'pompano',
   redsnapper:'red snapper', tarpon:'tarpon', wahoo:'wahoo',
   barracuda:'barracuda', blackfin:'blackfin tuna', cobia:'cobia', mahi:'mahi mahi',
-  redfish:'red drum', sailfish:'sailfish', spanish:'spanish mackerel'
+  redfish:'red drum', sailfish:'sailfish', spanish:'spanish mackerel',
+  swordfish:'swordfish'   // V0.9.9.9.8.7
 };
 Object.keys(SHIMMER_FISH).forEach(function(id){
   const b=PNG_FISH[id]||{};
@@ -8660,7 +8661,7 @@ function _artHasAlpha(im){
     const c=_artHasAlpha.c||(_artHasAlpha.c=document.createElement('canvas'));c.width=2;c.height=2;
     const g=c.getContext('2d');g.clearRect(0,0,2,2);
     g.drawImage(im,0,0,1,1,0,0,1,1);g.drawImage(im,w-1,0,1,1,1,0,1,1);g.drawImage(im,0,h-1,1,1,0,1,1,1);g.drawImage(im,w-1,h-1,1,1,1,1,1,1);
-    const a=g.getImageData(0,0,2,2).data;return a[3]<250||a[7]<250||a[11]<250||a[15]<250;}catch(e){return false;}
+    const a=g.getImageData(0,0,2,2).data;return a[3]<24&&a[7]<24&&a[11]<24&&a[15]<24;}catch(e){return false;}
 }
 function _keyOutFishBg(im){
   const w=im.naturalWidth, h=im.naturalHeight;if(!w||!h)return null;
@@ -13005,19 +13006,19 @@ function bossUseAbility(){
   else if(setId==='mermaid'){_frenzyUntil=Date.now()+ms(10000);toast('Fish Frenzy, briefly.','#2bb6c4');spawnAbilityFx(boat.wx,boat.wy,'#5fe0d0','swirl');used=true;}
   else if(setId==='webguy'){if(!any)return none();const d=ms(6000);_webShots.push({x0:boat.wx,y0:boat.wy,x1:any.wx,y1:any.wy,age:0});bossStun(any,d,'net');toast('Netted '+nm(any)+' for '+sec(d)+'.','#1f9a3a');used=true;}
   else if(setId==='snowboarder'){if(!any)return none();f.snow--;const d=ms(5000);bossStun(any,d,'ice');if(!any.shielded)bossCannonHit(any,hp(10));spawnAbilityFx(any.wx,any.wy,'#cfefff','ring');toast('Snowball! '+nm(any)+' froze for '+sec(d)+'. '+f.snow+' left.','#3a9fd4');used=true;}
-  else if(setId==='dutchman'){const d=ms(8000);phantomUntil=Date.now()+d;spawnAbilityFx(boat.wx,boat.wy,'#7ae07a','smoke');toast('Phantom for '+sec(d)+'. Bosses mostly push through it.','#4ad24a');used=true;}
+  else if(setId==='dutchman'){const d=ms(20000);phantomUntil=Date.now()+d;spawnAbilityFx(boat.wx,boat.wy,'#7ae07a','smoke');toast('Phantom for '+sec(d)+'. Bosses mostly push through it.','#4ad24a');used=true;}
   if(used){try{AUDIO.sfx('ability');}catch(e){}if(setId!=='snowboarder')f.abilityReadyAt=Date.now()+Math.min(s.cd||30,BOSS_ABILITY_CD_MAX)*1000;updateAbilityButton();}
 }
 // ── Flying Dutchman "Phantom" (V0.9.9.9.8) ──────────────────────────────────
 // For 15s, any ability that hits you is done to whoever threw it instead, and
 // they lose every fish they caught this match.
-const PHANTOM_MS=15000;
+const PHANTOM_MS=20000;
 let phantomUntil=0;
 function phantomOn(){return Date.now()<phantomUntil;}
 function abilityPhantom(){
   phantomUntil=Date.now()+PHANTOM_MS;
   spawnAbilityFx(boat.wx,boat.wy,'#7ae07a','smoke');
-  toast('Phantom! For 15 seconds, any ability thrown at you bounces back, and the thrower loses every fish this match.','#4ad24a');
+  toast('Phantom! For 20 seconds, any ability thrown at you bounces back, and the thrower loses every fish this match.','#4ad24a');
   publishMyPosition(true);
   return true;
 }
@@ -16346,10 +16347,10 @@ const BENCH_RECIPES=[
   {id:'shscent', name:'Shimmer Scent', col:'#5aa9d8', bg:'#e8f6fc', ic:'shscent-ic', need:{hair:10,tarpon:1},
    desc:function(){return '+150% shimmer odds on your next 10 catches of a shimmer species. Use it from Items, in saltwater or freshwater.';},
    have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.shscent)||0);}, make:function(){S.itemInv.shscent=(S.itemInv.shscent||0)+1;return 'Shimmer Scent crafted! Use it from the Items button.';}},
-  {id:'dart', name:'Mothman Dart', col:'#c43a32', bg:'#fbecea', ic:'dart-ic big', need:{feather:20},
+  {id:'dart', name:'Mothman Dart', col:'#c43a32', bg:'#fbecea', ic:'dart-ic big', need:{feather:20,ink:2},
    desc:function(){return 'A boss weapon: throw it in any boss fight for '+DART_DMG+' damage. Faster and longer-ranged than the harpoon or the bow.';},
    have:function(){return 'Darts ready: '+(S.darts||0);}, make:function(){S.darts=(S.darts||0)+1;return 'Dart crafted! Throw it from the Dart button in a boss fight.';}},
-  {id:'shscent2', name:'Super Shimmer Scent', col:'#9a6ae0', bg:'#f2ecfb', ic:'shscent-ic super', need:{scale:10,feather:10,hair:10,tarpon:1,string:1},
+  {id:'shscent2', name:'Super Shimmer Scent', col:'#9a6ae0', bg:'#f2ecfb', ic:'shscent-ic super', need:{scale:10,feather:10,hair:10,tarpon:2,string:2},
    desc:function(){return '+200% shimmer odds on your next 30 catches of a shimmer species. Use it from Items, in saltwater or freshwater.';},
    have:function(){return 'In your bag: '+((S.itemInv&&S.itemInv.shscent2)||0);}, make:function(){S.itemInv.shscent2=(S.itemInv.shscent2||0)+1;return 'Super Shimmer Scent crafted! Use it from the Items button.';}},
   // V0.9.9.9.8.6
@@ -25806,6 +25807,7 @@ function availableChallenger(){
     return ch;
   }
   if(challengerState(ch.id).beatenYear===(S.gameYear||0))return null; // already beaten this in-game year
+  if(challengerState(ch.id).triedYear===(S.gameYear||0))return null;  // V0.9.9.9.8.7: one try per visit
   if(!challengerActiveNow(ch))return null;                            // not in their visit window
   // Announce the visit once, the first time we see them this window.
   if(ch._seenYear!==(S.gameYear||0)){ch._seenYear=(S.gameYear||0);if(typeof toast==='function')toast(ch.name+(ch.id==='nanuq'?' has waded into the ':' has sailed into the ')+ch.region+'! Tap '+(ch.id==='nanuq'?'them':'their boat')+' to take the challenge.','#e0a93c');}
@@ -25926,7 +25928,8 @@ function endChallenge(won, abortMsg){
   hideChalHud();
   const ch=c.ch;
   activeChallenge=null;
-  if(abortMsg){toast(abortMsg,'#b58b53');return;}
+  challengerState(ch.id).triedYear=(S.gameYear||0);queueSave();   // win, lose or walk away: one try
+  if(abortMsg){toast(abortMsg+' '+ch.name+' has moved on until next year.','#b58b53');return;}
   const modal=document.getElementById('modal'),bg=document.getElementById('modal-bg');
   if(won){
     challengerState(ch.id).beatenYear=(S.gameYear||0);
@@ -25945,7 +25948,8 @@ function endChallenge(won, abortMsg){
     modal.innerHTML='<span class="close-x" onclick="closeModal()">×</span>'
       +'<div class="mname" style="margin-bottom:6px;">'+ch.name+' wins this round</div>'
       +'<div style="font-size:13px;font-style:italic;color:var(--ink);line-height:1.55;margin-bottom:12px;">“'+line+'”</div>'
-      +'<button class="chooser-close" style="width:100%;margin:0;" onclick="closeModal()">Try again later</button>';
+      +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:10px;">'+ch.name+' has moved on. They’ll be back next year.</div>'
+      +'<button class="chooser-close" style="width:100%;margin:0;" onclick="closeModal()">Until next year</button>';
   }
   bg.classList.add('show');
 }
@@ -26788,13 +26792,13 @@ const BOSS_DROPS={
   kraken:{name:'Kraken Eye', desc:'Works on its own: you can now equip one more pet at the same time. Open Menu → Goodies → Pets and tap a second pet.'},
   dutchman:{name:'Flying Dutchman Set + Ghost Ship', desc:'A secret outfit set, and the Ghost Ship skin for the Sportfisher and the Powerboat.'},
   bigfoot:{name:'Bigfoot Hair', desc:'Ten craft a Shimmer Scent at the Tackle Bench at home: +150% shimmer odds for 10 casts.'},
-  mothman:{name:'Mothman Feathers', desc:'3 to 6 per win. Twenty craft a Dart at the Tackle Bench: a fast, long-range boss weapon that hits for 150.'},
+  mothman:{name:'Mothman Feathers', desc:'3 to 6 per win. Twenty (plus 2 Ink) craft a Dart at the Tackle Bench: a fast, long-range boss weapon that hits for 100.'},
   alien:{name:'Snuffle', desc:'A pet that doubles your shimmer fish odds (+100%). Equip it in Goodies → Pets.'}
 };
 let _mothDropN=0;
 function bossGrantDrop(id){
-  if(id==='serpent'){S.serpentScales=(S.serpentScales||0)+1;return;}
-  if(id==='bigfoot'){S.bigfootHair=(S.bigfootHair||0)+1;return;}
+  if(id==='serpent'){_mothDropN=1+Math.floor(Math.random()*3);S.serpentScales=(S.serpentScales||0)+_mothDropN;return;}
+  if(id==='bigfoot'){_mothDropN=1+Math.floor(Math.random()*3);S.bigfootHair=(S.bigfootHair||0)+_mothDropN;return;}
   if(id==='mothman'){_mothDropN=3+Math.floor(Math.random()*4);S.mothFeathers=(S.mothFeathers||0)+_mothDropN;return;}
   if(!S.bossDrops||typeof S.bossDrops!=='object')S.bossDrops={};
   if(S.bossDrops[id])return;
@@ -27033,7 +27037,7 @@ function startBossFight(id){
 }
 function bossLive(){return bossFight&&bossFight.started&&!bossFight.over;}
 const SERPENT_ARMOR_HP=50, SERPENT_ARMOR_SCALES=5, SERPENT_ARMOR_MAX=1, STRONG_ARMOR_HP=150, TURTLE_SHIELD=50;
-const SWORD_DMG=200, SLING_DMG=50, SLING_STUN=15000;
+const SWORD_DMG=300, SLING_DMG=50, SLING_STUN=15000;
 const BOSS_RAGE_SPEED=1.2, BOSS_RAGE_DMG=1.3;
 // A hit counts as enraged if it came from an enraged enemy, or (for shots and
 // lobs, which don't carry their thrower) while the boss itself is enraged.
@@ -27065,7 +27069,7 @@ function bossOnCatch(f){
 const BOSS_BOLT_AMMO=5, BOSS_BOLT_DMG=20;
 function boltName(){return bossFight&&bossFight.boltKind==='bow'?'Fishing Bow':'Harpoon Gun';}
 // V0.9.9.9.8.4: the Mothman Dart. Crafted at the Tackle Bench, kept between fights.
-const DART_DMG=150;
+const DART_DMG=100;
 function updateDartButton(){
   const b=document.getElementById('dart-btn');if(!b)return;
   const show=typeof bossLive==='function'&&bossLive()&&(S.darts||0)>0;
@@ -27297,8 +27301,8 @@ function sideBossOver(f,won){
         +'<div style="background:#e2f3ef;border:2px solid var(--grass);border-radius:11px;padding:10px;font-size:13px;font-weight:800;text-align:center;margin-bottom:8px;">Reward: '+(R.rubies?'<span class="gem-s"></span> '+R.rubies.toLocaleString()+' &nbsp;·&nbsp; ':'')+'<span class="coin-s"></span> '+R.coins.toLocaleString()+' '+_cw+''
         +(tro?'<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;"><img src="'+homeIcon(B.trophy)+'" style="width:46px;height:46px;border-radius:9px;background:#f3ead2;" alt=""><span>'+tro.name+' for your home</span></div>':'')+'</div>'
         +'<div style="background:#f7efdc;border:2px solid #d8b46a;border-radius:11px;padding:9px;font-size:12px;line-height:1.45;margin-bottom:12px;"><b>Drop: '+D.name+'</b><br>'+D.desc
-        +(id==='serpent'?'<br><b>Scales: '+(S.serpentScales||0)+'</b> ('+SERPENT_ARMOR_SCALES+' make a suit of armor, 10 go into a Super Shimmer Scent)':'')
-        +(id==='bigfoot'?'<br><b>Bigfoot Hair: '+(S.bigfootHair||0)+'</b> (10 make a Shimmer Scent)':'')
+        +(id==='serpent'?'<br><b>+'+_mothDropN+' scale'+(_mothDropN>1?'s':'')+'</b> · you have <b>'+(S.serpentScales||0)+'</b> ('+SERPENT_ARMOR_SCALES+' make a suit of armor)':'')
+        +(id==='bigfoot'?'<br><b>+'+_mothDropN+' hair</b> · you have <b>'+(S.bigfootHair||0)+'</b> (10 make a Shimmer Scent)':'')
         +(id==='mothman'?'<br><b>+'+_mothDropN+' feathers</b> · you have <b>'+(S.mothFeathers||0)+'</b> (20 make a Dart)':'')+'</div>'
         +'<button class="catch-ok" style="width:100%;margin:0;" onclick="closeModal()">Onward</button>';
       bg.classList.add('show');
