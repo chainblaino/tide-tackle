@@ -3047,7 +3047,7 @@ const GUIDE_SECTIONS=[
       +'<h4>Boost your odds</h4>'
       +_gList(['<b>Penguin</b> companion (saltwater prestige 5): +100%.',
         '<b>Blood Moon</b>: one night every in-game year, +100%.',
-        '<b>Jeremy Set</b>: +50%.',
+        '<b>Legend Set</b>: +50%.',
         '<b>Ultra Legendary Scent</b> (crafted): +100% until you land 20 more fish.',
         'They all stack.'])
       +'<h4>The species</h4>'
@@ -6186,7 +6186,7 @@ const COSMETICS={
     {id:'pirate_hat',  slot:'hat', name:'Pirate Tricorn',   icon:'hat-straw',  cost:0, lvl:1, desc:'Part of the Pirate Set.',  set:'pirate',  setOnly:true},
     {id:'princess_tiara',slot:'hat',name:'Princess Tiara',  icon:'crown',      cost:0, lvl:1, desc:'Part of the Princess Set.',set:'princess',setOnly:true},
     {id:'berserker_mohawk',slot:'hat',name:'Berserker Mohawk',icon:'hat-beanie',cost:0,lvl:1, desc:'Part of the Berserker Set.',set:'berserker',setOnly:true},
-    {id:'jeremy_hair', slot:'hat', name:'Jeremy Buzzcut',    icon:'hat-bucket', cost:0, lvl:1, desc:'Part of the Jeremy Set.',  set:'jeremy',  setOnly:true},
+    {id:'jeremy_hair', slot:'hat', name:'Silver Cut',    icon:'hat-bucket', cost:0, lvl:1, desc:'Part of the Legend Set.',  set:'jeremy',  setOnly:true},
     {id:'jester_hat',  slot:'hat', name:'Jester Cap',         icon:'hat-beanie', cost:0, lvl:1, desc:'Part of the Jester Set.',  set:'jester',  setOnly:true},
     {id:'astro_helmet',slot:'hat', name:'Astronaut Helmet',   icon:'hat-bucket', cost:0, lvl:1, desc:'Part of the Astronaut Set.',set:'astronaut',setOnly:true},
     {id:'robot_antenna',slot:'hat',name:'Robot Antenna',      icon:'hat-visor',  cost:0, lvl:1, desc:'Part of the Robot Set.',   set:'robot',   setOnly:true},
@@ -6207,7 +6207,7 @@ const COSMETICS={
     {id:'pirate_shirt',slot:'shirt',name:'Captain’s Coat', icon:'shirt-flannel',    cost:0, lvl:1, desc:'Part of the Pirate Set.',  set:'pirate',  setOnly:true},
     {id:'princess_dress',slot:'shirt',name:'Pink Dress',   icon:'shirt-tee',        cost:0, lvl:1, desc:'Part of the Princess Set.',set:'princess',setOnly:true},
     {id:'berserker_vest',slot:'shirt',name:'Wasteland Vest',icon:'shirt-vest',      cost:0, lvl:1, desc:'Part of the Berserker Set.',set:'berserker',setOnly:true},
-    {id:'jeremy_shirt',slot:'shirt',name:'Grey Button Down',icon:'shirt-performance',cost:0, lvl:1, desc:'Part of the Jeremy Set.', set:'jeremy',  setOnly:true},
+    {id:'jeremy_shirt',slot:'shirt',name:'Khaki Field Shirt',icon:'shirt-performance',cost:0, lvl:1, desc:'Part of the Legend Set.', set:'jeremy',  setOnly:true},
     {id:'jester_shirt',slot:'shirt',name:'Jester Motley',  icon:'shirt-tee',       cost:0, lvl:1, desc:'Part of the Jester Set.', set:'jester',  setOnly:true},
     {id:'astro_suit', slot:'shirt', name:'Spacesuit',      icon:'shirt-hoodie',    cost:0, lvl:1, desc:'Part of the Astronaut Set.',set:'astronaut',setOnly:true},
     {id:'robot_chest',slot:'shirt', name:'Robot Chassis',  icon:'shirt-vest',      cost:0, lvl:1, desc:'Part of the Robot Set.',  set:'robot',   setOnly:true},
@@ -6226,7 +6226,7 @@ const COSMETICS={
     {id:'pirate_scar', slot:'shades',name:'Gold Earring',       icon:'shades-none',      cost:0, lvl:1, desc:'Part of the Pirate Set.',  set:'pirate',  setOnly:true},
     {id:'princess_blush',slot:'shades',name:'Rosy Cheeks',  icon:'shades-none',      cost:0, lvl:1, desc:'Part of the Princess Set.',set:'princess',setOnly:true},
     {id:'berserker_paint',slot:'shades',name:'War Paint',   icon:'shades-mask',      cost:0, lvl:1, desc:'Part of the Berserker Set.',set:'berserker',setOnly:true},
-    {id:'jeremy_eyes', slot:'shades',name:'Piercing Blue Eyes',icon:'shades-polarized',cost:0,lvl:1,desc:'Part of the Jeremy Set.',  set:'jeremy',  setOnly:true},
+    {id:'jeremy_eyes', slot:'shades',name:'Keen Eyes',icon:'shades-polarized',cost:0,lvl:1,desc:'Part of the Legend Set.',  set:'jeremy',  setOnly:true},
     {id:'jester_mask', slot:'shades',name:'Jester Mask',    icon:'shades-mask',     cost:0, lvl:1, desc:'Part of the Jester Set.', set:'jester',  setOnly:true},
     {id:'astro_visor', slot:'shades',name:'Black Visor',    icon:'shades-mirror',   cost:0, lvl:1, desc:'Part of the Astronaut Set.',set:'astronaut',setOnly:true},
     {id:'robot_face',  slot:'shades',name:'Robot Face',     icon:'shades-mask',     cost:0, lvl:1, desc:'Part of the Robot Set.',  set:'robot',   setOnly:true},
@@ -6253,7 +6253,7 @@ const SETS=[
    pieces:{hat:'berserker_mohawk',shirt:'berserker_vest',shades:'berserker_paint'},
    bonus:'+20% movement speed during the day · +20% in Spring & Summer (these stack) · Every punch you land: +5% luck and +5% bite rate for the rest of the match',
    ability:'Punch', abilityDesc:'Shove a nearby angler away, harder the faster you’re moving, knocking 10-15% of their bait/lures loose. (20s cooldown)'},
-  {id:'jeremy', name:'Jeremy Set', cost:1000, color:'#9098a0', cd:60,
+  {id:'jeremy', name:'Legend Set', cost:1000, color:'#b39d72', cd:60,
    pieces:{hat:'jeremy_hair',shirt:'jeremy_shirt',shades:'jeremy_eyes'},
    bonus:'+50% legendary & ultra legendary fish spawn chance',
    ability:'Untouchable', abilityDesc:'Become immune to all other anglers’ abilities for 60 seconds. (60s cooldown)'},
@@ -10265,7 +10265,7 @@ function buoySlowMult(){
 let confusedUntil=0,confuseAng=0;   // Princess: drift in a random direction
 let knockVX=0,knockVY=0;            // Berserker: punch knockback impulse
 let blindUntil=0;                   // Assassin: blinded by a smoke cloud
-let immuneUntil=0;                  // Jeremy: immune to others' abilities
+let immuneUntil=0;                  // Legend set: immune to others' abilities
 let invisibleUntil=0;              // Assassin: self invisibility
 // V0.9 tap-to-place items (snag rocks + slow buoys) live in world space.
 let placedItems=[];                  // {type:'snag'|'buoy',wx, wy, r, until, owner, zone}
@@ -12778,7 +12778,7 @@ function drawExploreMap(){
 }
 const GHOST_HULL={kayak:'#c98a3a',jon:'#9a9a78',bay:'#5a8a9a',console:'#6a7a8a',walk:'#4a6a7a',sport:'#2a4a6a'};
 function hexA(hex, a){const h=(hex||'#888').replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
-function ghostShirtColor(cos){const c={dutch_coat:'#1e2a1e',fishing_tee:'#4a7a8a',performance:'#2a5a8a',flannel:'#8a3a3a',vest:'#4a6a3a',hoodie:'#3a3a5a',tournament:'#1a3a6a',overalls:'#2a4a6a',assassin_suit:'#111111',pirate_shirt:'#c62828',princess_dress:'#ff7ab0',berserker_vest:'#937545',jeremy_shirt:'#9098a0',webguy_suit:'#f2d21a'};return (cos&&c[cos.shirt])||'#cf7a35';}
+function ghostShirtColor(cos){const c={dutch_coat:'#1e2a1e',fishing_tee:'#4a7a8a',performance:'#2a5a8a',flannel:'#8a3a3a',vest:'#4a6a3a',hoodie:'#3a3a5a',tournament:'#1a3a6a',overalls:'#2a4a6a',assassin_suit:'#111111',pirate_shirt:'#c62828',princess_dress:'#ff7ab0',berserker_vest:'#937545',jeremy_shirt:'#b39d72',webguy_suit:'#f2d21a'};return (cos&&c[cos.shirt])||'#cf7a35';}
 function ghostHatColor(cos){if(!cos||!cos.hat||cos.hat==='none')return null;const c={dutch_hat:'#121512',bucket:'#c8a860',baseball:'#2a5a3a',cowboy:'#8a6a3a',visor:'#3a9a9a',beanie:'#9a4a4a',captainshat:'#1a2a50',straw:'#c8b060',assassin_hood:'#0f0f0f',pirate_hat:'#4a2e1e',princess_tiara:'#ffd24a',berserker_mohawk:'#c0431c',jeremy_hair:'#eef0f2',webguy_mask:'#f2d21a'};return c[cos.hat]||'#666';}
 function drawSmokeClouds(now){
   if(!activeTournament||!activeTournament.smokeClouds)return;
@@ -19060,7 +19060,7 @@ function anglerHairColor(){
 }
 function anglerShirtColor(){
   const c={fishing_tee:'#4a7a8a',performance:'#2a5a8a',flannel:'#8a3a3a',vest:'#4a6a3a',hoodie:'#3a3a5a',tournament:'#1a3a6a',overalls:'#2a4a6a',
-    assassin_suit:'#111111',pirate_shirt:'#c62828',princess_dress:'#ff7ab0',berserker_vest:'#937545',jeremy_shirt:'#9098a0',
+    assassin_suit:'#111111',pirate_shirt:'#c62828',princess_dress:'#ff7ab0',berserker_vest:'#937545',jeremy_shirt:'#b39d72',
     jester_shirt:'#5a2a8a',astro_suit:'#eef2f6',robot_chest:'#9aa2aa',webguy_suit:'#f2d21a'};
   return(S.cosmetic&&c[S.cosmetic.shirt])||'#cf7a35';
 }
@@ -19158,7 +19158,7 @@ function drawAnglerHatAndExtras(cx, cy, r){
       ctx.lineTo(cx+r*.18,cy-r*1.75);ctx.lineTo(cx+r*.3,cy-r*.6);
       ctx.closePath();ctx.fill();
     } else if(hat==='jeremy_hair'){
-      // white buzzcut: solid cap on the top of the head only, kept above the eyes
+      // silver crop: solid cap on the top of the head only, kept above the eyes
       ctx.save();
       ctx.beginPath();ctx.arc(cx, cy, r,0,6.28);ctx.clip();
       ctx.fillStyle='#eef0f2';
@@ -21294,7 +21294,7 @@ function pickIceFish(){
     let c=ultra.spawnChance||0.01;
     if(typeof petUltraMult==='function')c*=petUltraMult();
     if(typeof bloodMoonUltraMult==='function')c*=bloodMoonUltraMult();
-    if(equippedSetId()==='jeremy')c*=1.5;                              // Jeremy set: +50%
+    if(equippedSetId()==='jeremy')c*=1.5;                              // Legend set: +50%
     if(Math.random()<c)return ultra;
   }
   const wts={common:60,uncommon:34,rare:16,epic:7,legendary:2};
@@ -21302,7 +21302,7 @@ function pickIceFish(){
   let total=0;const list=[];
   for(const f of pool){
     let w=wts[f.rarity]||1;
-    if(f.rarity==='legendary'&&equippedSetId()==='jeremy')w*=1.5;      // Jeremy set: +50%
+    if(f.rarity==='legendary'&&equippedSetId()==='jeremy')w*=1.5;      // Legend set: +50%
     if(f.time&&f.time.indexOf('all')<0&&f.time.indexOf(ph)<0)w*=0.25;   // off-hours are slow, not impossible
     list.push({f, w});total+=w;
   }
@@ -22790,7 +22790,7 @@ function poolNow(){
     // one (passed every gate above) it rolls a fixed, exact per-fish spawn chance.
     if(f.rarity==='ultra'){
       let ch=(f.spawnChance||0.0008)*petUltraMult()*bloodMoonUltraMult(); // +100% Penguin / +100% Blood Moon
-      if(equippedSetId()==='jeremy')ch*=1.5;                              // Jeremy set: +50%
+      if(equippedSetId()==='jeremy')ch*=1.5;                              // Legend set: +50%
       ultras.push({f:f, ch:ch});
       continue;
     }
@@ -22801,7 +22801,7 @@ function poolNow(){
     // The Gold Trout Spinner draws eight trout, and the Palomino it is named for
     // was the rarest of them: on a riffle Brook and Rainbow took ~98% of strikes.
     if(lure&&lure.favors&&lure.favors[f.id])w*=lure.favors[f.id];
-    // Jeremy set bonus: +50% legendary spawn chance
+    // Legend set bonus: +50% legendary spawn chance
     if(f.rarity==='legendary'&&equippedSetId()==='jeremy')w*=1.5;
     // V0.9 Astronaut set: luck boost makes rarer/target fish more likely
     if(RARITY_ORDER.indexOf(f.rarity)>=2)w*=playerLuckMult();
