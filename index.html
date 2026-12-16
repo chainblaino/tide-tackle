@@ -6678,7 +6678,7 @@ setTimeout(startArtLoads, 12000);
 const SET_ART_IDS=['assassin','astronaut','berserker','jeremy','jester','pirate','princess','robot','mermaid','webguy','snowboarder','dutchman','vampire','hazmat','knight','angel','agent'];
 function setHasArt(id){return SET_ART_IDS.includes(id);}
 // V0.9.9.9.8.4: the Mermaid and Princess portraits are now named for who they are.
-const SET_ART_FILE={mermaid:'mermaid lola', princess:'princess stella', dutchman:'flying dutchman set', knight:'knight set', agent:'agent set'};
+const SET_ART_FILE={mermaid:'mermaid lola', princess:'princess stella', dutchman:'flying dutchman set', knight:'knight set'};
 const SET_ORIGINAL_NAME={mermaid:'Lola', princess:'Stella'};
 function setImgSrc(id){return 'sets/'+encodeURIComponent(SET_ART_FILE[id]||id)+'.png';}
 // Progressive-halving downscale to ~target px. Canvas drawImage doesn't
@@ -6730,6 +6730,7 @@ const SKINS=[
   // V0.9.9.9.9.3
   {id:'angel_armor',  base:'angel',  kind:'set', name:'Armor',       cost:1000, file:'skins/angel skin armor.png'},
   {id:'knight_gold',  base:'knight', kind:'set', name:'Gold Knight', cost:500,  file:'skins/knight skin gold knight.png'},
+  {id:'knight_white', base:'knight', kind:'set', name:'White Knight', cost:750, file:'skins/white knight.png'},
   {id:'knight_red',   base:'knight', kind:'set', name:'Red Knight',  cost:1500, file:'skins/knight skin black night.png'},
   {id:'agent_nv',     base:'agent',  kind:'set', name:'Night Vision',cost:1000, file:'skins/agent skin night vision.png'},
   // V0.9.9.9.8: boss drops. Never sold: beat the boss to own them.
