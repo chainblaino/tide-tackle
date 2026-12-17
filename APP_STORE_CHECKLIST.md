@@ -4,7 +4,7 @@ The game code is ready for ads and ruby purchases. What's left is App Store
 setup, a privacy policy, the store listing, and testing on the Mac. Work top to
 bottom.
 
-*Last checked against the code at V0.9.9.9.8.1 on Dec 9, 2026.*
+*Last checked against the code at V0.9.9.9.9.4 on Dec 16, 2026.*
 
 ## Already done in the game
 
@@ -31,6 +31,15 @@ bottom.
   Google's consent form before loading ads.
 - **Sign in with Apple isn't needed.** Accounts use username/email and
   password only, with no Google or Facebook login.
+- **Player safety (Apple guideline 1.2).** Usernames, lobby names, home signs,
+  pet names and chat are filtered for offensive words. Players can report
+  (by email to the support address) and block other players.
+- **Friends-only chat.** Chat works only between friends: in your home or a
+  friend's, co-op worlds, and online pool and chess. It's off in public
+  lobbies, online matches, Battle Royale and Gone Fishin, and guests can't chat.
+- **Nine languages.** English, Spanish, Portuguese, French, German, Italian,
+  Japanese, Chinese and Korean. Players pick one when they create an account
+  or in Settings.
 
 ## 1. Accounts
 
@@ -75,10 +84,15 @@ The code that keeps player emails out of public profiles is on `main`, but it
 does nothing until the new rules are live.
 
 - [x] Deploy the rules (published from the Firebase console, Dec 11).
+- [x] Username rule: the database only accepts usernames of 3 to 16 letters,
+  numbers and underscores (published from the Firebase console).
 - [x] Run the email migration (`tools/strip-public-emails.js`). The dry run on
   Dec 11 found nothing left to change: 21 usernames and 19 users already clean.
 - [ ] Test login, sign-up and friends on the simulator afterwards. Claude can
   help with this part.
+- [ ] Test the new online features with two signed-in accounts that are
+  friends: chat in a home, an online game of chess, and Battle Royale Duos.
+  They were only tested in the preview against a stand-in for the database.
 
 ## 5. Release config
 
@@ -108,30 +122,43 @@ In `index.html`, search for `TT_CONFIG`:
   - [ ] Buy rubies with a **Sandbox** tester account. Create it in App Store
     Connect → Users and Access → Sandbox.
   - [ ] Watch a test ad from the retry screen.
+  - [ ] Switch the language in Settings and check a few screens.
 
 ## 7. Store listing
 
 - [x] **Privacy policy URL:**
   `https://chainblaino.github.io/tide-tackle/privacy.html`, contact
-  `tideandtacklefishing@gmail.com`. It covers:
+  `tideandtacklefishing@gmail.com`. Updated Dec 16, 2026. It covers:
   - Firebase accounts: username and email
-  - saved game progress, friends and multiplayer
+  - saved game progress, friends and multiplayer, including online pool
+    and chess moves
+  - friends-only chat: what's stored (the 40 newest messages per place), who
+    sees it, filtering, reporting and blocking
   - AdMob advertising data and tracking
   - purchases (handled by Apple and RevenueCat)
+  - Google Fonts (the player's IP address reaches Google's font servers)
   - how to delete your account
 - [ ] **App Privacy form** in App Store Connect. Declare the same data: email,
   user ID, identifiers and usage data for ads (used for tracking), purchase
-  history, gameplay content.
+  history, gameplay content, and chat messages as **Other User Content**
+  (linked to the player, not used for tracking).
 - [ ] **Age rating questionnaire:**
   - Cartoon or fantasy violence: Infrequent/Mild (boss fights, snowballs,
     cannons).
   - In-app purchases: yes.
   - No gambling, and nothing random is sold for real money.
-  - Expect about 9+.
+  - Messaging/chat: yes. Chat is friends-only, but it probably still counts as
+    messaging, which likely raises the rating above 9+ (perhaps 13+). The
+    questionnaire shows the rating as you answer, so check it there. If the
+    rating matters more than chat, chat can be hidden for launch with one
+    setting and turned back on in an update.
 - [ ] **Screenshots:**
   - iPhone 6.9" (required; Apple scales it down for smaller phones).
   - iPad 13", only if you keep iPad support.
 - [ ] **Description, keywords, support URL and contact email.**
+- [ ] Optional: add the eight other languages to the listing (App Store
+  Connect → App Information → Localizable Information), so players in those
+  countries find the game more easily.
 - [ ] **A test account for Apple's reviewer**, with its login in the review notes.
   Mention that ads and purchases are in the retry screen and the ruby store.
 
@@ -147,9 +174,19 @@ In `index.html`, search for `TT_CONFIG`:
 
 ## Things to know
 
-- **Copyright risk.** The Webguy and Pirate sets look closest to existing
-  characters. Apple can reject an app for that (guideline 5.2.1), so consider
-  redrawing them before you submit.
+- **Copyright risk.** Apple can reject an app whose art copies existing
+  characters (guideline 5.2.1). The Dec 2026 review fixed everything it found:
+  - new art for Net Guy, Mia, Wendy and Stella
+  - the Jeremy Set became the Legend Set, with a khaki shirt
+  - Brody became Woods (#15), Marley became Kai, and Patrick Caldwell became
+    Caldwell
+  - the bosses aren't based on real people
+
+  The Pirate set wasn't redrawn; take one last look at it before you submit.
+- **The name "Tide & Tackle".** No US trademark is registered for it, but two
+  small fishing games on itch.io use the same name. Registering it yourself
+  (classes 9 and 41, about $350 each) is worth considering, ideally after a
+  short talk with a trademark lawyer.
 - **Rubies live in the player's save.** A guest's rubies stay on that device
   only, and the store tells guests to sign in to keep them. A determined cheater
   could still edit their save. The fix is to have RevenueCat notify a Firebase
