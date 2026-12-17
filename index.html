@@ -2726,8 +2726,14 @@ function nextTutStep(){tutAdvance();}
 // Used for one-off explainers like the tournament unlock. Independent of the
 // onboarding `tut` state machine so the two never clobber each other.
 let _clancySeq=null,_clancyIdx=0,_clancyDone=null;
+let _clancyQueue=[];
 function clancyTalk(steps, onDone){
-  if(tut.active)return;            // never interrupt the onboarding tutorial
+  // never interrupt the onboarding tutorial; still let the caller finish its work
+  if(tut.active){if(onDone)setTimeout(function(){try{onDone();}catch(e){}},0);return;}
+  // V0.9.9.9.9.5: someone is already talking. Wait in line rather than replacing
+  // them: replacing dropped the first speaker's follow-up, which is how a boss
+  // fight could be left half-finished after the win.
+  if(_clancySeq){_clancyQueue.push([steps,onDone]);return;}
   _clancySeq=steps;_clancyIdx=0;_clancyDone=onDone||null;
   document.getElementById('tut-npc-portrait').innerHTML=CLANCY_SVG;
   renderClancyTalk();
@@ -2766,6 +2772,7 @@ function endClancyTalk(){
   setTalkSpeaker(null);
   document.getElementById('tut-npc').classList.remove('show');
   const cb=_clancyDone;_clancyDone=null;if(cb)try{cb();}catch(e){}
+  if(!_clancySeq&&_clancyQueue.length){const nx=_clancyQueue.shift();setTimeout(function(){clancyTalk(nx[0],nx[1]);},250);}
 }
 // ---- Tournaments unlock at Level 5; Clancy explains them the first time ----
 let _pendingTournIntro=false;
@@ -10888,7 +10895,7 @@ function buoySlowMult(){
 }
 // Ability effects applied to the LOCAL player (set by abilities / incoming events)
 let confusedUntil=0,confuseAng=0;   // Princess: drift in a random direction
-let knockVX=0,knockVY=0;            // Berserker: punch knockback impulse
+let knockVX=0,knockVY=0, _boatSafe={x:1200,y:1200};            // Berserker: punch knockback impulse
 let blindUntil=0;                   // Assassin: blinded by a smoke cloud
 let immuneUntil=0;                  // Legend set: immune to others' abilities
 let invisibleUntil=0;              // Assassin: self invisibility
@@ -21930,7 +21937,10 @@ function render(ts){
     if(typeof knockVX!=='undefined'&&(Math.abs(knockVX)>0.05||Math.abs(knockVY)>0.05)){
       boat.wx+=knockVX*frameScale;boat.wy+=knockVY*frameScale;knockVX*=Math.pow(0.88,frameScale);knockVY*=Math.pow(0.88,frameScale);
     }
+    if(!isFinite(boat.vx)||!isFinite(boat.vy)){boat.vx=0;boat.vy=0;}
+    if(!isFinite(knockVX)||!isFinite(knockVY)){knockVX=0;knockVY=0;}
     boat.wx+=boat.vx*frameScale;boat.wy+=boat.vy*frameScale;
+    if(!isFinite(boat.wx)||!isFinite(boat.wy)){boat.wx=_boatSafe.x;boat.wy=_boatSafe.y;boat.vx=0;boat.vy=0;}else{_boatSafe.x=boat.wx;_boatSafe.y=boat.wy;}
     boat.wx=Math.max(40,Math.min(worldW()-40,boat.wx));
     boat.wy=Math.max(40,Math.min(worldH()-40,boat.wy));
   }
@@ -28738,7 +28748,7 @@ const BOSSES={
     win:[{who:'bigfoot',say:"Back to the woods with me. Hit ten more bullseyes in a row and I'll come stomping."}]
   },
   mothman:{
-    hp:500, reward:{rubies:250,coins:15000,world:'fresh'}, repeat:{rubies:0,coins:5000,world:'fresh'}, kit:'mothman', trophy:'boss_mothman',
+    hp:400, reward:{rubies:250,coins:15000,world:'fresh'}, repeat:{rubies:0,coins:5000,world:'fresh'}, kit:'mothman', trophy:'boss_mothman',
     req:function(){return !!bossState().side.mothman.due;},
     reqText:'Beat Clancy at chess or pool',
     progress:function(){return bossState().side.mothman.due?'Red eyes are watching the water':'Wins against Clancy: chess '+(S.chessWins||0)+', pool '+(S.poolClancyWins||0);},
@@ -29166,7 +29176,7 @@ function bossAbort(){
   // Pulled into a tournament, surf or ice: not a loss. The boss returns soon.
   if(!bossFight)return;
   const _aid=bossFight.id;
-  bossFight=null;hideBossHud();
+  bossFight=null;hideBossHud();bossClearPlayerEffects();
   if(isSideBoss(_aid)){const x=bossState().side[_aid];if(_aid==='serpent'||_aid==='bigfoot')x.askAt=(S.bossMin||0)+120;else x.retryAt=(S.bossMin||0)+120;}
   else bossState().retryAt=(S.bossMin||0)+120;   // two in-game hours
   if(typeof setupAbilityButton==='function')setupAbilityButton();
@@ -29234,9 +29244,19 @@ function bossHurtPlayer(dmg,src){
   try{AUDIO.sfx('fail');}catch(_){}
   if(bossFight.hp<=0)bossFightOver(false);
 }
+// V0.9.9.9.9.5: whatever happened in the fight, you leave it visible and free to move.
+function bossClearPlayerEffects(){
+  _frozenUntil=0;_webbedUntil=0;confusedUntil=0;blindUntil=0;invisibleUntil=0;knockVX=0;knockVY=0;
+  if(!isFinite(boat.wx)||!isFinite(boat.wy)){const sp=bossSpawnPoint(0);boat.wx=isFinite(sp.x)?sp.x:worldW()/2;boat.wy=isFinite(sp.y)?sp.y:worldH()/2;}
+  if(!isFinite(boat.vx)||!isFinite(boat.vy)){boat.vx=0;boat.vy=0;}
+  if(typeof clampCamera==='function')clampCamera();
+}
 function bossFightOver(won){
   const f=bossFight;if(!f||f.over)return;
   f.over=true;f.won=won;
+  bossClearPlayerEffects();
+  // Failsafe: if the closing lines never get answered, the fight still ends.
+  setTimeout(function(){if(bossFight===f){bossFight=null;hideBossHud();bossClearPlayerEffects();if(typeof setupAbilityButton==='function')setupAbilityButton();}},45000);
   f.proj.length=0;   // clear shots still in the air so nothing hangs during the closing lines
   _cannonArmed=false;_throwKind='cannon';f.bolts=0;
   const id=f.id, B=BOSSES[id], b=bossState();
