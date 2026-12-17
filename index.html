@@ -3818,29 +3818,31 @@ function renderFriendsPanel(){
 }
 
 
-// ===================== CHAT (V0.9.9.9.9.4) =====================
-// Players who share a place can talk: a home (the host and any visitors), a co-op
-// world, a custom lobby and its matches, an online tournament with other real
-// anglers, and a friend's game of pool or chess. Never in Battle Royale or Gone
-// Fishin. One shared doc per place holds the last 40 lines. Other players' text is
-// cleaned by the safety checkpoint when it arrives; blocked players are hidden.
+// ===================== CHAT (V0.9.9.9.9.4, friends only in V0.9.9.9.9.5) =====================
+// Friends can talk where they meet: your home or a friend's, a co-op world, and an
+// online game of pool or chess (all three only ever come from a friend's invite).
+// No chat in public lobbies, online matches, Battle Royale or Gone Fishin, and a
+// line only shows if a friend sent it. One shared doc per place holds the last 40
+// lines. Other players' text is cleaned by the safety checkpoint when it arrives.
 const CHAT_KEEP=40, CHAT_MAX=120, CHAT_GAP_MS=1200;
 let _chatCh=null, _chatUnsub=null, _chatMsgs=[], _chatSeenAt=0, _chatLastSend=0;
+function chatFriendOrMe(uid){return !!uid&&((fbUser&&uid===fbUser.uid)||(fbFriends||[]).indexOf(uid)>=0);}
 function chatChannel(){
   if(!fbUser||!fbDb)return null;
   try{
     if(typeof _mini!=='undefined'&&_mini&&_mini.online&&_mini.online.id)return 'game_'+_mini.online.id;
+    if(gameLobby||(activeSession&&activeSession.lobby))return null;   // public lobbies: strangers
     if(activeTournament){
       const d=activeTournament.def||{};
-      if(activeTournament.royale||d.royale||d.id==='gonefishin')return null;
-      if(activeSession&&activeSession.id)return 'sess_'+activeSession.id;
-      if(d.lobby&&gameLobby&&gameLobby.id)return 'lobby_'+gameLobby.id;
-      if(tourn&&tourn.posKey&&(tourn.ghosts||[]).some(function(g){return g.real;}))return 'match_'+tourn.posKey;
-      return null;
+      if(activeTournament.royale||d.royale||d.id==='gonefishin'||d.lobby)return null;
+      if(activeSession&&activeSession.id&&chatFriendOrMe(activeSession.host))return 'sess_'+activeSession.id;
+      return null;   // online matches are with strangers
     }
-    if(gameLobby&&gameLobby.id)return 'lobby_'+gameLobby.id;
-    if(activeSession&&activeSession.id)return 'sess_'+activeSession.id;
-    if(homeActive)return 'home_'+(homeHost?homeHost.uid:fbUser.uid);
+    if(activeSession&&activeSession.id&&chatFriendOrMe(activeSession.host))return 'sess_'+activeSession.id;
+    if(homeActive){
+      if(!homeHost)return 'home_'+fbUser.uid;
+      return chatFriendOrMe(homeHost.uid)?'home_'+homeHost.uid:null;
+    }
   }catch(e){}
   return null;
 }
@@ -3853,7 +3855,7 @@ function chatTick(){
     if(ch){
       _chatUnsub=_chatDoc(ch).onSnapshot(function(d){
         const x=d.data()||{};
-        _chatMsgs=(Array.isArray(x.msgs)?x.msgs:[]).filter(function(m){return m&&m.x&&!isBlocked(m.u);});
+        _chatMsgs=(Array.isArray(x.msgs)?x.msgs:[]).filter(function(m){return m&&m.x&&!isBlocked(m.u)&&chatFriendOrMe(m.u);});
         renderChat();
       },function(){});
     }else closeChat();
