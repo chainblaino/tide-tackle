@@ -4754,6 +4754,22 @@ function _duoStop(){
   if(_duoParty){if(_duoParty.unsub)_duoParty.unsub();if(_duoParty.timer)clearTimeout(_duoParty.timer);}
   _duoParty=null;
 }
+// Friends for an invite list. users/{uid}.level is only written at sign-up, so it
+// says 1 forever; the live level is on the leaderboard doc.
+function friendDocs(uids){
+  return Promise.all(uids.map(function(uid){
+    return Promise.all([
+      fbDb.collection('users').doc(uid).get(),
+      fbDb.collection('leaderboard').doc(uid).get().catch(function(){return null;})
+    ]).then(function(r){
+      const lb=(r[1]&&r[1].data())||{}, d=Object.assign({},r[0].data()||{});
+      if(lb.level)d.level=lb.level;
+      if(!d.username&&lb.username)d.username=lb.username;
+      d.levelKnown=!!r[1];
+      return {id:uid, data:function(){return d;}};
+    });
+  }));
+}
 function _duoDefOk(){
   const def=findAlwaysDef('royale_duo');if(!def)return null;
   if((S.level||1)<5){toast("Tournaments unlock at Level 5.","#b58b53");return null;}
@@ -4772,12 +4788,12 @@ function openDuoSignup(){
     +'<div id="duo-list" style="font-size:12px;color:var(--text-soft);">'+(online?(fr.length?'Loading…':'Add friends in the Friends tab to invite one.'):'Sign in to invite a friend.')+'</div>';
   bg.classList.add('show');
   if(!online||!fr.length)return;
-  Promise.all(fr.slice(0,30).map(function(uid){return fbDb.collection('users').doc(uid).get();})).then(function(snaps){
+  friendDocs(fr.slice(0,30)).then(function(snaps){
     const el=document.getElementById('duo-list');if(!el)return;
     el.innerHTML=snaps.map(function(s){
       const d=s.data()||{}, nm=String(d.username||'Angler').replace(/[^A-Za-z0-9_]/g,'')||'Angler', lv=d.level||1;
       return '<div class="friend-card"><div><div class="friend-name">'+nm+'</div><div class="friend-lvl">Level '+lv+'</div></div>'
-        +(lv<5?'<span class="friend-lvl">Needs Level 5</span>':'<button class="friend-add-btn" onclick="duoInviteFriend(\''+s.id+'\',\''+nm+'\')">Invite</button>')+'</div>';
+        +(lv<5&&d.levelKnown?'<span class="friend-lvl">Needs Level 5</span>':'<button class="friend-add-btn" onclick="duoInviteFriend(\''+s.id+'\',\''+nm+'\')">Invite</button>')+'</div>';
     }).join('')||'<div class="lb-empty">No friends to invite.</div>';
   }).catch(function(){const el=document.getElementById('duo-list');if(el)el.innerHTML='<div class="lb-empty">Could not load friends.</div>';});
 }
@@ -5405,7 +5421,7 @@ function openSessionInvite(){
     +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:12px;">Tap to invite (up to 5). They get a pop-up to accept.</div>'
     +'<div id="sinv-list" style="font-size:12px;color:var(--text-soft);">Loading…</div>';
   bg.classList.add('show');
-  Promise.all(fbFriends.slice(0,20).map(function(uid){return fbDb.collection('users').doc(uid).get();})).then(function(snaps){
+  friendDocs(fbFriends.slice(0,20)).then(function(snaps){
     document.getElementById('sinv-list').innerHTML=snaps.map(function(s){
       const dd=s.data()||{};const uname=(dd.username||'Angler').replace(/'/g,"&#39;");
       return '<div class="friend-card"><div><div class="friend-name">'+(dd.username||'Angler')+'</div><div class="friend-lvl">Level '+(dd.level||1)+'</div></div>'
@@ -5940,7 +5956,7 @@ function openLobbyInvite(){
     +'<div style="font-size:11.5px;color:var(--text-soft);margin-bottom:12px;">Tap to invite a friend to this lobby. They get a pop-up to accept.</div>'
     +'<div id="linv-list" style="font-size:12px;color:var(--text-soft);">Loading…</div>';
   bg.classList.add('show');
-  Promise.all(fbFriends.slice(0,20).map(function(uid){return fbDb.collection('users').doc(uid).get();})).then(function(snaps){
+  friendDocs(fbFriends.slice(0,20)).then(function(snaps){
     document.getElementById('linv-list').innerHTML=snaps.map(function(s){
       const dd=s.data()||{};const uname=(dd.username||'Angler').replace(/'/g,"&#39;");
       return '<div class="friend-card"><div><div class="friend-name">'+(dd.username||'Angler')+'</div><div class="friend-lvl">Level '+(dd.level||1)+'</div></div>'
@@ -17699,7 +17715,7 @@ function openPool(){
     +'<div style="font-weight:900;font-size:12.5px;margin:6px 0;">Invite a friend</div><div id="pool-inv-list" style="font-size:12px;color:var(--text-soft);">'+(fbUser?'Loading…':'Sign in to invite friends.')+'</div>';
   bg.classList.add('show');
   if(!fbUser||!fbDb)return;
-  Promise.all((fbFriends||[]).slice(0,30).map(function(uid){return fbDb.collection('users').doc(uid).get();})).then(function(snaps){
+  friendDocs((fbFriends||[]).slice(0,30)).then(function(snaps){
     const el=document.getElementById('pool-inv-list');if(!el)return;
     el.innerHTML=snaps.map(function(s){const d=s.data()||{};const un=(d.username||'Angler').replace(/'/g,'&#39;');
       return '<div class="friend-card"><div><div class="friend-name">'+(d.username||'Angler')+'</div><div class="friend-lvl">Level '+(d.level||1)+'</div></div>'
@@ -18167,7 +18183,7 @@ function openChess(){
     +'<div style="font-weight:900;font-size:12.5px;margin:12px 0 6px;">Play a friend online</div><div style="font-size:11px;color:var(--text-soft);margin-bottom:6px;">You play White. Your friend gets an invite.</div><div id="chess-inv-list" style="font-size:12px;color:var(--text-soft);">'+(fbUser?'Loading…':'Sign in to play friends online.')+'</div>';
   bg.classList.add('show');
   if(!fbUser||!fbDb)return;
-  Promise.all((fbFriends||[]).slice(0,30).map(function(uid){return fbDb.collection('users').doc(uid).get();})).then(function(snaps){
+  friendDocs((fbFriends||[]).slice(0,30)).then(function(snaps){
     const el=document.getElementById('chess-inv-list');if(!el)return;
     el.innerHTML=snaps.map(function(s){const d=s.data()||{};const un=(d.username||'Angler').replace(/'/g,'&#39;');
       return '<div class="friend-card"><div><div class="friend-name">'+(d.username||'Angler')+'</div><div class="friend-lvl">Level '+(d.level||1)+'</div></div>'
@@ -18458,7 +18474,7 @@ async function openHomeInvite(){
     +'<div id="home-invite-list" style="font-size:12px;color:var(--text-soft);">Loading…</div>';
   bg.classList.add('show');
   try{
-    const snaps=await Promise.all((fbFriends||[]).slice(0,30).map(function(uid){return fbDb.collection('users').doc(uid).get();}));
+    const snaps=await friendDocs((fbFriends||[]).slice(0,30));
     const rows=snaps.map(function(s){const d=s.data()||{};const un=(d.username||'Angler').replace(/'/g,'&#39;');
       return '<div class="friend-card"><div><div class="friend-name">'+(d.username||'Angler')+'</div><div class="friend-lvl">Level '+(d.level||1)+'</div></div>'
         +'<button class="friend-add-btn" id="hinv-'+s.id+'" onclick="inviteHome(\''+s.id+'\',\''+un+'\')">Invite</button></div>';}).join('');
@@ -22006,6 +22022,15 @@ function worldCovered(){
   const au=document.getElementById('auth-overlay');if(au&&au.style.display!=='none')return true;
   return false;
 }
+// One bad frame must never freeze the game: log it, reset the canvas, carry on.
+function frameLoop(ts){
+  try{render(ts);}
+  catch(e){
+    console.error('frame error',e);
+    try{resizeCanvas();}catch(_){}
+    requestAnimationFrame(frameLoop);
+  }
+}
 function render(ts){
   if(((render._zc=(render._zc||0)+1)%20)===0&&viewZoom()!==_viewZ)applyViewZoom();
   if(!render._last)render._last=ts;
@@ -22104,7 +22129,7 @@ function render(ts){
   if(surfActive)updateSurfSky();
   // Don't draw the world canvas when it's fully hidden behind an overlay (menu,
   // surf, the fight mini-game, the lobby). Saves the whole frame's GPU fill.
-  if(worldCovered()){requestAnimationFrame(render);return;}
+  if(worldCovered()){requestAnimationFrame(frameLoop);return;}
 
   ctx.clearRect(0,0,CW, CH);
   const z=curZone();
@@ -22331,7 +22356,7 @@ function render(ts){
 
   // throttled HUD time
   if(!render._hud||ts-render._hud>250){render._hud=ts;updateClockHUD(h, sky);}
-  requestAnimationFrame(render);
+  requestAnimationFrame(frameLoop);
 }
 function updateClockHUD(h, sky){
   document.getElementById('time-icon').innerHTML=svgIcon(sky.icon,15);
@@ -29404,7 +29429,10 @@ function bossFightOver(won){
   bossClearPlayerEffects();
   // Failsafe: if the closing lines never get answered, the fight still ends.
   setTimeout(function(){if(bossFight===f){bossFight=null;hideBossHud();bossClearPlayerEffects();if(typeof setupAbilityButton==='function')setupAbilityButton();}},45000);
-  f.proj.length=0;   // clear shots still in the air so nothing hangs during the closing lines
+  // Clear shots still in the air so nothing hangs during the closing lines. A NEW
+  // list, never .length=0: the shot that ended the fight is still being looped
+  // over in bossUpdateProj, and emptying it there crashed the frame loop.
+  f.proj=[];
   _cannonArmed=false;_throwKind='cannon';f.bolts=0;
   const id=f.id, B=BOSSES[id], b=bossState();
   hideBossHud();updateCannonButton();
@@ -29441,7 +29469,7 @@ function bossFightOver(won){
     queueSave();
     clancyTalk(B.win,function(){
       bossFight=null;
-      clancyTalk([{say:"Shake it off, matey. "+BOSS_ART[id].short+" will be back in about <b>'+BOSS_RETRY_DAYS+' days</b>. Stock up on bait and come back swingin'. Green Ice won't rush 'em, mind ye."}]);
+      clancyTalk([{say:"Shake it off, matey. "+BOSS_ART[id].short+" will be back in about <b>"+BOSS_RETRY_DAYS+" days</b>. Stock up on bait and come back swingin'. Green Ice won't rush 'em, mind ye."}]);
     });
   }
 }
@@ -29775,6 +29803,7 @@ function bossLob(e,kind,tx,ty,dur,r,dmg){
 function bossUpdateProj(dt){
   const P=bossFight.proj;
   for(let i=P.length-1;i>=0;i--){
+    if(!bossFight||bossFight.over)return;   // that last hit ended the fight
     const p=P[i];
     if(p.ring){
       // The Mothman's shriek hits once, unless you sit in its gap.
@@ -30272,7 +30301,7 @@ document.getElementById('reset-btn').addEventListener('click',()=>{
     const tp=document.getElementById('mp-tournament');
     if(tp&&tp.classList.contains('active'))renderTournamentPanel();
   },60000);
-  requestAnimationFrame(()=>{resizeCanvas();applyGfxQuality();initWorld('center',true);updateDriveUI();requestAnimationFrame(render);});
+  requestAnimationFrame(()=>{resizeCanvas();applyGfxQuality();initWorld('center',true);updateDriveUI();requestAnimationFrame(frameLoop);});
 })();
 </script>
 </body>
